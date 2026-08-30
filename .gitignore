@@ -1,0 +1,27 @@
+# itradar-site is a PUBLIC, GENERATED, static-output-only repository.
+# The source of truth is the PRIVATE repo canada-it-job-market.
+# Nothing here is edited by hand and no source/secret/data-dump ever belongs here.
+# These rules are a safety net against an accidental `git add` of the wrong file.
+
+# Secrets — must never appear here
+.env
+.env.*
+*.key
+*.pem
+
+# Source code — this repo holds output, not code
+*.py
+__pycache__/
+.pytest_cache/
+
+# Databases and dumps — the 118 MB DB never leaves the private pipeline
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Noise
+*.log
+.DS_Store
+Thumbs.db
