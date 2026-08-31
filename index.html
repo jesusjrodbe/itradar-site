@@ -1,58 +1,752 @@
-<!doctype html>
-<!--
-  PLACEHOLDER PAGE — auto-generated deploy scaffolding, not the dashboard.
-  It exists only so GitHub Pages + the custom domain + the TLS certificate can be
-  provisioned before the real page is published. The first successful run of
-  jobs/deploy_site.py in the private pipeline OVERWRITES this file with the real,
-  honesty-gated dashboard. Do not edit by hand.
--->
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Radar IT Canadá</title>
-  <style>
+<title>Canadian IT Job Market — measured, not estimated</title>
+
+<style>
+  /* ─── Tokens ────────────────────────────────────────────────────────────────
+     Graphite and brass. The subject is measurement, so the page is built to read
+     like an instrument: a cool graphite chassis, brass for anything carrying a
+     number, and semantic colour reserved strictly for meaning (remote / scarce).
+     Neutrals are biased cool-blue, never flat grey.                              */
+  :root {
+    --bg:       #EDEFF2;
+    --surface:  #FFFFFF;
+    --sunk:     #E4E7EB;
+    --line:     #D3D9DF;
+    --line-soft:#E6EAEE;
+    --ink:      #10151A;
+    --ink-2:    #39434E;
+    --muted:    #6A7482;
+    --brass:    #9A6E12;
+    --brass-bg: #F0E3C4;
+    --steel:    #35637F;
+    --good:     #276E4E;
+    --good-bg:  #D9EBE1;
+    color-scheme: light;
+
+    /* The mono face does the heavy lifting: every figure, label and eyebrow is set
+       in it, which is what gives the page its instrument register without loading a
+       webfont the CSP would silently drop. */
+    --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-      --bg:#EDEFF2; --surface:#FFFFFF; --ink:#10151A; --muted:#6A7482;
-      --brass:#9A6E12; --line:#D3D9DF;
+      --bg:#0C1014; --surface:#141A20; --sunk:#101519; --line:#232C35; --line-soft:#1B2229;
+      --ink:#E7ECF1; --ink-2:#B4BFCA; --muted:#7D8A97; --brass:#E0A93F; --brass-bg:#2E2413;
+      --steel:#6FA3C4; --good:#4FB489; --good-bg:#14291F;
+      color-scheme: dark;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:#0C1014; --surface:#141A20; --ink:#E7ECF1; --muted:#7D8A97;
-        --brass:#E0A93F; --line:#232C35;
-      }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0C1014; --surface:#141A20; --sunk:#101519; --line:#232C35; --line-soft:#1B2229;
+    --ink:#E7ECF1; --ink-2:#B4BFCA; --muted:#7D8A97; --brass:#E0A93F; --brass-bg:#2E2413;
+    --steel:#6FA3C4; --good:#4FB489; --good-bg:#14291F;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg:#EDEFF2; --surface:#FFFFFF; --sunk:#E4E7EB; --line:#D3D9DF; --line-soft:#E6EAEE;
+    --ink:#10151A; --ink-2:#39434E; --muted:#6A7482; --brass:#9A6E12; --brass-bg:#F0E3C4;
+    --steel:#35637F; --good:#276E4E; --good-bg:#D9EBE1;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Every figure is monospaced and tabular. Numbers that don't line up read as
+     decoration; numbers that do read as measurement. */
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  header {
+    border-bottom: 1px solid var(--line); background: var(--surface);
+    position: sticky; top: 0; z-index: 30;
+  }
+  .masthead {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; padding: 14px 0;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .brand .rule { width: 26px; height: 2px; background: var(--brass); }
+  .stamp { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  .mast-right { display: flex; align-items: center; gap: 14px; }
+  .theme-toggle {
+    appearance: none; cursor: pointer; width: 30px; height: 30px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--surface); color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 3px; font-size: 15px; line-height: 1;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+
+  .thesis { padding: 52px 0 34px; border-bottom: 1px solid var(--line); }
+  .thesis h2 {
+    margin: 14px 0 0; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.14;
+    letter-spacing: -.03em; font-weight: 700; max-width: 21ch; text-wrap: balance;
+  }
+  .thesis h2 em { font-style: normal; color: var(--brass); }
+  .thesis p { margin: 18px 0 0; max-width: 64ch; color: var(--ink-2); font-size: 16px; }
+
+  /* The honest one-liner: which figures are measured over the whole dataset, and which
+     only over the full-text subset. Numbers come straight from meta — nothing computed. */
+  .basis {
+    margin: 18px 0 0; max-width: 72ch; font-size: 13px; color: var(--muted);
+    padding-left: 12px; border-left: 2px solid var(--brass);
+  }
+  .basis .num { color: var(--ink-2); font-weight: 600; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px; background: var(--line); border: 1px solid var(--line);
+    margin: 34px 0 0; border-radius: 3px; overflow: hidden;
+  }
+  .stat { background: var(--surface); padding: 16px 18px; }
+  .stat .v {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 25px; font-weight: 600; letter-spacing: -.02em; display: block;
+  }
+  .stat .k { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  nav {
+    display: flex; gap: 2px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 52px; background: var(--bg); z-index: 20;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); padding: 14px 16px;
+    white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  nav button:hover { color: var(--ink); }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brass); }
+  nav button:focus-visible { outline: 2px solid var(--steel); outline-offset: -2px; }
+
+  section[role="tabpanel"] { padding: 34px 0 72px; }
+  section[hidden] { display: none; }
+
+  .panel-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .panel-head h3 { margin: 6px 0 0; font-size: 22px; letter-spacing: -.02em; }
+  .panel-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; max-width: 60ch; }
+
+  select {
+    font-family: var(--mono); font-size: 13px; background: var(--surface);
+    color: var(--ink); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px;
+  }
+  select:focus-visible { outline: 2px solid var(--steel); outline-offset: 1px; }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th {
+    text-align: left; font-family: var(--mono); font-size: 11px; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+    background: var(--surface);
+  }
+  thead th.r, td.r { text-align: right; }
+  tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.clickable { cursor: pointer; }
+  tbody tr.clickable:hover, tbody tr[aria-expanded="true"] { background: var(--sunk); }
+  tbody tr.clickable:focus-visible { outline: 2px solid var(--steel); outline-offset: -2px; }
+  tbody tr.clickable .role-name::before {
+    content: "\25B8"; margin-right: 8px; color: var(--muted);
+    font-size: 10px; font-family: var(--mono);
+  }
+  tbody tr.clickable[aria-expanded="true"] .role-name::before { content: "\25BE"; color: var(--brass); }
+  .rank { font-family: var(--mono); color: var(--muted); font-size: 12px; width: 30px; }
+  .role-name { font-weight: 600; letter-spacing: -.01em; }
+
+  .bar-cell { position: relative; min-width: 150px; }
+  .bar {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    height: 16px; background: var(--brass-bg); border-radius: 2px;
+  }
+  .bar-cell span { position: relative; padding-left: 6px; }
+
+  .pill {
+    display: inline-block; font-family: var(--mono); font-size: 11px;
+    padding: 2px 7px; border-radius: 2px; letter-spacing: .02em;
+  }
+  .pill.remote { background: var(--good-bg); color: var(--good); }
+  .pill.low { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .nd { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  .n { color: var(--muted); font-size: 11px; font-family: var(--mono); }
+
+  tr.detail td { padding: 0; border-bottom: 1px solid var(--line-soft); background: var(--sunk); }
+  /* Honest header on every expanded role: its posting volume, and the full-text n its
+     skills are read from — so the reader never reads the skill % as a share of the total. */
+  .detail-basis {
+    margin: 0; padding: 16px 14px 0; font-size: 12.5px; color: var(--muted);
+  }
+  .detail-basis .num { color: var(--ink-2); font-weight: 600; }
+  .detail-inner {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 26px; padding: 22px 14px 24px;
+  }
+  .detail-inner h4 {
+    margin: 0 0 10px; font-family: var(--mono); font-size: 11px; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .skill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; font-size: 13px; }
+  .skill-row .track { flex: 1; height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .skill-row .fill { height: 100%; background: var(--brass); }
+  .skill-row .pc { font-family: var(--mono); font-size: 12px; width: 42px; text-align: right; color: var(--ink-2); }
+  .skill-row .lb { width: 108px; flex-shrink: 0; }
+  ul.plain { list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ink-2); }
+  ul.plain li { padding: 3px 0; border-bottom: 1px solid var(--line-soft); }
+  ul.plain li:last-child { border-bottom: 0; }
+
+  .skillboard { border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 8px 18px; }
+  .sk { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+  .sk:last-child { border-bottom: 0; }
+  .sk .lb { width: 140px; flex-shrink: 0; font-size: 14px; font-weight: 500; }
+  .sk .track { flex: 1; height: 9px; background: var(--sunk); border-radius: 2px; overflow: hidden; }
+  .sk .fill { height: 100%; background: var(--brass); border-radius: 2px; }
+  .sk .pc { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; width: 52px; text-align: right; }
+  .sk .ct { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 54px; text-align: right; }
+
+  .method { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 3px; padding: 20px 22px;
+  }
+  .card.flag { border-left: 3px solid var(--brass); }
+  .card h4 { margin: 8px 0 10px; font-size: 15px; letter-spacing: -.01em; }
+  .card p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+  .card p:last-child { margin-bottom: 0; }
+  .card code {
+    font-family: var(--mono); font-size: 12px; background: var(--sunk);
+    padding: 1px 5px; border-radius: 2px; color: var(--ink);
+  }
+  .srcs-intro { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .srcs-intro .num { font-weight: 600; }
+  .srcs { font-size: 13px; }
+  .srcs .row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
+  .srcs .row:last-child { border-bottom: 0; }
+  .tag { font-family: var(--mono); font-size: 10px; padding: 1px 5px; border-radius: 2px; letter-spacing: .04em; }
+  .tag.full { background: var(--good-bg); color: var(--good); }
+  .tag.part { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 46px; color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 6px; max-width: 70ch; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 640px) {
+    .thesis { padding: 36px 0 26px; }
+    .detail-inner { padding: 18px 14px; }
+    .sk .lb { width: 100px; font-size: 13px; }
+    .sk .ct { display: none; }
+  }
+</style>
+
+<script>
+  /* Apply a saved theme choice before first paint, so a manual override never flashes the
+     system theme first. Reads a stored preference only — no network, no computation. */
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+<header>
+  <div class="wrap masthead">
+    <div class="brand">
+      <div class="rule"></div>
+      <h1>Canadian IT Job Market</h1>
+    </div>
+    <div class="mast-right">
+      <div class="stamp" id="stamp"></div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false"
+              aria-label="Toggle light or dark theme">
+        <span aria-hidden="true">&#9681;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="thesis">
+    <div class="eyebrow">Measured, not estimated</div>
+    <h2>What Canadian tech employers <em>actually ask for</em></h2>
+    <p>
+      Built by reading real job postings from <span id="srcCount" class="num">several</span>
+      sources — including Indeed, LinkedIn, Glassdoor and companies' own applicant tracking
+      systems. No surveys, no articles, no
+      estimates. Every figure on this page comes from counting postings, and every one shows
+      its <code>n</code> so you can judge it yourself.
+    </p>
+    <div class="stats" id="stats"></div>
+    <p class="basis" id="basis"></p>
+  </div>
+
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-roles"  aria-controls="p-roles"  aria-selected="true">Roles</button>
+    <button role="tab" id="tab-skills" aria-controls="p-skills" aria-selected="false">Skills</button>
+    <button role="tab" id="tab-cities" aria-controls="p-cities" aria-selected="false">Metros</button>
+    <button role="tab" id="tab-method" aria-controls="p-method" aria-selected="false">Method</button>
+  </nav>
+
+  <!-- ROLES -->
+  <section role="tabpanel" id="p-roles" aria-labelledby="tab-roles">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">Ranked by volume</div>
+        <h3>Most in-demand IT roles</h3>
+        <p>The <strong>Postings</strong> count is the volume each role is measured on. Click any
+           row to see its skills, employers and metros — and how many full-text postings those
+           skills are read from.</p>
+      </div>
+      <label class="eyebrow" style="display:flex;flex-direction:column;gap:6px">
+        Location
+        <select id="citySel"></select>
+      </label>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="rank"></th>
+            <th>Role</th>
+            <th class="r">Postings</th>
+            <th class="r">Remote</th>
+            <th class="r">Median salary</th>
+          </tr>
+        </thead>
+        <tbody id="rolesBody"></tbody>
+      </table>
+    </div>
+    <p class="n" style="margin-top:10px" id="rolesNote"></p>
+  </section>
+
+  <!-- SKILLS -->
+  <section role="tabpanel" id="p-skills" aria-labelledby="tab-skills" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">Share of postings that ask for it</div>
+        <h3>What the market actually wants</h3>
+        <p id="skillsNote"></p>
+      </div>
+    </div>
+    <div class="skillboard" id="skillBoard"></div>
+
+    <div class="card flag" style="margin-top:22px">
+      <div class="eyebrow">Why this number differs from everywhere else</div>
+      <h4>“AI/ML” first measured 70% of all postings. That was false.</h4>
+      <p>
+        The first pass reported <strong>AI/ML in 70%</strong> of postings — and in
+        <strong>72% of sales roles</strong>. Absurd on its face. Inspecting the matches showed
+        what was actually being counted:
+      </p>
+      <p>
+        <code>425×</code> “…observability and security platform for <strong>the AI era</strong>…”
+        — one company's About Us paragraph, repeated across all 425 of its postings.<br>
+        <code>426×</code> “<strong>Privacy and AI guidelines</strong>…” — a hiring legal notice.
+      </p>
+      <p>
+        It was measuring <strong>marketing copy and legal boilerplate</strong>, not job
+        requirements. Text each employer repeats across their own postings was removed (33% of
+        all words), and the bare token “AI” stopped counting on its own. Real AI/ML demand is
+        a fraction of the first figure — still significant, but true.
+      </p>
+    </div>
+  </section>
+
+  <!-- METROS -->
+  <section role="tabpanel" id="p-cities" aria-labelledby="tab-cities" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">Where the jobs are</div>
+        <h3>The market by metro area</h3>
+        <p>
+          Grouped by Statistics Canada metropolitan area, because people commute within a
+          metro: a role in Burnaby is a Vancouver job. Counting municipalities separately
+          made Vancouver look smaller than a Toronto suburb.
+        </p>
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="rank"></th>
+            <th>Metro area</th>
+            <th class="r">Postings</th>
+            <th class="r">Remote</th>
+            <th class="r">Median</th>
+            <th>Leading role</th>
+          </tr>
+        </thead>
+        <tbody id="citiesBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section role="tabpanel" id="p-method" aria-labelledby="tab-method" hidden>
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">What this dataset cannot tell you</div>
+        <h3>Method and limits</h3>
+        <p>
+          A dashboard with honest holes is worth more than a complete one that invents
+          coastline. These are the real limits of what sits behind the numbers.
+        </p>
+      </div>
+    </div>
+
+    <div class="method">
+      <div class="card">
+        <div class="eyebrow">Sources</div>
+        <h4>Where the data comes from</h4>
+        <p class="srcs-intro" id="srcsIntro"></p>
+        <div class="srcs" id="srcList"></div>
+        <p style="margin-top:12px">
+          <span class="tag full">full text</span> means the entire job description was read, so
+          the posting can feed the skill counts. <span class="tag part">teaser only</span> sources
+          contribute volume, title, salary and location, but never a skill percentage.
+        </p>
+      </div>
+
+      <div class="card flag">
+        <div class="eyebrow">Declared bias</div>
+        <h4>Skills are not measured across the whole dataset</h4>
+        <p>
+          Adzuna supplies most of the postings, but its API returns a
+          <strong>500-character teaser</strong>, not the description. You cannot detect “SQL”
+          in a 500-character teaser.
+        </p>
+        <p>
+          Counting skills across every row deflated every percentage: SQL measured
+          <strong>3.9%</strong> dataset-wide (960 of 24,799 rows) against <strong>12.6%</strong>
+          on the postings with real text (n=960/7,646). So skills are computed <strong>only on
+          postings whose full description we actually have</strong>, and that <code>n</code> is
+          always shown.
+        </p>
+      </div>
+
+      <div class="card flag">
+        <div class="eyebrow">Duplicates</div>
+        <h4>The same job counted three times</h4>
+        <p>
+          One job is posted to the company's ATS, scraped into an aggregator, and mirrored on
+          LinkedIn: three records, three ids, one real vacancy. Counting all three inflates
+          every figure — and inflates it unevenly, overweighting employers who syndicate hard.
+        </p>
+        <p>
+          Duplicates are found by matching normalised employer + title + city.
+          <strong id="dupN"></strong> were flagged. None are deleted — they stay auditable.
+          One recruiter had posted the same Java role <strong>35 times</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Remote</div>
+        <h4>When “remote” is a fact and when it is a guess</h4>
+        <p>
+          Applicant tracking systems (Ashby, Lever) and several full-text sources carry a
+          <strong>real remote flag</strong>. The rest do not: there it is inferred from the
+          text, which under-reports.
+        </p>
+        <p>
+          The average is flatter than the folklore. Remote runs around <strong>19.7%</strong>
+          across the market (n=23,142), and product-tech postings sit right at that line —
+          <strong>18.6%</strong> (n=6,488). There is no tech premium. The genuinely remote-heavy
+          corners are narrower and elsewhere: Data Analyst at <strong>42%</strong> (n=112) and
+          Sales at <strong>29.6%</strong> (n=999). Remote work exists; it just isn't concentrated
+          where people assume.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Salary</div>
+        <h4>Partial, and sometimes imputed</h4>
+        <p>
+          Most employers publish no salary. Medians are computed only over postings that
+          disclose one, and that <code>n</code> is always shown — it is usually far smaller
+          than the role's volume.
+        </p>
+        <p>
+          Adzuna additionally <strong>imputes</strong> missing salaries. Treat absolute levels
+          with caution; <strong>comparisons between roles remain valid</strong>, because the
+          same bias applies to all of them.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">What cannot be had</div>
+        <h4>Indeed and LinkedIn block direct access</h4>
+        <p>
+          Both return <code>403</code> to any automated request, including their RSS feeds.
+          Their postings reach this dataset the legitimate way: through aggregators that
+          already index them.
+        </p>
+        <p>
+          That means <strong>a sample of those two boards, not their full pool</strong>.
+          Stated, not hidden.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>
+    Python ETL pipeline: collectors → SQLite → cross-source deduplication → boilerplate
+    removal → deterministic counting → this page. No language model produces any figure on
+    this site: <strong>SQL counts the numbers, the model only reads them.</strong>
+  </p>
+  <p id="foot"></p>
+</footer>
+
+<script>
+  const DATA = {"meta":{"total":45485,"total_ca":36862,"fulltext":24967,"fulltext_ca":17024,"duplicates_removed":12362,"generated":"2026-08-30","sources":[{"name":"adzuna","n":19825,"fulltext":false},{"name":"workday","n":7857,"fulltext":true},{"name":"linkedin","n":6321,"fulltext":true},{"name":"indeed","n":3504,"fulltext":true},{"name":"ats","n":2658,"fulltext":true},{"name":"themuse","n":2039,"fulltext":true},{"name":"jobbank","n":1429,"fulltext":true},{"name":"google_jobs","n":1015,"fulltext":true},{"name":"job_api","n":820,"fulltext":true},{"name":"remotive","n":23,"fulltext":true},{"name":"remoteok","n":4,"fulltext":true}],"geo_known":31382,"remote_known":33613},"roles":[{"role":"Developer / Software Engineer","n":5898,"remote":{"pct":13.0,"n":5652},"salary":{"median":120000,"p25":100000,"p75":153300,"n":1348},"skills":{"n":2436,"insufficient":false,"items":[{"skill":"Python","n":879,"pct":36.1},{"skill":"AI / ML","n":835,"pct":34.3},{"skill":"REST API","n":802,"pct":32.9},{"skill":"Stakeholder","n":765,"pct":31.4},{"skill":"Agile / Scrum","n":721,"pct":29.6},{"skill":"SQL","n":686,"pct":28.2},{"skill":"AWS","n":679,"pct":27.9},{"skill":"Git","n":665,"pct":27.3},{"skill":"React","n":556,"pct":22.8},{"skill":"JavaScript","n":548,"pct":22.5},{"skill":"Azure","n":540,"pct":22.2},{"skill":"GCP","n":288,"pct":11.8},{"skill":"Linux","n":265,"pct":10.9},{"skill":"Oracle","n":157,"pct":6.4}]},"titles":["Senior Software Engineer","Software Engineer","Software Developer","software developer","Senior Software Developer","Full Stack Developer"],"employers":["Targeted Talent","Amazon Development Centre Canada ULC","Citi","Astra North Infoteck Inc.","Autodesk","Amazon","Rubicon Path","Jose Merciline"],"cities":[{"city":"Toronto","n":2151},{"city":"Vancouver","n":777},{"city":"Montreal","n":710},{"city":"Ottawa","n":300},{"city":"Calgary","n":242},{"city":"Kitchener-Waterloo","n":176}]},{"role":"Business Analyst","n":1558,"remote":{"pct":6.2,"n":1110},"salary":{"median":97500,"p25":82500,"p75":111108,"n":235},"skills":{"n":914,"insufficient":false,"items":[{"skill":"Stakeholder","n":674,"pct":73.7},{"skill":"Agile / Scrum","n":382,"pct":41.8},{"skill":"Process mapping","n":373,"pct":40.8},{"skill":"Requirements","n":331,"pct":36.2},{"skill":"UAT","n":256,"pct":28.0},{"skill":"SQL","n":247,"pct":27.0},{"skill":"Excel","n":214,"pct":23.4},{"skill":"Jira","n":179,"pct":19.6},{"skill":"Power BI","n":144,"pct":15.8},{"skill":"CBAP / ECBA","n":131,"pct":14.3},{"skill":"AI / ML","n":127,"pct":13.9},{"skill":"Confluence","n":101,"pct":11.1},{"skill":"Azure","n":98,"pct":10.7},{"skill":"Gap analysis","n":77,"pct":8.4}]},"titles":["Business Analyst","Senior Business Analyst","Business Systems Analyst","business systems analyst","IT Business Analyst","Senior Business Systems Analyst"],"employers":["CGI","Source Code","Intact","Astra North Infoteck Inc.","TEHORA","vacancy target jobs","Scotiabank","Insight Global"],"cities":[{"city":"Toronto","n":542},{"city":"Montreal","n":176},{"city":"Vancouver","n":124},{"city":"Calgary","n":67},{"city":"Quebec City","n":50},{"city":"Ottawa","n":48}]},{"role":"Data Scientist / ML / AI","n":1509,"remote":{"pct":12.7,"n":1494},"salary":{"median":133700,"p25":108900,"p75":173250,"n":316},"skills":{"n":624,"insufficient":false,"items":[{"skill":"AI / ML","n":602,"pct":96.5},{"skill":"Python","n":489,"pct":78.4},{"skill":"Stakeholder","n":295,"pct":47.3},{"skill":"SQL","n":223,"pct":35.7},{"skill":"AWS","n":210,"pct":33.7},{"skill":"Azure","n":163,"pct":26.1},{"skill":"GCP","n":139,"pct":22.3},{"skill":"Git","n":132,"pct":21.2},{"skill":"REST API","n":99,"pct":15.9},{"skill":"Spark","n":91,"pct":14.6},{"skill":"Agile / Scrum","n":76,"pct":12.2},{"skill":"Databricks","n":69,"pct":11.1},{"skill":"Pandas","n":65,"pct":10.4},{"skill":"Tableau","n":50,"pct":8.0}]},"titles":["Data Scientist","Senior Data Scientist","Machine Learning Engineer","AI Engineer","Senior Machine Learning Engineer","Senior AI Engineer"],"employers":["Royal Bank of Canada","Autodesk","Google","Citi","United States Digital Space LLC","DataAnnotation","Affirm","Jobgether"],"cities":[{"city":"Toronto","n":663},{"city":"Vancouver","n":140},{"city":"Montreal","n":128},{"city":"Calgary","n":45},{"city":"Ottawa","n":42},{"city":"Kitchener-Waterloo","n":40}]},{"role":"Project / Program Manager","n":1414,"remote":{"pct":8.8,"n":1402},"salary":{"median":117500,"p25":100000,"p75":135000,"n":183},"skills":{"n":761,"insufficient":false,"items":[{"skill":"Stakeholder","n":555,"pct":72.9},{"skill":"PMP","n":289,"pct":38.0},{"skill":"Agile / Scrum","n":197,"pct":25.9},{"skill":"Jira","n":117,"pct":15.4},{"skill":"Excel","n":115,"pct":15.1},{"skill":"AI / ML","n":113,"pct":14.8},{"skill":"Azure","n":57,"pct":7.5},{"skill":"Confluence","n":48,"pct":6.3},{"skill":"REST API","n":41,"pct":5.4},{"skill":"AWS","n":32,"pct":4.2},{"skill":"ITIL","n":29,"pct":3.8},{"skill":"SAP","n":28,"pct":3.7},{"skill":"SharePoint","n":28,"pct":3.7},{"skill":"Power BI","n":25,"pct":3.3}]},"titles":["Project Manager","Senior Project Manager","Program Manager","Service Delivery Manager","Scrum Master","IT Project Manager"],"employers":["Rubicon Path","Stantec","WSP in Canada","Source Code","Autodesk","AtkinsRéalis","Insight Global","GE Vernova"],"cities":[{"city":"Toronto","n":501},{"city":"Vancouver","n":140},{"city":"Calgary","n":128},{"city":"Montreal","n":110},{"city":"Ottawa","n":103},{"city":"Edmonton","n":48}]},{"role":"Security / Cyber","n":1141,"remote":{"pct":11.1,"n":1092},"salary":{"median":124200,"p25":95455,"p75":152000,"n":191},"skills":{"n":376,"insufficient":false,"items":[{"skill":"Stakeholder","n":161,"pct":42.8},{"skill":"Azure","n":97,"pct":25.8},{"skill":"Python","n":94,"pct":25.0},{"skill":"AWS","n":91,"pct":24.2},{"skill":"AI / ML","n":90,"pct":23.9},{"skill":"GCP","n":51,"pct":13.6},{"skill":"REST API","n":47,"pct":12.5},{"skill":"Linux","n":33,"pct":8.8},{"skill":"Git","n":32,"pct":8.5},{"skill":"Excel","n":24,"pct":6.4},{"skill":"ServiceNow","n":23,"pct":6.1},{"skill":"ITIL","n":23,"pct":6.1},{"skill":"Agile / Scrum","n":17,"pct":4.5},{"skill":"Process mapping","n":11,"pct":2.9}]},"titles":["Senior Security Engineer","Information Security Analyst","Network Security Engineer","Security Analyst","Security Engineer","Security Architect"],"employers":["Royal Bank of Canada","Deloitte","Astra North Infoteck Inc.","Fortinet","Mercor","Softchoice","Google","RBC"],"cities":[{"city":"Toronto","n":401},{"city":"Vancouver","n":121},{"city":"Montreal","n":113},{"city":"Ottawa","n":84},{"city":"Calgary","n":68},{"city":"Quebec City","n":22}]},{"role":"DevOps / Cloud","n":1003,"remote":{"pct":14.3,"n":969},"salary":{"median":115000,"p25":97500,"p75":142500,"n":245},"skills":{"n":326,"insufficient":false,"items":[{"skill":"Python","n":145,"pct":44.5},{"skill":"AWS","n":139,"pct":42.6},{"skill":"Azure","n":138,"pct":42.3},{"skill":"Git","n":106,"pct":32.5},{"skill":"Stakeholder","n":97,"pct":29.8},{"skill":"AI / ML","n":93,"pct":28.5},{"skill":"Linux","n":89,"pct":27.3},{"skill":"Agile / Scrum","n":75,"pct":23.0},{"skill":"GCP","n":74,"pct":22.7},{"skill":"SQL","n":50,"pct":15.3},{"skill":"REST API","n":46,"pct":14.1},{"skill":"JavaScript","n":34,"pct":10.4},{"skill":"Oracle","n":28,"pct":8.6},{"skill":"Jira","n":26,"pct":8.0}]},"titles":["DevOps Engineer","Senior DevOps Engineer","Senior Cloud Engineer","Systems Administrator","Cloud DevOps Engineer","Senior Platform Engineer"],"employers":["Targeted Talent","Astra North Infoteck Inc.","Aptiv","EY","Rubicon Path","Cognizant","Source Code","Royal Bank of Canada"],"cities":[{"city":"Toronto","n":377},{"city":"Vancouver","n":107},{"city":"Montreal","n":98},{"city":"Ottawa","n":63},{"city":"Calgary","n":42},{"city":"Halifax","n":22}]},{"role":"QA / Test","n":980,"remote":{"pct":13.2,"n":972},"salary":{"median":93000,"p25":77500,"p75":108500,"n":193},"skills":{"n":463,"insufficient":false,"items":[{"skill":"Stakeholder","n":145,"pct":31.3},{"skill":"Agile / Scrum","n":144,"pct":31.1},{"skill":"REST API","n":117,"pct":25.3},{"skill":"Python","n":110,"pct":23.8},{"skill":"SQL","n":92,"pct":19.9},{"skill":"Jira","n":88,"pct":19.0},{"skill":"AI / ML","n":86,"pct":18.6},{"skill":"Git","n":82,"pct":17.7},{"skill":"Azure","n":74,"pct":16.0},{"skill":"Excel","n":65,"pct":14.0},{"skill":"JavaScript","n":64,"pct":13.8},{"skill":"UAT","n":43,"pct":9.3},{"skill":"AWS","n":37,"pct":8.0},{"skill":"Linux","n":27,"pct":5.8}]},"titles":["QA Automation Engineer","Senior QA Engineer","Quality Engineer","Quality Assurance Engineer","Test Engineer","QA Analyst"],"employers":["Targeted Talent","Astra North Infoteck Inc.","Cognizant","Fortinet","Source Code","Rubicon Path","CGI","Insight Global"],"cities":[{"city":"Toronto","n":361},{"city":"Vancouver","n":122},{"city":"Montreal","n":92},{"city":"Ottawa","n":51},{"city":"Calgary","n":43},{"city":"Kitchener-Waterloo","n":26}]},{"role":"Solutions / Implementation Consultant","n":969,"remote":{"pct":12.6,"n":868},"salary":{"median":135922,"p25":110000,"p75":170000,"n":129},"skills":{"n":290,"insufficient":false,"items":[{"skill":"Stakeholder","n":171,"pct":59.0},{"skill":"AI / ML","n":92,"pct":31.7},{"skill":"AWS","n":59,"pct":20.3},{"skill":"REST API","n":49,"pct":16.9},{"skill":"Azure","n":45,"pct":15.5},{"skill":"Agile / Scrum","n":40,"pct":13.8},{"skill":"Salesforce","n":37,"pct":12.8},{"skill":"SQL","n":33,"pct":11.4},{"skill":"Python","n":26,"pct":9.0},{"skill":"Requirements","n":26,"pct":9.0},{"skill":"GCP","n":25,"pct":8.6},{"skill":"SAP","n":22,"pct":7.6},{"skill":"JavaScript","n":22,"pct":7.6},{"skill":"UAT","n":18,"pct":6.2}]},"titles":["Solutions Architect","Solution Architect","Implementation Consultant","Digital Workforce Transformation - UKG Pro Implementation Senior Consultant","Implementation Specialist","Solutions Consultant"],"employers":["EY","Insight Global","Accenture","Softchoice","Amazon Web Services Canada, Inc.","Jobgether","Targeted Talent","Vision33"],"cities":[{"city":"Toronto","n":362},{"city":"Vancouver","n":67},{"city":"Ottawa","n":61},{"city":"Montreal","n":58},{"city":"Calgary","n":54},{"city":"Quebec City","n":24}]},{"role":"Support / Service Desk","n":935,"remote":{"pct":11.5,"n":707},"salary":{"median":72500,"p25":60000,"p75":87500,"n":176},"skills":{"n":450,"insufficient":false,"items":[{"skill":"Stakeholder","n":104,"pct":23.1},{"skill":"ITIL","n":88,"pct":19.6},{"skill":"SQL","n":82,"pct":18.2},{"skill":"Azure","n":63,"pct":14.0},{"skill":"ServiceNow","n":59,"pct":13.1},{"skill":"Linux","n":57,"pct":12.7},{"skill":"Excel","n":54,"pct":12.0},{"skill":"Python","n":49,"pct":10.9},{"skill":"AI / ML","n":48,"pct":10.7},{"skill":"SharePoint","n":45,"pct":10.0},{"skill":"Jira","n":43,"pct":9.6},{"skill":"REST API","n":35,"pct":7.8},{"skill":"Agile / Scrum","n":34,"pct":7.6},{"skill":"AWS","n":24,"pct":5.3}]},"titles":["user support technician","IT Support Specialist","Service Desk Analyst","IT Support Technician","Technical Support Analyst","Application Support Analyst"],"employers":["Compugen Inc","Royal Bank of Canada","Scotiabank","TD Bank","KPMG Canada","CGI","Source Code","Global Elite Empire Consultants"],"cities":[{"city":"Toronto","n":299},{"city":"Montreal","n":90},{"city":"Vancouver","n":85},{"city":"Ottawa","n":61},{"city":"Calgary","n":42},{"city":"Edmonton","n":24}]},{"role":"IT Operations / NOC / SRE","n":868,"remote":{"pct":15.0,"n":748},"salary":{"median":117500,"p25":95500,"p75":140540,"n":187},"skills":{"n":367,"insufficient":false,"items":[{"skill":"Stakeholder","n":130,"pct":35.4},{"skill":"Python","n":99,"pct":27.0},{"skill":"AI / ML","n":84,"pct":22.9},{"skill":"Azure","n":78,"pct":21.3},{"skill":"AWS","n":78,"pct":21.3},{"skill":"Linux","n":71,"pct":19.3},{"skill":"Excel","n":63,"pct":17.2},{"skill":"GCP","n":49,"pct":13.4},{"skill":"SQL","n":47,"pct":12.8},{"skill":"Git","n":38,"pct":10.4},{"skill":"Power BI","n":29,"pct":7.9},{"skill":"REST API","n":28,"pct":7.6},{"skill":"ServiceNow","n":24,"pct":6.5},{"skill":"ITIL","n":24,"pct":6.5}]},"titles":["Site Reliability Engineer","Senior Site Reliability Engineer","Operations Analyst","Senior Infrastructure Analyst","Site Reliability Engineer / Platform Operations Engineer","Gestionnaire, Infrastructure et services infonuagiques"],"employers":["Targeted Talent","TEHORA","Astra North Infoteck Inc.","remote zest jobs","Royal Bank of Canada","Google","Miller Thomson","Jose Merciline"],"cities":[{"city":"Toronto","n":270},{"city":"Montreal","n":95},{"city":"Vancouver","n":73},{"city":"Ottawa","n":62},{"city":"Calgary","n":31},{"city":"Kitchener-Waterloo","n":30}]},{"role":"Financial / Accounting Analyst","n":787,"remote":{"pct":10.8,"n":620},"salary":{"median":91500,"p25":75000,"p75":115750,"n":93},"skills":{"n":448,"insufficient":false,"items":[{"skill":"Stakeholder","n":241,"pct":53.8},{"skill":"Excel","n":203,"pct":45.3},{"skill":"Power BI","n":59,"pct":13.2},{"skill":"SQL","n":54,"pct":12.1},{"skill":"AI / ML","n":49,"pct":10.9},{"skill":"Oracle","n":43,"pct":9.6},{"skill":"SAP","n":38,"pct":8.5},{"skill":"Python","n":37,"pct":8.3},{"skill":"Tableau","n":26,"pct":5.8},{"skill":"UAT","n":15,"pct":3.3},{"skill":"Agile / Scrum","n":15,"pct":3.3},{"skill":"Process mapping","n":14,"pct":3.1},{"skill":"Data warehouse","n":10,"pct":2.2},{"skill":"Salesforce","n":8,"pct":1.8}]},"titles":["financial analyst","Financial Analyst","senior financial analyst","Financial Reporting Analyst","Senior Financial Analyst","Finance Manager"],"employers":["td","bmo","TD Bank","Deloitte","cibc","omers","sunlife","Royal Bank of Canada"],"cities":[{"city":"Toronto","n":322},{"city":"Montreal","n":85},{"city":"Vancouver","n":59},{"city":"Calgary","n":53},{"city":"Ottawa","n":33},{"city":"Kitchener-Waterloo","n":22}]},{"role":"Sales / Business Development","n":764,"remote":{"pct":15.0,"n":692},"salary":{"median":95000,"p25":72500,"p75":140000,"n":112},"skills":{"n":349,"insufficient":false,"items":[{"skill":"Stakeholder","n":110,"pct":31.5},{"skill":"Salesforce","n":63,"pct":18.1},{"skill":"Excel","n":51,"pct":14.6},{"skill":"AI / ML","n":38,"pct":10.9},{"skill":"Power BI","n":13,"pct":3.7},{"skill":"SQL","n":10,"pct":2.9},{"skill":"REST API","n":10,"pct":2.9},{"skill":"Tableau","n":8,"pct":2.3},{"skill":"Python","n":6,"pct":1.7},{"skill":"Agile / Scrum","n":6,"pct":1.7},{"skill":"SAP","n":5,"pct":1.4},{"skill":"Requirements","n":5,"pct":1.4},{"skill":"PMP","n":5,"pct":1.4},{"skill":"Process mapping","n":4,"pct":1.1}]},"titles":["business development officer","Account Executive","Account Manager","Sales Engineer","Sales Development Representative","Business Development Manager"],"employers":["neofinancial","bmo","Samsara","td","Kognitive Sales Solutions","jobber","SaskTel","Amazon"],"cities":[{"city":"Toronto","n":212},{"city":"Vancouver","n":105},{"city":"Calgary","n":73},{"city":"Montreal","n":53},{"city":"Ottawa","n":45},{"city":"Edmonton","n":36}]},{"role":"Systems / IT Analyst","n":707,"remote":{"pct":18.9,"n":296},"salary":{"median":100000,"p25":82500,"p75":110000,"n":78},"skills":{"n":509,"insufficient":false,"items":[{"skill":"Stakeholder","n":216,"pct":42.4},{"skill":"SQL","n":130,"pct":25.5},{"skill":"Excel","n":73,"pct":14.3},{"skill":"Agile / Scrum","n":71,"pct":13.9},{"skill":"Azure","n":70,"pct":13.8},{"skill":"Power BI","n":65,"pct":12.8},{"skill":"AI / ML","n":56,"pct":11.0},{"skill":"Process mapping","n":54,"pct":10.6},{"skill":"REST API","n":48,"pct":9.4},{"skill":"Python","n":47,"pct":9.2},{"skill":"ITIL","n":46,"pct":9.0},{"skill":"Requirements","n":46,"pct":9.0},{"skill":"UAT","n":45,"pct":8.8},{"skill":"Oracle","n":41,"pct":8.1}]},"titles":["information technology (IT) analyst","Systems Analyst","IT Analyst","Business System Analyst","analyst, computer","systems analyst"],"employers":["FYidoctors","Rubicon Path","Royal Bank of Canada","Miller Thomson","Procom","vacancy target jobs","Scotiabank","FlexBoard"],"cities":[{"city":"Toronto","n":210},{"city":"Vancouver","n":66},{"city":"Montreal","n":38},{"city":"Calgary","n":31},{"city":"Ottawa","n":24},{"city":"Edmonton","n":21}]},{"role":"Data Analyst","n":651,"remote":{"pct":10.5,"n":390},"salary":{"median":85000,"p25":75000,"p75":107618,"n":156},"skills":{"n":433,"insufficient":false,"items":[{"skill":"SQL","n":292,"pct":67.4},{"skill":"Stakeholder","n":252,"pct":58.2},{"skill":"Power BI","n":206,"pct":47.6},{"skill":"Python","n":201,"pct":46.4},{"skill":"Excel","n":161,"pct":37.2},{"skill":"Tableau","n":136,"pct":31.4},{"skill":"AI / ML","n":89,"pct":20.6},{"skill":"ETL","n":74,"pct":17.1},{"skill":"Data warehouse","n":73,"pct":16.9},{"skill":"Azure","n":56,"pct":12.9},{"skill":"Agile / Scrum","n":50,"pct":11.5},{"skill":"Looker","n":41,"pct":9.5},{"skill":"Snowflake","n":41,"pct":9.5},{"skill":"Databricks","n":41,"pct":9.5}]},"titles":["Data Analyst","Senior Data Analyst","data analyst - informatics and systems","Business Data Analyst","business data analyst","Junior Data Analyst"],"employers":["vacancy target jobs","Royal Bank of Canada","remote zest jobs","Canadian Cancer Society","FlexBoard","Insight Global","relay","vacancy global pro"],"cities":[{"city":"Toronto","n":192},{"city":"Montreal","n":64},{"city":"Vancouver","n":61},{"city":"Calgary","n":26},{"city":"Edmonton","n":22},{"city":"Ottawa","n":15}]},{"role":"Data Engineer","n":614,"remote":{"pct":14.8,"n":602},"salary":{"median":125000,"p25":108000,"p75":147600,"n":172},"skills":{"n":277,"insufficient":false,"items":[{"skill":"SQL","n":223,"pct":80.5},{"skill":"Python","n":213,"pct":76.9},{"skill":"ETL","n":162,"pct":58.5},{"skill":"Stakeholder","n":156,"pct":56.3},{"skill":"Data warehouse","n":133,"pct":48.0},{"skill":"AI / ML","n":120,"pct":43.3},{"skill":"Azure","n":118,"pct":42.6},{"skill":"AWS","n":109,"pct":39.4},{"skill":"Databricks","n":102,"pct":36.8},{"skill":"Spark","n":97,"pct":35.0},{"skill":"Snowflake","n":95,"pct":34.3},{"skill":"Agile / Scrum","n":83,"pct":30.0},{"skill":"Git","n":77,"pct":27.8},{"skill":"Power BI","n":66,"pct":23.8}]},"titles":["Data Engineer","Senior Data Engineer","data engineer","Principal Data Engineer","Senior Manager, Data Engineering","2 - Senior Data Engineer"],"employers":["Royal Bank of Canada","Targeted Talent","Astra North Infoteck Inc.","CGI","Tiger Analytics Inc.","Jobgether","Mercor","Lumenalta"],"cities":[{"city":"Toronto","n":254},{"city":"Montreal","n":67},{"city":"Vancouver","n":52},{"city":"Edmonton","n":18},{"city":"Calgary","n":16},{"city":"Halifax","n":13}]},{"role":"Product Owner / Manager","n":594,"remote":{"pct":16.2,"n":591},"salary":{"median":132500,"p25":110000,"p75":157500,"n":106},"skills":{"n":103,"insufficient":false,"items":[{"skill":"Stakeholder","n":79,"pct":76.7},{"skill":"Agile / Scrum","n":47,"pct":45.6},{"skill":"AI / ML","n":40,"pct":38.8},{"skill":"REST API","n":15,"pct":14.6},{"skill":"Azure","n":12,"pct":11.7},{"skill":"SQL","n":11,"pct":10.7},{"skill":"Jira","n":10,"pct":9.7},{"skill":"Python","n":9,"pct":8.7},{"skill":"AWS","n":9,"pct":8.7},{"skill":"GCP","n":8,"pct":7.8},{"skill":"UAT","n":7,"pct":6.8},{"skill":"Confluence","n":6,"pct":5.8},{"skill":"Requirements","n":6,"pct":5.8},{"skill":"Excel","n":5,"pct":4.9}]},"titles":["Senior Product Manager","Product Owner","Product Manager","Technical Product Manager","Technical Product Owner","Senior Product Manager - AI"],"employers":["Autodesk","Targeted Talent","Jobgether","Mitacs","TEHORA","Rubicon Path","bmo","Manulife"],"cities":[{"city":"Toronto","n":203},{"city":"Vancouver","n":70},{"city":"Montreal","n":47},{"city":"Ottawa","n":28},{"city":"Calgary","n":22},{"city":"Kitchener-Waterloo","n":16}]},{"role":"Banking / Financial services (front-office)","n":390,"remote":{"pct":9.0,"n":390},"salary":{"median":null,"n":2},"skills":{"n":381,"insufficient":false,"items":[{"skill":"Excel","n":106,"pct":27.8},{"skill":"Stakeholder","n":57,"pct":15.0},{"skill":"Power BI","n":2,"pct":0.5},{"skill":"Tableau","n":2,"pct":0.5},{"skill":"Salesforce","n":2,"pct":0.5},{"skill":"Agile / Scrum","n":1,"pct":0.3},{"skill":"JavaScript","n":1,"pct":0.3},{"skill":"AI / ML","n":1,"pct":0.3}]},"titles":["Personal Banking Associate","Personal Banker","Mortgage Specialist","Personal Banking Associate Trainee","Mobile Mortgage Specialist","Branch Manager"],"employers":["td","bmo","TD Bank","cibc","neofinancial","fairstone","rbc","Canada ICI Capital Corporation"],"cities":[{"city":"Montreal","n":44},{"city":"Toronto","n":38},{"city":"Vancouver","n":24},{"city":"Calgary","n":23},{"city":"Quebec City","n":20},{"city":"Edmonton","n":15}]},{"role":"ServiceNow (admin/dev/consultant)","n":368,"remote":{"pct":12.1,"n":141},"salary":{"median":120000,"p25":108900,"p75":128500,"n":37},"skills":{"n":183,"insufficient":false,"items":[{"skill":"ServiceNow","n":183,"pct":100.0},{"skill":"Stakeholder","n":121,"pct":66.1},{"skill":"Agile / Scrum","n":85,"pct":46.4},{"skill":"REST API","n":82,"pct":44.8},{"skill":"ITIL","n":67,"pct":36.6},{"skill":"JavaScript","n":63,"pct":34.4},{"skill":"Process mapping","n":33,"pct":18.0},{"skill":"UAT","n":29,"pct":15.8},{"skill":"Azure","n":28,"pct":15.3},{"skill":"AI / ML","n":25,"pct":13.7},{"skill":"Jira","n":21,"pct":11.5},{"skill":"Requirements","n":19,"pct":10.4},{"skill":"Excel","n":11,"pct":6.0},{"skill":"Git","n":11,"pct":6.0}]},"titles":["ServiceNow Developer","Senior Consultant- ServiceNow Developer","ServiceNow Business Process Consultant - ITSM AND HRSD","ServiceNow Architect","ServiceNow Technical Architect","ServiceNow System Administrator"],"employers":["EY","KPMG Canada","Deloitte","Astra North Infoteck Inc.","KPMG","Forhyre","US Tech Solutions","Scotiabank"],"cities":[{"city":"Toronto","n":110},{"city":"Montreal","n":35},{"city":"Vancouver","n":34},{"city":"Ottawa","n":31},{"city":"Calgary","n":25},{"city":"Quebec City","n":11}]},{"role":"Network / Infrastructure","n":365,"remote":{"pct":11.3,"n":309},"salary":{"median":108400,"p25":90000,"p75":125000,"n":103},"skills":{"n":181,"insufficient":false,"items":[{"skill":"Stakeholder","n":44,"pct":24.3},{"skill":"Azure","n":39,"pct":21.5},{"skill":"Linux","n":37,"pct":20.4},{"skill":"Python","n":33,"pct":18.2},{"skill":"AWS","n":23,"pct":12.7},{"skill":"AI / ML","n":19,"pct":10.5},{"skill":"ITIL","n":18,"pct":9.9},{"skill":"Git","n":18,"pct":9.9},{"skill":"Excel","n":11,"pct":6.1},{"skill":"GCP","n":8,"pct":4.4},{"skill":"REST API","n":8,"pct":4.4},{"skill":"ServiceNow","n":7,"pct":3.9},{"skill":"Agile / Scrum","n":7,"pct":3.9},{"skill":"Cloud cert","n":6,"pct":3.3}]},"titles":["computer network technician","network administrator","Network Engineer","Network Analyst","Senior Network Engineer","network system administrator"],"employers":["Targeted Talent","Aptiv","Accenture","Alimentiv","Fortinet","Cognizant","Deloitte","Kyndryl Canada"],"cities":[{"city":"Toronto","n":91},{"city":"Vancouver","n":50},{"city":"Ottawa","n":33},{"city":"Montreal","n":25},{"city":"Calgary","n":17},{"city":"Regina","n":8}]},{"role":"Architect (data/software/enterprise/cloud)","n":352,"remote":{"pct":11.8,"n":340},"salary":{"median":155000,"p25":125000,"p75":176134,"n":63},"skills":{"n":127,"insufficient":false,"items":[{"skill":"Stakeholder","n":74,"pct":58.3},{"skill":"AI / ML","n":56,"pct":44.1},{"skill":"Azure","n":53,"pct":41.7},{"skill":"AWS","n":51,"pct":40.2},{"skill":"SQL","n":33,"pct":26.0},{"skill":"REST API","n":28,"pct":22.0},{"skill":"Agile / Scrum","n":26,"pct":20.5},{"skill":"Python","n":25,"pct":19.7},{"skill":"GCP","n":25,"pct":19.7},{"skill":"ETL","n":20,"pct":15.7},{"skill":"Data warehouse","n":19,"pct":15.0},{"skill":"Git","n":16,"pct":12.6},{"skill":"Databricks","n":13,"pct":10.2},{"skill":"Power BI","n":11,"pct":8.7}]},"titles":["Data Architect","Enterprise Architect","Software Architect","Senior Data Architect","Cloud Architect","Senior Cloud Architect, Delivery (GenAI)"],"employers":["EY","Sun Life","Kyndryl","Best Buy Canada","DoiT","P@thlion Staffing Careers","Stantec","Rubicon Path"],"cities":[{"city":"Toronto","n":142},{"city":"Montreal","n":26},{"city":"Ottawa","n":22},{"city":"Calgary","n":22},{"city":"Vancouver","n":21},{"city":"Edmonton","n":17}]},{"role":"Technical Account / Customer Success","n":340,"remote":{"pct":16.3,"n":338},"salary":{"median":95150,"p25":77500,"p75":124600,"n":102},"skills":{"n":62,"insufficient":false,"items":[{"skill":"Stakeholder","n":32,"pct":51.6},{"skill":"Salesforce","n":26,"pct":41.9},{"skill":"AI / ML","n":14,"pct":22.6},{"skill":"Excel","n":9,"pct":14.5},{"skill":"REST API","n":6,"pct":9.7},{"skill":"SQL","n":5,"pct":8.1},{"skill":"AWS","n":5,"pct":8.1},{"skill":"Python","n":4,"pct":6.5},{"skill":"JavaScript","n":4,"pct":6.5},{"skill":"GCP","n":3,"pct":4.8},{"skill":"Agile / Scrum","n":3,"pct":4.8},{"skill":"PMP","n":3,"pct":4.8},{"skill":"Power BI","n":2,"pct":3.2},{"skill":"Tableau","n":2,"pct":3.2}]},"titles":["Customer Success Manager","Technical Account Manager","Senior Customer Success Manager","Client Success Manager","Enterprise Customer Success Manager","Customer Success Specialist"],"employers":["Docebo","Global Elite Empire Consultants","Targeted Talent","Boomi","Themis Solutions","Amazon Web Services Canada, Inc.","EventConnect","CrowdStrike"],"cities":[{"city":"Toronto","n":117},{"city":"Vancouver","n":29},{"city":"Ottawa","n":18},{"city":"Montreal","n":15},{"city":"Calgary","n":12},{"city":"Kitchener-Waterloo","n":7}]},{"role":"BI / Reporting Analyst","n":299,"remote":{"pct":9.1,"n":265},"salary":{"median":94939,"p25":78000,"p75":106080,"n":56},"skills":{"n":133,"insufficient":false,"items":[{"skill":"SQL","n":93,"pct":69.9},{"skill":"Power BI","n":90,"pct":67.7},{"skill":"Stakeholder","n":88,"pct":66.2},{"skill":"Excel","n":46,"pct":34.6},{"skill":"Python","n":42,"pct":31.6},{"skill":"ETL","n":37,"pct":27.8},{"skill":"AI / ML","n":34,"pct":25.6},{"skill":"Data warehouse","n":30,"pct":22.6},{"skill":"Azure","n":26,"pct":19.5},{"skill":"Tableau","n":23,"pct":17.3},{"skill":"Agile / Scrum","n":20,"pct":15.0},{"skill":"Databricks","n":19,"pct":14.3},{"skill":"Snowflake","n":16,"pct":12.0},{"skill":"Power Automate","n":16,"pct":12.0}]},"titles":["Power BI Developer","Business Intelligence Analyst","Senior BI Analyst","Business Intelligence Analyst III","Senior Reporting Analyst","Business Intelligence Developer"],"employers":["CGI","Targeted Talent","Amazon","Astra North Infoteck Inc.","Insight Global","Sun Life","Tata Consultancy Services","Jose Merciline"],"cities":[{"city":"Toronto","n":116},{"city":"Montreal","n":39},{"city":"Vancouver","n":30},{"city":"Edmonton","n":12},{"city":"Quebec City","n":10},{"city":"Calgary","n":9}]},{"role":"IT Management","n":269,"remote":{"pct":18.8,"n":261},"salary":{"median":167500,"p25":139400,"p75":210000,"n":51},"skills":{"n":80,"insufficient":false,"items":[{"skill":"Stakeholder","n":45,"pct":56.2},{"skill":"AI / ML","n":29,"pct":36.2},{"skill":"AWS","n":19,"pct":23.8},{"skill":"Agile / Scrum","n":19,"pct":23.8},{"skill":"REST API","n":17,"pct":21.2},{"skill":"Python","n":14,"pct":17.5},{"skill":"Azure","n":13,"pct":16.2},{"skill":"Git","n":10,"pct":12.5},{"skill":"SQL","n":8,"pct":10.0},{"skill":"Linux","n":8,"pct":10.0},{"skill":"GCP","n":7,"pct":8.8},{"skill":"ITIL","n":5,"pct":6.2},{"skill":"React","n":5,"pct":6.2},{"skill":"Snowflake","n":4,"pct":5.0}]},"titles":["IT Manager","Software Engineering Manager","Director of Software Development","Engineering Manager","Director of Engineering","Director of Software Engineering"],"employers":["Targeted Talent","GitLab","Canonical","Jobgether","EverCommerce Solutions","Alteo","1password","TD Bank"],"cities":[{"city":"Toronto","n":95},{"city":"Vancouver","n":40},{"city":"Montreal","n":15},{"city":"Edmonton","n":10},{"city":"Ottawa","n":10},{"city":"Calgary","n":9}]},{"role":"Salesforce (admin/dev/consultant)","n":247,"remote":{"pct":10.3,"n":232},"salary":{"median":105674,"p25":95050,"p75":122500,"n":54},"skills":{"n":73,"insufficient":false,"items":[{"skill":"Salesforce","n":73,"pct":100.0},{"skill":"Stakeholder","n":50,"pct":68.5},{"skill":"Agile / Scrum","n":35,"pct":47.9},{"skill":"REST API","n":24,"pct":32.9},{"skill":"AI / ML","n":18,"pct":24.7},{"skill":"Jira","n":17,"pct":23.3},{"skill":"Requirements","n":17,"pct":23.3},{"skill":"UAT","n":14,"pct":19.2},{"skill":"Git","n":14,"pct":19.2},{"skill":"Process mapping","n":12,"pct":16.4},{"skill":"JavaScript","n":12,"pct":16.4},{"skill":"Azure","n":11,"pct":15.1},{"skill":"SQL","n":7,"pct":9.6},{"skill":"Confluence","n":7,"pct":9.6}]},"titles":["Salesforce Solution Architect","Salesforce Administrator","Salesforce Developer","Salesforce Business Analyst","Senior Salesforce Developer","Senior Manager, Salesforce Solution Architect"],"employers":["Astra North Infoteck Inc.","NeuraFlash, Part of Accenture","McKesson","Open Roles","Maarut","MDAEdge","NeuraFlash","Connor, Clark & Lunn Financial Group"],"cities":[{"city":"Toronto","n":94},{"city":"Vancouver","n":25},{"city":"Montreal","n":22},{"city":"Calgary","n":11},{"city":"Ottawa","n":11},{"city":"Quebec City","n":9}]},{"role":"ERP (SAP / NetSuite)","n":214,"remote":{"pct":12.3,"n":195},"salary":{"median":120375,"p25":100000,"p75":143400,"n":20},"skills":{"n":52,"insufficient":false,"items":[{"skill":"Stakeholder","n":27,"pct":51.9},{"skill":"SAP","n":25,"pct":48.1},{"skill":"Oracle","n":16,"pct":30.8},{"skill":"AI / ML","n":12,"pct":23.1},{"skill":"Requirements","n":11,"pct":21.2},{"skill":"UAT","n":10,"pct":19.2},{"skill":"Agile / Scrum","n":9,"pct":17.3},{"skill":"Excel","n":7,"pct":13.5},{"skill":"Salesforce","n":4,"pct":7.7},{"skill":"SQL","n":3,"pct":5.8},{"skill":"Process mapping","n":3,"pct":5.8},{"skill":"Data warehouse","n":2,"pct":3.8},{"skill":"GCP","n":2,"pct":3.8},{"skill":"Gap analysis","n":2,"pct":3.8}]},"titles":["SAP FICO Consultant","SAP Functional Consultant","Senior Consultant - SAP Datasphere","SAP SuccessFactors Consultant","SAP SuccessFactors Consulting Manager","SAP SuccessFactors Employee Central Senior Consultant"],"employers":["EY","Oracle","Sapsol Technologies Inc","Ernst & Young Advisory Services Sdn Bhd","Infosys","Workhoppers","GURUS Solutions","Riveron"],"cities":[{"city":"Toronto","n":72},{"city":"Montreal","n":24},{"city":"Calgary","n":17},{"city":"Vancouver","n":12},{"city":"Kitchener-Waterloo","n":4},{"city":"Winnipeg","n":3}]},{"role":"Engineering (non-software)","n":202,"remote":{"pct":4.0,"n":202},"salary":{"median":120000,"p25":105000,"p75":137500,"n":23},"skills":{"n":80,"insufficient":false,"items":[{"skill":"Stakeholder","n":25,"pct":31.2},{"skill":"Excel","n":13,"pct":16.2},{"skill":"Agile / Scrum","n":5,"pct":6.2},{"skill":"REST API","n":3,"pct":3.8},{"skill":"PMP","n":3,"pct":3.8},{"skill":"SAP","n":2,"pct":2.5},{"skill":"AI / ML","n":2,"pct":2.5},{"skill":"SQL","n":1,"pct":1.2},{"skill":"Python","n":1,"pct":1.2},{"skill":"Airflow","n":1,"pct":1.2},{"skill":"Jira","n":1,"pct":1.2},{"skill":"Process mapping","n":1,"pct":1.2},{"skill":"Linux","n":1,"pct":1.2}]},"titles":["Electrical Engineer","Mechanical Engineer","Process Engineer","Structural Engineer","Senior Mechanical Engineer","Senior Structural Engineer"],"employers":["Stantec","Rimkus","Vista Projects Limited","Phasor Engineering Inc","AtkinsRéalis","AECOM","Hatch","BBA Consultants"],"cities":[{"city":"Calgary","n":61},{"city":"Toronto","n":25},{"city":"Vancouver","n":23},{"city":"Edmonton","n":19},{"city":"Ottawa","n":17},{"city":"Montreal","n":11}]},{"role":"Database / DBA","n":200,"remote":{"pct":10.9,"n":165},"salary":{"median":97500,"p25":90000,"p75":119284,"n":37},"skills":{"n":95,"insufficient":false,"items":[{"skill":"SQL","n":44,"pct":46.3},{"skill":"Oracle","n":24,"pct":25.3},{"skill":"Azure","n":21,"pct":22.1},{"skill":"Python","n":19,"pct":20.0},{"skill":"Stakeholder","n":16,"pct":16.8},{"skill":"Excel","n":14,"pct":14.7},{"skill":"Data warehouse","n":14,"pct":14.7},{"skill":"AWS","n":13,"pct":13.7},{"skill":"Linux","n":13,"pct":13.7},{"skill":"Git","n":10,"pct":10.5},{"skill":"REST API","n":9,"pct":9.5},{"skill":"AI / ML","n":9,"pct":9.5},{"skill":"Power BI","n":8,"pct":8.4},{"skill":"GCP","n":8,"pct":8.4}]},"titles":["Database Administrator","database analyst","data administrator","DBA (database analyst)","Senior Database Geologist","Senior Database Administrator"],"employers":["Targeted Talent","Stantec","Astra North Infoteck Inc.","Source Code","Alteo","Capco","Softchoice","The Globe and Mail"],"cities":[{"city":"Toronto","n":71},{"city":"Montreal","n":25},{"city":"Vancouver","n":14},{"city":"Calgary","n":12},{"city":"Winnipeg","n":8},{"city":"Edmonton","n":7}]},{"role":"Administrative / Clerical","n":184,"remote":{"pct":6.9,"n":101},"salary":{"median":59500,"p25":47000,"p75":72500,"n":15},"skills":{"n":132,"insufficient":false,"items":[{"skill":"Excel","n":52,"pct":39.4},{"skill":"Stakeholder","n":21,"pct":15.9},{"skill":"SharePoint","n":9,"pct":6.8},{"skill":"AI / ML","n":4,"pct":3.0},{"skill":"Process mapping","n":3,"pct":2.3},{"skill":"Salesforce","n":2,"pct":1.5},{"skill":"SAP","n":2,"pct":1.5},{"skill":"Tableau","n":1,"pct":0.8},{"skill":"SQL","n":1,"pct":0.8},{"skill":"Python","n":1,"pct":0.8},{"skill":"Requirements","n":1,"pct":0.8},{"skill":"Agile / Scrum","n":1,"pct":0.8},{"skill":"REST API","n":1,"pct":0.8}]},"titles":["office administrator","office manager","administrative officer","Administrative Assistant","Executive Assistant","Receptionist"],"employers":["bmo","cibc","ubc","BioScript Solutions","Groupe Vision","Pathfind","cenovus","Mississauga Hyundai"],"cities":[{"city":"Toronto","n":40},{"city":"Vancouver","n":38},{"city":"Calgary","n":18},{"city":"Edmonton","n":16},{"city":"Montreal","n":11},{"city":"Ottawa","n":10}]},{"role":"IT (general)","n":95,"remote":{"pct":12.2,"n":74},"salary":{"median":122500,"p25":95000,"p75":135000,"n":11},"skills":{"n":36,"insufficient":false,"items":[{"skill":"AI / ML","n":7,"pct":19.4},{"skill":"Stakeholder","n":6,"pct":16.7},{"skill":"Python","n":5,"pct":13.9},{"skill":"ITIL","n":5,"pct":13.9},{"skill":"Agile / Scrum","n":5,"pct":13.9},{"skill":"Excel","n":4,"pct":11.1},{"skill":"SQL","n":3,"pct":8.3},{"skill":"Azure","n":2,"pct":5.6},{"skill":"Jira","n":2,"pct":5.6},{"skill":"Requirements","n":2,"pct":5.6},{"skill":"Linux","n":2,"pct":5.6},{"skill":"Power BI","n":1,"pct":2.8},{"skill":"SSRS","n":1,"pct":2.8},{"skill":"ETL","n":1,"pct":2.8}]},"titles":["manager, IT (information technology) implementation","analyst, information technology (IT)","Director of Information Technology","Information Technology (IT)","Director, Information Technology","Information Technology Integrated Product Team Lead"],"employers":["uottawa","RTX Corporation","Contact Centre Growth Corp Inc","Aritzia","BioScript Solutions","Formations","aritzia","Conseil de la Nation Wendat"],"cities":[{"city":"Toronto","n":23},{"city":"Vancouver","n":15},{"city":"Montreal","n":7},{"city":"Ottawa","n":7},{"city":"Calgary","n":6},{"city":"Edmonton","n":5}]},{"role":"MSP / Managed Services","n":38,"remote":{"pct":8.1,"n":37},"salary":{"median":null,"n":7},"skills":{"n":10,"insufficient":true,"items":[]},"titles":["MSP Technician","Senior Technology Operations Analyst, AMS EC SuccessFactors, Managed Services Practice - Dieppe, NB","Analyst, Managed Services","Consultant, Managed Services","Microsoft Dynamics 365 F&O Senior Functional Consultant - Managed Services (Full Time Permanent[]","Principal Consultant, Managed Services Delivery (Remote)"],"employers":["MSP Hire, Inc.","EY","BDO Canada","Vena Solutions","IT Solutions Consulting","Green Peak Staffing Solutions","EPAM Systems, Inc.","Huron Consulting Group Inc."],"cities":[{"city":"Toronto","n":11},{"city":"Vancouver","n":5},{"city":"Halifax","n":3},{"city":"Kitchener-Waterloo","n":3},{"city":"Montreal","n":2},{"city":"Victoria","n":1}]},{"role":"Middleware / App Server Admin","n":16,"remote":{"pct":6.2,"n":16},"salary":{"median":null,"n":2},"skills":{"n":0,"insufficient":true,"items":[]},"titles":["Oracle WebLogic/Fusion Middleware Administrator","Senior Oracle WebLogic/Fusion Middleware Administrator","Oracle Middleware & Database Administrator","IT Middleware Services Advisor","Middleware Engineer","RQ08947 - Middleware Specialist - Junior"],"employers":["Stantec","Rubicon Path","DecisivEdge","Enbridge","Canadian Imperial Bank of Commerce","Optel Group","Workhoppers"],"cities":[{"city":"Toronto","n":5},{"city":"Edmonton","n":1},{"city":"Calgary","n":1},{"city":"Regina","n":1},{"city":"Vancouver","n":1},{"city":"Victoria","n":1}]}],"cities":[{"city":"Toronto","n":12128,"remote":{"pct":10.3,"n":11305},"salary":{"median":115000,"p25":90000,"p75":145000,"n":2084},"top_roles":[{"role":"Developer / Software Engineer","n":2151,"remote":10.0},{"role":"Data Scientist / ML / AI","n":663,"remote":8.6},{"role":"Business Analyst","n":542,"remote":3.4},{"role":"Project / Program Manager","n":501,"remote":7.0},{"role":"Security / Cyber","n":401,"remote":12.7},{"role":"DevOps / Cloud","n":377,"remote":9.1},{"role":"Solutions / Implementation Consultant","n":362,"remote":10.1},{"role":"QA / Test","n":361,"remote":7.8},{"role":"Financial / Accounting Analyst","n":322,"remote":12.4},{"role":"Support / Service Desk","n":299,"remote":9.8}],"skills":{"n":5748,"insufficient":false,"items":[{"skill":"Stakeholder","n":2970,"pct":51.7},{"skill":"AI / ML","n":1683,"pct":29.3},{"skill":"Python","n":1375,"pct":23.9},{"skill":"SQL","n":1290,"pct":22.4},{"skill":"Agile / Scrum","n":1133,"pct":19.7},{"skill":"Azure","n":925,"pct":16.1},{"skill":"Excel","n":916,"pct":15.9},{"skill":"REST API","n":894,"pct":15.6},{"skill":"AWS","n":841,"pct":14.6},{"skill":"Git","n":635,"pct":11.0}]}},{"city":"Vancouver","n":3814,"remote":{"pct":9.2,"n":3561},"salary":{"median":110000,"p25":84360,"p75":137500,"n":1007},"top_roles":[{"role":"Developer / Software Engineer","n":777,"remote":10.5},{"role":"Project / Program Manager","n":140,"remote":7.9},{"role":"Data Scientist / ML / AI","n":140,"remote":10.8},{"role":"Business Analyst","n":124,"remote":5.9},{"role":"QA / Test","n":122,"remote":8.2},{"role":"Security / Cyber","n":121,"remote":10.3},{"role":"DevOps / Cloud","n":107,"remote":12.5},{"role":"Sales / Business Development","n":105,"remote":9.2},{"role":"Support / Service Desk","n":85,"remote":10.1},{"role":"IT Operations / NOC / SRE","n":73,"remote":16.9}],"skills":{"n":1590,"insufficient":false,"items":[{"skill":"Stakeholder","n":580,"pct":36.5},{"skill":"AI / ML","n":341,"pct":21.4},{"skill":"Python","n":314,"pct":19.7},{"skill":"SQL","n":239,"pct":15.0},{"skill":"AWS","n":227,"pct":14.3},{"skill":"Agile / Scrum","n":225,"pct":14.2},{"skill":"Excel","n":208,"pct":13.1},{"skill":"REST API","n":187,"pct":11.8},{"skill":"Azure","n":170,"pct":10.7},{"skill":"Git","n":125,"pct":7.9}]}},{"city":"Montreal","n":3718,"remote":{"pct":7.6,"n":3482},"salary":{"median":110000,"p25":83100,"p75":135000,"n":262},"top_roles":[{"role":"Developer / Software Engineer","n":710,"remote":7.1},{"role":"Business Analyst","n":176,"remote":5.7},{"role":"Data Scientist / ML / AI","n":128,"remote":11.1},{"role":"Security / Cyber","n":113,"remote":5.6},{"role":"Project / Program Manager","n":110,"remote":4.6},{"role":"DevOps / Cloud","n":98,"remote":8.5},{"role":"IT Operations / NOC / SRE","n":95,"remote":12.8},{"role":"QA / Test","n":92,"remote":12.1},{"role":"Support / Service Desk","n":90,"remote":11.3},{"role":"Financial / Accounting Analyst","n":85,"remote":7.9}],"skills":{"n":1907,"insufficient":false,"items":[{"skill":"Stakeholder","n":647,"pct":33.9},{"skill":"Python","n":405,"pct":21.2},{"skill":"AI / ML","n":392,"pct":20.6},{"skill":"Agile / Scrum","n":373,"pct":19.6},{"skill":"Excel","n":325,"pct":17.0},{"skill":"SQL","n":315,"pct":16.5},{"skill":"Azure","n":246,"pct":12.9},{"skill":"REST API","n":241,"pct":12.6},{"skill":"AWS","n":215,"pct":11.3},{"skill":"Git","n":214,"pct":11.2}]}},{"city":"Calgary","n":2091,"remote":{"pct":8.9,"n":1974},"salary":{"median":102500,"p25":78000,"p75":135000,"n":208},"top_roles":[{"role":"Developer / Software Engineer","n":242,"remote":14.3},{"role":"Project / Program Manager","n":128,"remote":5.5},{"role":"Sales / Business Development","n":73,"remote":11.3},{"role":"Security / Cyber","n":68,"remote":13.8},{"role":"Business Analyst","n":67,"remote":7.4},{"role":"Engineering (non-software)","n":61,"remote":3.3},{"role":"Solutions / Implementation Consultant","n":54,"remote":12.2},{"role":"Financial / Accounting Analyst","n":53,"remote":2.0},{"role":"Data Scientist / ML / AI","n":45,"remote":15.9},{"role":"QA / Test","n":43,"remote":11.6}],"skills":{"n":824,"insufficient":false,"items":[{"skill":"Stakeholder","n":365,"pct":44.3},{"skill":"Excel","n":154,"pct":18.7},{"skill":"AI / ML","n":128,"pct":15.5},{"skill":"SQL","n":113,"pct":13.7},{"skill":"Python","n":106,"pct":12.9},{"skill":"Agile / Scrum","n":104,"pct":12.6},{"skill":"Azure","n":103,"pct":12.5},{"skill":"REST API","n":88,"pct":10.7},{"skill":"AWS","n":83,"pct":10.1},{"skill":"Power BI","n":70,"pct":8.5}]}},{"city":"Ottawa","n":2073,"remote":{"pct":8.6,"n":1985},"salary":{"median":105000,"p25":82500,"p75":123500,"n":402},"top_roles":[{"role":"Developer / Software Engineer","n":300,"remote":13.2},{"role":"Project / Program Manager","n":103,"remote":6.9},{"role":"Security / Cyber","n":84,"remote":2.5},{"role":"DevOps / Cloud","n":63,"remote":9.5},{"role":"IT Operations / NOC / SRE","n":62,"remote":16.9},{"role":"Support / Service Desk","n":61,"remote":6.8},{"role":"Solutions / Implementation Consultant","n":61,"remote":13.6},{"role":"QA / Test","n":51,"remote":11.8},{"role":"Business Analyst","n":48,"remote":8.3},{"role":"Sales / Business Development","n":45,"remote":9.3}],"skills":{"n":938,"insufficient":false,"items":[{"skill":"Stakeholder","n":306,"pct":32.6},{"skill":"Python","n":178,"pct":19.0},{"skill":"AI / ML","n":147,"pct":15.7},{"skill":"Agile / Scrum","n":137,"pct":14.6},{"skill":"Excel","n":116,"pct":12.4},{"skill":"Linux","n":99,"pct":10.6},{"skill":"Git","n":90,"pct":9.6},{"skill":"Azure","n":84,"pct":9.0},{"skill":"REST API","n":74,"pct":7.9},{"skill":"AWS","n":73,"pct":7.8}]}},{"city":"Edmonton","n":990,"remote":{"pct":17.0,"n":913},"salary":{"median":100000,"p25":75000,"p75":124000,"n":133},"top_roles":[{"role":"Developer / Software Engineer","n":101,"remote":25.8},{"role":"Project / Program Manager","n":48,"remote":18.8},{"role":"Business Analyst","n":38,"remote":3.6},{"role":"Sales / Business Development","n":36,"remote":8.8},{"role":"Data Scientist / ML / AI","n":32,"remote":30.0},{"role":"Support / Service Desk","n":24,"remote":16.7},{"role":"Data Analyst","n":22,"remote":18.8},{"role":"Systems / IT Analyst","n":21,"remote":23.5},{"role":"QA / Test","n":21,"remote":15.0},{"role":"Engineering (non-software)","n":19,"remote":5.3}],"skills":{"n":403,"insufficient":false,"items":[{"skill":"Stakeholder","n":145,"pct":36.0},{"skill":"Excel","n":75,"pct":18.6},{"skill":"SQL","n":74,"pct":18.4},{"skill":"AI / ML","n":64,"pct":15.9},{"skill":"Python","n":60,"pct":14.9},{"skill":"Azure","n":45,"pct":11.2},{"skill":"Agile / Scrum","n":44,"pct":10.9},{"skill":"Power BI","n":37,"pct":9.2},{"skill":"REST API","n":34,"pct":8.4},{"skill":"Git","n":32,"pct":7.9}]}},{"city":"Quebec City","n":949,"remote":{"pct":10.3,"n":894},"salary":{"median":105000,"p25":97875,"p75":130000,"n":44},"top_roles":[{"role":"Developer / Software Engineer","n":118,"remote":20.7},{"role":"Business Analyst","n":50,"remote":6.8},{"role":"IT Operations / NOC / SRE","n":29,"remote":17.9},{"role":"Project / Program Manager","n":26,"remote":15.4},{"role":"QA / Test","n":25,"remote":12.0},{"role":"Solutions / Implementation Consultant","n":24,"remote":18.8},{"role":"Security / Cyber","n":22,"remote":13.6},{"role":"DevOps / Cloud","n":20,"remote":25.0},{"role":"Banking / Financial services (front-office)","n":20,"remote":5.0},{"role":"Data Scientist / ML / AI","n":19,"remote":15.8}],"skills":{"n":505,"insufficient":false,"items":[{"skill":"Stakeholder","n":93,"pct":18.4},{"skill":"Excel","n":69,"pct":13.7},{"skill":"AI / ML","n":61,"pct":12.1},{"skill":"Agile / Scrum","n":60,"pct":11.9},{"skill":"Azure","n":51,"pct":10.1},{"skill":"REST API","n":42,"pct":8.3},{"skill":"Python","n":41,"pct":8.1},{"skill":"SQL","n":38,"pct":7.5},{"skill":"Power BI","n":33,"pct":6.5},{"skill":"Git","n":33,"pct":6.5}]}},{"city":"Kitchener-Waterloo","n":832,"remote":{"pct":10.8,"n":785},"salary":{"median":107500,"p25":80000,"p75":148400,"n":225},"top_roles":[{"role":"Developer / Software Engineer","n":176,"remote":13.0},{"role":"Data Scientist / ML / AI","n":40,"remote":2.5},{"role":"Project / Program Manager","n":33,"remote":6.1},{"role":"IT Operations / NOC / SRE","n":30,"remote":13.8},{"role":"QA / Test","n":26,"remote":30.8},{"role":"Financial / Accounting Analyst","n":22,"remote":5.9},{"role":"Systems / IT Analyst","n":20,"remote":18.2},{"role":"DevOps / Cloud","n":20,"remote":15.8},{"role":"Business Analyst","n":18,"remote":0.0},{"role":"Sales / Business Development","n":18,"remote":5.9}],"skills":{"n":455,"insufficient":false,"items":[{"skill":"Stakeholder","n":203,"pct":44.6},{"skill":"AI / ML","n":148,"pct":32.5},{"skill":"Python","n":96,"pct":21.1},{"skill":"Excel","n":84,"pct":18.5},{"skill":"SQL","n":72,"pct":15.8},{"skill":"Agile / Scrum","n":56,"pct":12.3},{"skill":"AWS","n":50,"pct":11.0},{"skill":"GCP","n":44,"pct":9.7},{"skill":"JavaScript","n":43,"pct":9.5},{"skill":"Azure","n":39,"pct":8.6}]}},{"city":"Halifax","n":513,"remote":{"pct":12.3,"n":465},"salary":{"median":92500,"p25":77050,"p75":110000,"n":67},"top_roles":[{"role":"Developer / Software Engineer","n":73,"remote":25.4},{"role":"Business Analyst","n":42,"remote":5.9},{"role":"DevOps / Cloud","n":22,"remote":22.7},{"role":"Support / Service Desk","n":20,"remote":11.1},{"role":"Project / Program Manager","n":17,"remote":5.9},{"role":"Financial / Accounting Analyst","n":16,"remote":0.0},{"role":"QA / Test","n":16,"remote":25.0},{"role":"Data Scientist / ML / AI","n":16,"remote":12.5},{"role":"Data Analyst","n":14,"remote":8.3},{"role":"Systems / IT Analyst","n":13,"remote":0.0}],"skills":{"n":274,"insufficient":false,"items":[{"skill":"Stakeholder","n":122,"pct":44.5},{"skill":"Python","n":63,"pct":23.0},{"skill":"SQL","n":61,"pct":22.3},{"skill":"Agile / Scrum","n":54,"pct":19.7},{"skill":"Excel","n":52,"pct":19.0},{"skill":"AI / ML","n":48,"pct":17.5},{"skill":"Azure","n":38,"pct":13.9},{"skill":"AWS","n":34,"pct":12.4},{"skill":"Git","n":33,"pct":12.0},{"skill":"REST API","n":29,"pct":10.6}]}},{"city":"Winnipeg","n":486,"remote":{"pct":13.9,"n":433},"salary":{"median":92500,"p25":71760,"p75":110000,"n":56},"top_roles":[{"role":"Developer / Software Engineer","n":60,"remote":22.4},{"role":"Business Analyst","n":19,"remote":8.3},{"role":"QA / Test","n":17,"remote":18.8},{"role":"Support / Service Desk","n":16,"remote":0.0},{"role":"Sales / Business Development","n":16,"remote":6.2},{"role":"Data Scientist / ML / AI","n":15,"remote":20.0},{"role":"Project / Program Manager","n":15,"remote":13.3},{"role":"Solutions / Implementation Consultant","n":15,"remote":10.0},{"role":"Systems / IT Analyst","n":13,"remote":0.0},{"role":"Security / Cyber","n":13,"remote":9.1}],"skills":{"n":233,"insufficient":false,"items":[{"skill":"Stakeholder","n":85,"pct":36.5},{"skill":"Excel","n":53,"pct":22.7},{"skill":"SQL","n":46,"pct":19.7},{"skill":"Agile / Scrum","n":37,"pct":15.9},{"skill":"Python","n":27,"pct":11.6},{"skill":"AI / ML","n":23,"pct":9.9},{"skill":"Azure","n":22,"pct":9.4},{"skill":"REST API","n":20,"pct":8.6},{"skill":"Power BI","n":19,"pct":8.2},{"skill":"Process mapping","n":19,"pct":8.2}]}},{"city":"London","n":297,"remote":{"pct":14.0,"n":272},"salary":{"median":87500,"p25":72500,"p75":110000,"n":40},"top_roles":[{"role":"Developer / Software Engineer","n":42,"remote":17.9},{"role":"Sales / Business Development","n":14,"remote":7.1},{"role":"Data Analyst","n":13,"remote":10.0},{"role":"Project / Program Manager","n":13,"remote":0.0},{"role":"Security / Cyber","n":11,"remote":18.2},{"role":"Data Scientist / ML / AI","n":11,"remote":18.2},{"role":"Systems / IT Analyst","n":9,"remote":0.0},{"role":"Support / Service Desk","n":8,"remote":16.7},{"role":"Business Analyst","n":7,"remote":25.0},{"role":"Solutions / Implementation Consultant","n":7,"remote":16.7}],"skills":{"n":178,"insufficient":false,"items":[{"skill":"Stakeholder","n":69,"pct":38.8},{"skill":"Python","n":41,"pct":23.0},{"skill":"SQL","n":32,"pct":18.0},{"skill":"AI / ML","n":31,"pct":17.4},{"skill":"Excel","n":26,"pct":14.6},{"skill":"Power BI","n":15,"pct":8.4},{"skill":"Azure","n":15,"pct":8.4},{"skill":"REST API","n":15,"pct":8.4},{"skill":"Agile / Scrum","n":14,"pct":7.9},{"skill":"AWS","n":12,"pct":6.7}]}},{"city":"Victoria","n":232,"remote":{"pct":8.9,"n":213},"salary":{"median":100000,"p25":75000,"p75":122500,"n":59},"top_roles":[{"role":"Developer / Software Engineer","n":34,"remote":16.1},{"role":"Data Scientist / ML / AI","n":7,"remote":0.0},{"role":"Security / Cyber","n":7,"remote":16.7},{"role":"Financial / Accounting Analyst","n":6,"remote":0.0},{"role":"Project / Program Manager","n":6,"remote":0.0},{"role":"Support / Service Desk","n":6,"remote":66.7},{"role":"Business Analyst","n":6,"remote":16.7},{"role":"Systems / IT Analyst","n":5,"remote":0.0},{"role":"Data Engineer","n":5,"remote":0.0},{"role":"IT Operations / NOC / SRE","n":5,"remote":0.0}],"skills":{"n":80,"insufficient":false,"items":[{"skill":"Stakeholder","n":30,"pct":37.5},{"skill":"SQL","n":15,"pct":18.8},{"skill":"Python","n":15,"pct":18.8},{"skill":"AI / ML","n":15,"pct":18.8},{"skill":"Excel","n":11,"pct":13.8},{"skill":"REST API","n":9,"pct":11.2},{"skill":"Power BI","n":7,"pct":8.8},{"skill":"Azure","n":7,"pct":8.8},{"skill":"Agile / Scrum","n":7,"pct":8.8},{"skill":"Salesforce","n":6,"pct":7.5}]}},{"city":"Saskatoon","n":179,"remote":{"pct":21.0,"n":162},"salary":{"median":116310,"p25":93600,"p75":140540,"n":31},"top_roles":[{"role":"Developer / Software Engineer","n":23,"remote":36.4},{"role":"Systems / IT Analyst","n":8,"remote":33.3},{"role":"DevOps / Cloud","n":8,"remote":37.5},{"role":"IT Operations / NOC / SRE","n":7,"remote":50.0},{"role":"Business Analyst","n":6,"remote":40.0},{"role":"Data Scientist / ML / AI","n":6,"remote":16.7},{"role":"Project / Program Manager","n":6,"remote":0.0},{"role":"Solutions / Implementation Consultant","n":6,"remote":20.0},{"role":"Sales / Business Development","n":6,"remote":0.0},{"role":"Security / Cyber","n":5,"remote":0.0}],"skills":{"n":92,"insufficient":false,"items":[{"skill":"Stakeholder","n":23,"pct":25.0},{"skill":"Excel","n":16,"pct":17.4},{"skill":"Python","n":12,"pct":13.0},{"skill":"SQL","n":11,"pct":12.0},{"skill":"Agile / Scrum","n":10,"pct":10.9},{"skill":"Linux","n":10,"pct":10.9},{"skill":"REST API","n":10,"pct":10.9},{"skill":"AI / ML","n":8,"pct":8.7},{"skill":"JavaScript","n":7,"pct":7.6},{"skill":"ITIL","n":5,"pct":5.4}]}},{"city":"Regina","n":171,"remote":{"pct":11.4,"n":140},"salary":{"median":111320,"p25":96616,"p75":126800,"n":24},"top_roles":[{"role":"Business Analyst","n":22,"remote":5.9},{"role":"Developer / Software Engineer","n":19,"remote":23.1},{"role":"Security / Cyber","n":11,"remote":0.0},{"role":"Data Engineer","n":8,"remote":0.0},{"role":"Network / Infrastructure","n":8,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":7,"remote":28.6},{"role":"Sales / Business Development","n":6,"remote":20.0},{"role":"Project / Program Manager","n":5,"remote":0.0},{"role":"ServiceNow (admin/dev/consultant)","n":4,"remote":null},{"role":"Systems / IT Analyst","n":4,"remote":0.0}],"skills":{"n":97,"insufficient":false,"items":[{"skill":"Stakeholder","n":34,"pct":35.1},{"skill":"Agile / Scrum","n":14,"pct":14.4},{"skill":"Excel","n":13,"pct":13.4},{"skill":"Azure","n":12,"pct":12.4},{"skill":"AWS","n":10,"pct":10.3},{"skill":"REST API","n":9,"pct":9.3},{"skill":"ITIL","n":8,"pct":8.2},{"skill":"Oracle","n":8,"pct":8.2},{"skill":"ServiceNow","n":7,"pct":7.2},{"skill":"Requirements","n":7,"pct":7.2}]}},{"city":"Hamilton","n":119,"remote":{"pct":5.1,"n":98},"salary":{"median":90000,"p25":55250,"p75":110000,"n":18},"top_roles":[{"role":"Developer / Software Engineer","n":12,"remote":0.0},{"role":"DevOps / Cloud","n":7,"remote":20.0},{"role":"Support / Service Desk","n":6,"remote":0.0},{"role":"Project / Program Manager","n":6,"remote":0.0},{"role":"Sales / Business Development","n":6,"remote":20.0},{"role":"Systems / IT Analyst","n":5,"remote":0.0},{"role":"Engineering (non-software)","n":3,"remote":0.0},{"role":"Business Analyst","n":2,"remote":null},{"role":"Data Scientist / ML / AI","n":2,"remote":0.0},{"role":"Network / Infrastructure","n":2,"remote":0.0}],"skills":{"n":64,"insufficient":false,"items":[{"skill":"Stakeholder","n":17,"pct":26.6},{"skill":"Excel","n":16,"pct":25.0},{"skill":"AI / ML","n":7,"pct":10.9},{"skill":"REST API","n":5,"pct":7.8},{"skill":"Python","n":4,"pct":6.2},{"skill":"Requirements","n":4,"pct":6.2},{"skill":"SQL","n":3,"pct":4.7},{"skill":"Git","n":3,"pct":4.7},{"skill":"Power BI","n":2,"pct":3.1},{"skill":"SAP","n":2,"pct":3.1}]}},{"city":"Kelowna","n":93,"remote":{"pct":5.6,"n":90},"salary":{"median":null,"n":8},"top_roles":[{"role":"Developer / Software Engineer","n":11,"remote":9.1},{"role":"Project / Program Manager","n":5,"remote":0.0},{"role":"Financial / Accounting Analyst","n":4,"remote":0.0},{"role":"Data Analyst","n":3,"remote":0.0},{"role":"Solutions / Implementation Consultant","n":3,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":3,"remote":33.3},{"role":"Business Analyst","n":2,"remote":0.0},{"role":"Support / Service Desk","n":2,"remote":0.0},{"role":"MSP / Managed Services","n":1,"remote":0.0},{"role":"QA / Test","n":1,"remote":0.0}],"skills":{"n":68,"insufficient":false,"items":[{"skill":"Stakeholder","n":23,"pct":33.8},{"skill":"Excel","n":13,"pct":19.1},{"skill":"Python","n":4,"pct":5.9},{"skill":"AI / ML","n":4,"pct":5.9},{"skill":"PMP","n":4,"pct":5.9},{"skill":"REST API","n":3,"pct":4.4},{"skill":"SQL","n":2,"pct":2.9},{"skill":"Azure","n":2,"pct":2.9},{"skill":"Git","n":2,"pct":2.9},{"skill":"Power BI","n":1,"pct":1.5}]}},{"city":"Windsor","n":82,"remote":{"pct":9.6,"n":73},"salary":{"median":null,"n":7},"top_roles":[{"role":"Developer / Software Engineer","n":10,"remote":0.0},{"role":"QA / Test","n":5,"remote":0.0},{"role":"Systems / IT Analyst","n":4,"remote":0.0},{"role":"Security / Cyber","n":4,"remote":25.0},{"role":"Financial / Accounting Analyst","n":4,"remote":0.0},{"role":"Technical Account / Customer Success","n":2,"remote":50.0},{"role":"Engineering (non-software)","n":2,"remote":0.0},{"role":"Data Scientist / ML / AI","n":2,"remote":0.0},{"role":"Project / Program Manager","n":2,"remote":0.0},{"role":"Sales / Business Development","n":1,"remote":0.0}],"skills":{"n":58,"insufficient":false,"items":[{"skill":"Stakeholder","n":17,"pct":29.3},{"skill":"Excel","n":12,"pct":20.7},{"skill":"Python","n":7,"pct":12.1},{"skill":"AI / ML","n":6,"pct":10.3},{"skill":"SQL","n":5,"pct":8.6},{"skill":"AWS","n":5,"pct":8.6},{"skill":"Agile / Scrum","n":5,"pct":8.6},{"skill":"Process mapping","n":4,"pct":6.9},{"skill":"Spark","n":3,"pct":5.2},{"skill":"Requirements","n":2,"pct":3.4}]}},{"city":"Fredericton","n":76,"remote":{"pct":31.9,"n":69},"salary":{"median":85748,"p25":80000,"p75":102500,"n":20},"top_roles":[{"role":"Developer / Software Engineer","n":11,"remote":27.3},{"role":"Business Analyst","n":10,"remote":22.2},{"role":"QA / Test","n":4,"remote":100.0},{"role":"Support / Service Desk","n":3,"remote":0.0},{"role":"Database / DBA","n":3,"remote":33.3},{"role":"Solutions / Implementation Consultant","n":3,"remote":33.3},{"role":"Data Analyst","n":2,"remote":100.0},{"role":"Systems / IT Analyst","n":2,"remote":null},{"role":"Data Engineer","n":2,"remote":0.0},{"role":"DevOps / Cloud","n":2,"remote":100.0}],"skills":{"n":33,"insufficient":false,"items":[{"skill":"Stakeholder","n":13,"pct":39.4},{"skill":"Excel","n":7,"pct":21.2},{"skill":"Requirements","n":5,"pct":15.2},{"skill":"Process mapping","n":5,"pct":15.2},{"skill":"Agile / Scrum","n":5,"pct":15.2},{"skill":"AI / ML","n":5,"pct":15.2},{"skill":"SQL","n":4,"pct":12.1},{"skill":"Azure","n":4,"pct":12.1},{"skill":"Jira","n":3,"pct":9.1},{"skill":"REST API","n":3,"pct":9.1}]}},{"city":"Oshawa","n":73,"remote":{"pct":37.9,"n":66},"salary":{"median":187200,"p25":166400,"p75":192400,"n":27},"top_roles":[{"role":"Developer / Software Engineer","n":13,"remote":15.4},{"role":"Data Engineer","n":5,"remote":60.0},{"role":"Systems / IT Analyst","n":4,"remote":null},{"role":"Sales / Business Development","n":4,"remote":25.0},{"role":"Project / Program Manager","n":4,"remote":75.0},{"role":"ServiceNow (admin/dev/consultant)","n":3,"remote":null},{"role":"Business Analyst","n":3,"remote":33.3},{"role":"BI / Reporting Analyst","n":2,"remote":50.0},{"role":"Architect (data/software/enterprise/cloud)","n":2,"remote":0.0},{"role":"Data Analyst","n":1,"remote":0.0}],"skills":{"n":25,"insufficient":false,"items":[{"skill":"Stakeholder","n":8,"pct":32.0},{"skill":"AI / ML","n":7,"pct":28.0},{"skill":"SQL","n":5,"pct":20.0},{"skill":"Python","n":5,"pct":20.0},{"skill":"Databricks","n":5,"pct":20.0},{"skill":"Azure","n":5,"pct":20.0},{"skill":"Agile / Scrum","n":5,"pct":20.0},{"skill":"Power BI","n":4,"pct":16.0},{"skill":"ETL","n":4,"pct":16.0},{"skill":"Data warehouse","n":3,"pct":12.0}]}},{"city":"Abbotsford","n":60,"remote":{"pct":9.8,"n":51},"salary":{"median":null,"n":6},"top_roles":[{"role":"Support / Service Desk","n":8,"remote":0.0},{"role":"Developer / Software Engineer","n":6,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":4,"remote":25.0},{"role":"Systems / IT Analyst","n":2,"remote":0.0},{"role":"DevOps / Cloud","n":2,"remote":0.0},{"role":"Sales / Business Development","n":2,"remote":0.0},{"role":"Business Analyst","n":1,"remote":0.0},{"role":"Security / Cyber","n":1,"remote":0.0},{"role":"BI / Reporting Analyst","n":1,"remote":0.0},{"role":"Project / Program Manager","n":1,"remote":null}],"skills":{"n":33,"insufficient":false,"items":[{"skill":"Excel","n":6,"pct":18.2},{"skill":"Stakeholder","n":5,"pct":15.2},{"skill":"Power BI","n":4,"pct":12.1},{"skill":"SQL","n":4,"pct":12.1},{"skill":"ETL","n":3,"pct":9.1},{"skill":"Oracle","n":3,"pct":9.1},{"skill":"AI / ML","n":3,"pct":9.1},{"skill":"SAP","n":2,"pct":6.1},{"skill":"SharePoint","n":2,"pct":6.1},{"skill":"Python","n":1,"pct":3.0}]}},{"city":"Moncton","n":56,"remote":{"pct":23.3,"n":43},"salary":{"median":null,"n":4},"top_roles":[{"role":"ServiceNow (admin/dev/consultant)","n":5,"remote":null},{"role":"Administrative / Clerical","n":3,"remote":0.0},{"role":"Support / Service Desk","n":3,"remote":50.0},{"role":"Solutions / Implementation Consultant","n":3,"remote":50.0},{"role":"Systems / IT Analyst","n":2,"remote":null},{"role":"QA / Test","n":2,"remote":100.0},{"role":"Developer / Software Engineer","n":2,"remote":50.0},{"role":"IT (general)","n":2,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":2,"remote":0.0},{"role":"Data Analyst","n":2,"remote":0.0}],"skills":{"n":34,"insufficient":false,"items":[{"skill":"Stakeholder","n":13,"pct":38.2},{"skill":"Excel","n":6,"pct":17.6},{"skill":"ServiceNow","n":5,"pct":14.7},{"skill":"Agile / Scrum","n":3,"pct":8.8},{"skill":"Azure","n":2,"pct":5.9},{"skill":"ITIL","n":2,"pct":5.9},{"skill":"Salesforce","n":2,"pct":5.9},{"skill":"REST API","n":2,"pct":5.9},{"skill":"Power BI","n":1,"pct":2.9},{"skill":"AWS","n":1,"pct":2.9}]}},{"city":"Kingston","n":56,"remote":{"pct":13.7,"n":51},"salary":{"median":null,"n":7},"top_roles":[{"role":"Banking / Financial services (front-office)","n":5,"remote":0.0},{"role":"Project / Program Manager","n":5,"remote":0.0},{"role":"Support / Service Desk","n":4,"remote":25.0},{"role":"Systems / IT Analyst","n":3,"remote":0.0},{"role":"Developer / Software Engineer","n":3,"remote":0.0},{"role":"QA / Test","n":2,"remote":0.0},{"role":"Technical Account / Customer Success","n":1,"remote":0.0},{"role":"Sales / Business Development","n":1,"remote":null},{"role":"Administrative / Clerical","n":1,"remote":null},{"role":"ServiceNow (admin/dev/consultant)","n":1,"remote":0.0}],"skills":{"n":43,"insufficient":false,"items":[{"skill":"Stakeholder","n":11,"pct":25.6},{"skill":"Excel","n":6,"pct":14.0},{"skill":"Power BI","n":5,"pct":11.6},{"skill":"Power Automate","n":4,"pct":9.3},{"skill":"Agile / Scrum","n":4,"pct":9.3},{"skill":"SQL","n":3,"pct":7.0},{"skill":"Azure","n":3,"pct":7.0},{"skill":"ITIL","n":3,"pct":7.0},{"skill":"PMP","n":3,"pct":7.0},{"skill":"GCP","n":2,"pct":4.7}]}},{"city":"Sherbrooke","n":46,"remote":{"pct":3.1,"n":32},"salary":{"median":null,"n":1},"top_roles":[{"role":"Developer / Software Engineer","n":9,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":3,"remote":0.0},{"role":"Business Analyst","n":3,"remote":33.3},{"role":"IT Management","n":2,"remote":0.0},{"role":"DevOps / Cloud","n":2,"remote":0.0},{"role":"Support / Service Desk","n":2,"remote":0.0},{"role":"Project / Program Manager","n":2,"remote":0.0},{"role":"Systems / IT Analyst","n":1,"remote":null},{"role":"ServiceNow (admin/dev/consultant)","n":1,"remote":null},{"role":"IT Operations / NOC / SRE","n":1,"remote":0.0}],"skills":{"n":32,"insufficient":false,"items":[{"skill":"Excel","n":6,"pct":18.8},{"skill":"SQL","n":4,"pct":12.5},{"skill":"Stakeholder","n":4,"pct":12.5},{"skill":"Python","n":3,"pct":9.4},{"skill":"Snowflake","n":3,"pct":9.4},{"skill":"Azure","n":2,"pct":6.2},{"skill":"UAT","n":2,"pct":6.2},{"skill":"Linux","n":2,"pct":6.2},{"skill":"REST API","n":2,"pct":6.2},{"skill":"AI / ML","n":2,"pct":6.2}]}},{"city":"Saint John","n":44,"remote":{"pct":2.6,"n":38},"salary":{"median":null,"n":4},"top_roles":[{"role":"Business Analyst","n":8,"remote":0.0},{"role":"Data Analyst","n":4,"remote":0.0},{"role":"Developer / Software Engineer","n":4,"remote":0.0},{"role":"Project / Program Manager","n":3,"remote":0.0},{"role":"Support / Service Desk","n":2,"remote":0.0},{"role":"Solutions / Implementation Consultant","n":2,"remote":0.0},{"role":"Engineering (non-software)","n":2,"remote":0.0},{"role":"Financial / Accounting Analyst","n":1,"remote":null},{"role":"Systems / IT Analyst","n":1,"remote":100.0},{"role":"Sales / Business Development","n":1,"remote":0.0}],"skills":{"n":42,"insufficient":false,"items":[{"skill":"Stakeholder","n":26,"pct":61.9},{"skill":"Excel","n":10,"pct":23.8},{"skill":"Requirements","n":9,"pct":21.4},{"skill":"Power BI","n":7,"pct":16.7},{"skill":"SQL","n":6,"pct":14.3},{"skill":"Process mapping","n":5,"pct":11.9},{"skill":"Agile / Scrum","n":5,"pct":11.9},{"skill":"PMP","n":5,"pct":11.9},{"skill":"Azure","n":4,"pct":9.5},{"skill":"REST API","n":4,"pct":9.5}]}},{"city":"Barrie","n":41,"remote":{"pct":15.6,"n":32},"salary":{"median":null,"n":3},"top_roles":[{"role":"Administrative / Clerical","n":3,"remote":0.0},{"role":"Data Analyst","n":2,"remote":null},{"role":"Financial / Accounting Analyst","n":2,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":2,"remote":0.0},{"role":"ServiceNow (admin/dev/consultant)","n":2,"remote":100.0},{"role":"Developer / Software Engineer","n":2,"remote":null},{"role":"Support / Service Desk","n":1,"remote":0.0},{"role":"QA / Test","n":1,"remote":0.0},{"role":"IT (general)","n":1,"remote":0.0},{"role":"Database / DBA","n":1,"remote":0.0}],"skills":{"n":21,"insufficient":false,"items":[{"skill":"ServiceNow","n":5,"pct":23.8},{"skill":"Stakeholder","n":5,"pct":23.8},{"skill":"UAT","n":3,"pct":14.3},{"skill":"Excel","n":2,"pct":9.5},{"skill":"SQL","n":2,"pct":9.5},{"skill":"REST API","n":2,"pct":9.5},{"skill":"JavaScript","n":2,"pct":9.5},{"skill":"Power BI","n":1,"pct":4.8},{"skill":"Azure","n":1,"pct":4.8},{"skill":"AWS","n":1,"pct":4.8}]}},{"city":"Thunder Bay","n":26,"remote":{"pct":0.0,"n":21},"salary":{"median":null,"n":4},"top_roles":[{"role":"Sales / Business Development","n":2,"remote":0.0},{"role":"Administrative / Clerical","n":2,"remote":0.0},{"role":"Network / Infrastructure","n":1,"remote":0.0},{"role":"Project / Program Manager","n":1,"remote":0.0},{"role":"Solutions / Implementation Consultant","n":1,"remote":null},{"role":"DevOps / Cloud","n":1,"remote":null},{"role":"Developer / Software Engineer","n":1,"remote":null},{"role":"Banking / Financial services (front-office)","n":1,"remote":0.0}],"skills":{"n":18,"insufficient":true,"items":[]}}],"provinces":[{"province":"Ontario","n":16559,"remote":{"pct":10.5,"n":15441},"salary":{"median":111000,"p25":87500,"p75":140000,"n":2928},"top_roles":[{"role":"Developer / Software Engineer","n":2788,"remote":10.9},{"role":"Data Scientist / ML / AI","n":774,"remote":9.1},{"role":"Project / Program Manager","n":711,"remote":7.8},{"role":"Business Analyst","n":654,"remote":4.2},{"role":"Security / Cyber","n":526,"remote":11.7},{"role":"DevOps / Cloud","n":497,"remote":11.9},{"role":"QA / Test","n":487,"remote":9.7},{"role":"Solutions / Implementation Consultant","n":462,"remote":11.4},{"role":"Support / Service Desk","n":425,"remote":9.9},{"role":"Financial / Accounting Analyst","n":398,"remote":12.0}],"skills":{"n":8162,"insufficient":false,"items":[{"skill":"Stakeholder","n":3801,"pct":46.6},{"skill":"AI / ML","n":2132,"pct":26.1},{"skill":"Python","n":1766,"pct":21.6},{"skill":"SQL","n":1554,"pct":19.0},{"skill":"Agile / Scrum","n":1406,"pct":17.2},{"skill":"Excel","n":1313,"pct":16.1},{"skill":"Azure","n":1123,"pct":13.8},{"skill":"REST API","n":1078,"pct":13.2},{"skill":"AWS","n":1024,"pct":12.5},{"skill":"Git","n":797,"pct":9.8}]}},{"province":"Quebec","n":4927,"remote":{"pct":8.3,"n":4546},"salary":{"median":108737,"p25":85000,"p75":133400,"n":308},"top_roles":[{"role":"Developer / Software Engineer","n":851,"remote":9.2},{"role":"Business Analyst","n":233,"remote":6.7},{"role":"Data Scientist / ML / AI","n":148,"remote":11.7},{"role":"Security / Cyber","n":138,"remote":6.9},{"role":"Project / Program Manager","n":138,"remote":6.7},{"role":"IT Operations / NOC / SRE","n":129,"remote":13.4},{"role":"QA / Test","n":122,"remote":11.6},{"role":"Support / Service Desk","n":120,"remote":10.7},{"role":"DevOps / Cloud","n":120,"remote":11.3},{"role":"Financial / Accounting Analyst","n":97,"remote":7.2}],"skills":{"n":2651,"insufficient":false,"items":[{"skill":"Stakeholder","n":771,"pct":29.1},{"skill":"AI / ML","n":460,"pct":17.4},{"skill":"Python","n":454,"pct":17.1},{"skill":"Agile / Scrum","n":440,"pct":16.6},{"skill":"Excel","n":415,"pct":15.7},{"skill":"SQL","n":364,"pct":13.7},{"skill":"Azure","n":302,"pct":11.4},{"skill":"REST API","n":288,"pct":10.9},{"skill":"Git","n":251,"pct":9.5},{"skill":"AWS","n":244,"pct":9.2}]}},{"province":"British Columbia","n":4542,"remote":{"pct":9.2,"n":4205},"salary":{"median":108000,"p25":84300,"p75":136000,"n":1109},"top_roles":[{"role":"Developer / Software Engineer","n":849,"remote":11.0},{"role":"Project / Program Manager","n":156,"remote":7.1},{"role":"Data Scientist / ML / AI","n":154,"remote":9.8},{"role":"Business Analyst","n":144,"remote":5.8},{"role":"QA / Test","n":136,"remote":7.4},{"role":"Security / Cyber","n":134,"remote":10.2},{"role":"Support / Service Desk","n":119,"remote":13.0},{"role":"DevOps / Cloud","n":117,"remote":12.5},{"role":"Sales / Business Development","n":112,"remote":8.7},{"role":"Systems / IT Analyst","n":90,"remote":20.0}],"skills":{"n":2055,"insufficient":false,"items":[{"skill":"Stakeholder","n":698,"pct":34.0},{"skill":"AI / ML","n":385,"pct":18.7},{"skill":"Python","n":348,"pct":16.9},{"skill":"Excel","n":294,"pct":14.3},{"skill":"SQL","n":287,"pct":14.0},{"skill":"Agile / Scrum","n":243,"pct":11.8},{"skill":"AWS","n":241,"pct":11.7},{"skill":"REST API","n":215,"pct":10.5},{"skill":"Azure","n":192,"pct":9.3},{"skill":"Git","n":143,"pct":7.0}]}},{"province":"Alberta","n":3391,"remote":{"pct":11.1,"n":3153},"salary":{"median":101520,"p25":77925,"p75":131000,"n":356},"top_roles":[{"role":"Developer / Software Engineer","n":351,"remote":17.7},{"role":"Project / Program Manager","n":181,"remote":8.8},{"role":"Business Analyst","n":116,"remote":6.7},{"role":"Sales / Business Development","n":114,"remote":10.1},{"role":"Security / Cyber","n":90,"remote":14.1},{"role":"Support / Service Desk","n":81,"remote":10.5},{"role":"Engineering (non-software)","n":81,"remote":3.7},{"role":"Data Scientist / ML / AI","n":79,"remote":22.4},{"role":"Solutions / Implementation Consultant","n":74,"remote":16.7},{"role":"Financial / Accounting Analyst","n":73,"remote":3.2}],"skills":{"n":1455,"insufficient":false,"items":[{"skill":"Stakeholder","n":545,"pct":37.5},{"skill":"Excel","n":260,"pct":17.9},{"skill":"SQL","n":201,"pct":13.8},{"skill":"AI / ML","n":201,"pct":13.8},{"skill":"Python","n":177,"pct":12.2},{"skill":"Agile / Scrum","n":154,"pct":10.6},{"skill":"Azure","n":152,"pct":10.4},{"skill":"REST API","n":137,"pct":9.4},{"skill":"Power BI","n":114,"pct":7.8},{"skill":"AWS","n":106,"pct":7.3}]}},{"province":"Nova Scotia","n":564,"remote":{"pct":12.4,"n":509},"salary":{"median":94905,"p25":77500,"p75":110000,"n":69},"top_roles":[{"role":"Developer / Software Engineer","n":77,"remote":25.4},{"role":"Business Analyst","n":43,"remote":5.7},{"role":"Support / Service Desk","n":25,"remote":14.3},{"role":"DevOps / Cloud","n":23,"remote":22.7},{"role":"Project / Program Manager","n":19,"remote":5.3},{"role":"Financial / Accounting Analyst","n":18,"remote":0.0},{"role":"Data Scientist / ML / AI","n":18,"remote":11.1},{"role":"Systems / IT Analyst","n":17,"remote":14.3},{"role":"QA / Test","n":17,"remote":23.5},{"role":"Data Analyst","n":14,"remote":8.3}],"skills":{"n":312,"insufficient":false,"items":[{"skill":"Stakeholder","n":133,"pct":42.6},{"skill":"Python","n":67,"pct":21.5},{"skill":"SQL","n":66,"pct":21.2},{"skill":"Excel","n":64,"pct":20.5},{"skill":"Agile / Scrum","n":58,"pct":18.6},{"skill":"AI / ML","n":51,"pct":16.3},{"skill":"Azure","n":40,"pct":12.8},{"skill":"AWS","n":37,"pct":11.9},{"skill":"Git","n":35,"pct":11.2},{"skill":"REST API","n":30,"pct":9.6}]}},{"province":"Manitoba","n":537,"remote":{"pct":12.7,"n":479},"salary":{"median":94339,"p25":71760,"p75":115000,"n":60},"top_roles":[{"role":"Developer / Software Engineer","n":63,"remote":21.3},{"role":"Business Analyst","n":20,"remote":7.7},{"role":"QA / Test","n":20,"remote":15.8},{"role":"Banking / Financial services (front-office)","n":17,"remote":5.9},{"role":"Support / Service Desk","n":16,"remote":0.0},{"role":"Sales / Business Development","n":16,"remote":6.2},{"role":"Solutions / Implementation Consultant","n":16,"remote":10.0},{"role":"Systems / IT Analyst","n":15,"remote":0.0},{"role":"Data Scientist / ML / AI","n":15,"remote":20.0},{"role":"Project / Program Manager","n":15,"remote":13.3}],"skills":{"n":275,"insufficient":false,"items":[{"skill":"Stakeholder","n":96,"pct":34.9},{"skill":"Excel","n":65,"pct":23.6},{"skill":"SQL","n":52,"pct":18.9},{"skill":"Agile / Scrum","n":40,"pct":14.5},{"skill":"Python","n":28,"pct":10.2},{"skill":"Azure","n":26,"pct":9.5},{"skill":"AI / ML","n":26,"pct":9.5},{"skill":"Power BI","n":24,"pct":8.7},{"skill":"REST API","n":22,"pct":8.0},{"skill":"Requirements","n":21,"pct":7.6}]}},{"province":"Saskatchewan","n":463,"remote":{"pct":15.4,"n":350},"salary":{"median":111320,"p25":93600,"p75":126800,"n":55},"top_roles":[{"role":"Developer / Software Engineer","n":57,"remote":28.6},{"role":"Business Analyst","n":33,"remote":13.0},{"role":"Systems / IT Analyst","n":30,"remote":20.0},{"role":"Sales / Business Development","n":22,"remote":8.3},{"role":"Security / Cyber","n":16,"remote":0.0},{"role":"IT Operations / NOC / SRE","n":15,"remote":44.4},{"role":"Solutions / Implementation Consultant","n":15,"remote":25.0},{"role":"Banking / Financial services (front-office)","n":13,"remote":23.1},{"role":"Project / Program Manager","n":12,"remote":0.0},{"role":"Data Engineer","n":11,"remote":18.2}],"skills":{"n":291,"insufficient":false,"items":[{"skill":"Stakeholder","n":86,"pct":29.6},{"skill":"Excel","n":44,"pct":15.1},{"skill":"Agile / Scrum","n":31,"pct":10.7},{"skill":"SQL","n":26,"pct":8.9},{"skill":"Python","n":23,"pct":7.9},{"skill":"Azure","n":22,"pct":7.6},{"skill":"REST API","n":22,"pct":7.6},{"skill":"AI / ML","n":21,"pct":7.2},{"skill":"ITIL","n":20,"pct":6.9},{"skill":"Requirements","n":17,"pct":5.8}]}},{"province":"New Brunswick","n":242,"remote":{"pct":17.4,"n":207},"salary":{"median":85748,"p25":77036,"p75":102500,"n":35},"top_roles":[{"role":"Developer / Software Engineer","n":24,"remote":19.0},{"role":"Business Analyst","n":19,"remote":16.7},{"role":"Project / Program Manager","n":13,"remote":7.7},{"role":"Data Analyst","n":11,"remote":11.1},{"role":"Solutions / Implementation Consultant","n":9,"remote":28.6},{"role":"QA / Test","n":8,"remote":75.0},{"role":"Support / Service Desk","n":8,"remote":14.3},{"role":"ServiceNow (admin/dev/consultant)","n":6,"remote":null},{"role":"Data Engineer","n":6,"remote":0.0},{"role":"Banking / Financial services (front-office)","n":6,"remote":0.0}],"skills":{"n":152,"insufficient":false,"items":[{"skill":"Stakeholder","n":61,"pct":40.1},{"skill":"Excel","n":31,"pct":20.4},{"skill":"SQL","n":20,"pct":13.2},{"skill":"Agile / Scrum","n":16,"pct":10.5},{"skill":"Azure","n":15,"pct":9.9},{"skill":"Requirements","n":15,"pct":9.9},{"skill":"REST API","n":14,"pct":9.2},{"skill":"AI / ML","n":14,"pct":9.2},{"skill":"Python","n":13,"pct":8.6},{"skill":"Power BI","n":12,"pct":7.9}]}},{"province":"Newfoundland and Labrador","n":77,"remote":{"pct":9.4,"n":64},"salary":{"median":null,"n":4},"top_roles":[{"role":"Developer / Software Engineer","n":7,"remote":14.3},{"role":"Banking / Financial services (front-office)","n":6,"remote":0.0},{"role":"Business Analyst","n":5,"remote":0.0},{"role":"Data Scientist / ML / AI","n":5,"remote":40.0},{"role":"Support / Service Desk","n":4,"remote":0.0},{"role":"Systems / IT Analyst","n":3,"remote":0.0},{"role":"Sales / Business Development","n":3,"remote":50.0},{"role":"Financial / Accounting Analyst","n":2,"remote":null},{"role":"Security / Cyber","n":2,"remote":0.0},{"role":"ServiceNow (admin/dev/consultant)","n":2,"remote":100.0}],"skills":{"n":59,"insufficient":false,"items":[{"skill":"Stakeholder","n":11,"pct":18.6},{"skill":"Excel","n":10,"pct":16.9},{"skill":"AI / ML","n":8,"pct":13.6},{"skill":"Python","n":7,"pct":11.9},{"skill":"Process mapping","n":6,"pct":10.2},{"skill":"Agile / Scrum","n":6,"pct":10.2},{"skill":"SQL","n":5,"pct":8.5},{"skill":"GCP","n":5,"pct":8.5},{"skill":"AWS","n":4,"pct":6.8},{"skill":"Requirements","n":4,"pct":6.8}]}},{"province":"Prince Edward Island","n":34,"remote":{"pct":0.0,"n":33},"salary":{"median":null,"n":7},"top_roles":[{"role":"Developer / Software Engineer","n":4,"remote":0.0},{"role":"Security / Cyber","n":4,"remote":0.0},{"role":"Project / Program Manager","n":3,"remote":0.0},{"role":"Business Analyst","n":2,"remote":0.0},{"role":"QA / Test","n":2,"remote":0.0},{"role":"Financial / Accounting Analyst","n":2,"remote":0.0},{"role":"DevOps / Cloud","n":2,"remote":0.0},{"role":"Support / Service Desk","n":1,"remote":0.0},{"role":"Administrative / Clerical","n":1,"remote":0.0},{"role":"Data Analyst","n":1,"remote":0.0}],"skills":{"n":30,"insufficient":false,"items":[{"skill":"Azure","n":7,"pct":23.3},{"skill":"AWS","n":7,"pct":23.3},{"skill":"Stakeholder","n":7,"pct":23.3},{"skill":"SQL","n":5,"pct":16.7},{"skill":"Python","n":5,"pct":16.7},{"skill":"PMP","n":4,"pct":13.3},{"skill":"Excel","n":3,"pct":10.0},{"skill":"Linux","n":3,"pct":10.0},{"skill":"REST API","n":2,"pct":6.7},{"skill":"JavaScript","n":2,"pct":6.7}]}}],"skills":{"n":17024,"insufficient":false,"items":[{"skill":"Stakeholder","n":6981,"pct":41.0},{"skill":"AI / ML","n":3736,"pct":21.9},{"skill":"Python","n":3224,"pct":18.9},{"skill":"SQL","n":2922,"pct":17.2},{"skill":"Excel","n":2717,"pct":16.0},{"skill":"Agile / Scrum","n":2635,"pct":15.5},{"skill":"Azure","n":2065,"pct":12.1},{"skill":"REST API","n":1985,"pct":11.7},{"skill":"AWS","n":1863,"pct":10.9},{"skill":"Git","n":1461,"pct":8.6},{"skill":"Power BI","n":1292,"pct":7.6},{"skill":"JavaScript","n":997,"pct":5.9},{"skill":"GCP","n":967,"pct":5.7},{"skill":"Jira","n":948,"pct":5.6},{"skill":"Requirements","n":826,"pct":4.9},{"skill":"Linux","n":822,"pct":4.8},{"skill":"Process mapping","n":789,"pct":4.6},{"skill":"React","n":750,"pct":4.4},{"skill":"ETL","n":673,"pct":4.0},{"skill":"Oracle","n":669,"pct":3.9},{"skill":"UAT","n":662,"pct":3.9},{"skill":"Salesforce","n":629,"pct":3.7},{"skill":"Tableau","n":608,"pct":3.6},{"skill":"SAP","n":578,"pct":3.4},{"skill":"ServiceNow","n":570,"pct":3.3},{"skill":"PMP","n":536,"pct":3.1},{"skill":"Data warehouse","n":489,"pct":2.9},{"skill":"ITIL","n":480,"pct":2.8},{"skill":"Databricks","n":466,"pct":2.7},{"skill":"SharePoint","n":457,"pct":2.7}]}};
+
+  const fmt  = n => n.toLocaleString('en-CA');
+  const cash = n => '$' + Math.round(n / 1000) + 'k';
+  const el   = id => document.getElementById(id);
+
+  const m = DATA.meta;
+  el('stamp').textContent = `n=${fmt(m.total_ca)} · ${m.sources.length} sources · ${m.generated}`;
+  el('foot').textContent  =
+    `${fmt(m.total_ca)} Canadian postings · ${fmt(m.fulltext_ca)} with full descriptions · ` +
+    `${fmt(m.duplicates_removed)} duplicates excluded · ${fmt(m.total)} collected across all markets · ` +
+    `collected ${m.generated}`;
+  el('dupN').textContent  = fmt(m.duplicates_removed) + ' postings';
+  el('srcCount').textContent = m.sources.length;
+
+  el('basis').innerHTML =
+    `Volume, location and salary are measured across all <span class="num">${fmt(m.total_ca)}</span> ` +
+    `Canadian postings; skills only on the <span class="num">${fmt(m.fulltext_ca)}</span> that carry a ` +
+    `full job description — never on the full total. Those Canadian postings are drawn from ` +
+    `<span class="num">${fmt(m.total)}</span> collected across all markets.`;
+
+  el('stats').innerHTML = [
+    [fmt(m.total_ca),           'Canadian postings'],
+    [fmt(m.fulltext_ca),        'with full text'],
+    [DATA.cities.length,        'metro areas'],
+    [fmt(m.duplicates_removed), 'duplicates removed'],
+  ].map(([v, k]) => `<div class="stat"><span class="v">${v}</span><span class="k">${k}</span></div>`).join('');
+
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function selectTab(t, moveFocus) {
+    tabs.forEach(o => {
+      const on = o === t;
+      o.setAttribute('aria-selected', String(on));
+      o.tabIndex = on ? 0 : -1;                       // roving tabindex
+      el(o.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (moveFocus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      let j = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); selectTab(tabs[j], true); }
+    });
+    t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+  });
+
+  // Theme toggle: light / dark override that beats the system default and persists locally.
+  const root = document.documentElement;
+  const themeBtn = el('themeToggle');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  const effectiveTheme = () =>
+    root.getAttribute('data-theme') || (prefersDark && prefersDark.matches ? 'dark' : 'light');
+  function syncThemeBtn() {
+    const dark = effectiveTheme() === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeBtn();
+  });
+  if (prefersDark && prefersDark.addEventListener) {
+    prefersDark.addEventListener('change', syncThemeBtn); // follow OS while no manual override
+  }
+  syncThemeBtn();
+
+  function remotePill(r) {
+    if (r.pct === null || r.n < 20) return `<span class="nd">—</span>`;
+    return `<span class="pill ${r.pct >= 25 ? 'remote' : 'low'}">${r.pct}%</span>`;
+  }
+  function salaryCell(s) {
+    if (!s.median) return `<span class="nd">—</span>`;
+    return `<span class="num">${cash(s.median)}</span> <span class="n">n=${s.n}</span>`;
+  }
+  function skillBars(sk) {
+    if (sk.insufficient) {
+      return `<p class="n">Not enough full-text postings (n=${sk.n}). We don't publish a
+              percentage we can't stand behind.</p>`;
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      background: var(--bg); color: var(--ink);
-      font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: grid; place-items: center; padding: 24px;
+    const max = sk.items[0]?.pct || 100;
+    return sk.items.slice(0, 8).map(i => `
+      <div class="skill-row">
+        <span class="lb">${i.skill}</span>
+        <span class="track"><span class="fill" style="width:${(i.pct / max * 100).toFixed(1)}%"></span></span>
+        <span class="pc">${i.pct}%</span>
+      </div>`).join('') + `<p class="n" style="margin-top:8px">base n=${sk.n}</p>`;
+  }
+
+  // Honest one-line basis for an expanded role: its posting volume, and the full-text n its
+  // skills are read from. Numbers come straight from the role object — nothing derived here.
+  // In a metro slice, r.n is the metro count while r.skills is the national skills block, so
+  // the skill n is labelled "nationally" and never presented as a share of the metro volume.
+  function roleBasis(r) {
+    const sk  = r.skills || {};
+    const vol = r.cityScoped
+      ? `<span class="num">${fmt(r.n)}</span> postings in this metro`
+      : `<span class="num">${fmt(r.n)}</span> postings`;
+    let skTxt;
+    if (sk.insufficient || !sk.n) {
+      skTxt = `too few full-text postings to measure its skills`;
+    } else if (r.cityScoped) {
+      skTxt = `skills read from <span class="num">${fmt(sk.n)}</span> full-text postings nationally`;
+    } else {
+      skTxt = `skills measured over the <span class="num">${fmt(sk.n)}</span> with a full description`;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; padding: 40px 36px; max-width: 560px; width: 100%;
-      text-align: center;
-    }
-    .kicker {
-      font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--brass); font-weight: 700; margin: 0 0 10px;
-    }
-    h1 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 12px; }
-    p { color: var(--muted); margin: 0 auto; max-width: 44ch; }
-    .dot {
-      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--brass); margin-right: 8px; vertical-align: middle;
-    }
-  </style>
-</head>
-<body>
-  <main class="card">
-    <p class="kicker"><span class="dot"></span>Próximamente</p>
-    <h1>Radar IT Canadá</h1>
-    <p>El mercado laboral de IT en Canadá, medido — no estimado. El tablero se está
-       preparando y estará disponible aquí en breve.</p>
-  </main>
-</body>
-</html>
+    return `${vol} &middot; ${skTxt}`;
+  }
+
+  const citySel = el('citySel');
+  citySel.innerHTML = `<option value="">All of Canada</option>` +
+    DATA.cities.slice(0, 18).map(c => `<option value="${c.city}">${c.city} (${fmt(c.n)})</option>`).join('');
+
+  function rolesFor(city) {
+    if (!city) return DATA.roles;
+    const c = DATA.cities.find(x => x.city === city);
+    if (!c) return [];
+    // Per-metro we only hold counts and remote share. Skills and employers shown are the
+    // national figures for that role — never invented from a slice too thin to support them.
+    return c.top_roles.map(tr => {
+      const full = DATA.roles.find(r => r.role === tr.role) || {};
+      return { role: tr.role, n: tr.n, remote: { pct: tr.remote, n: tr.n },
+               salary: { median: null, n: 0 }, skills: full.skills || { insufficient: true, n: 0 },
+               titles: full.titles || [], employers: full.employers || [], cities: full.cities || [],
+               cityScoped: true };
+    });
+  }
+
+  function renderRoles() {
+    const city  = citySel.value;
+    const roles = rolesFor(city);
+    const max   = roles[0]?.n || 1;
+
+    el('rolesBody').innerHTML = roles.map((r, i) => `
+      <tr class="clickable" data-i="${i}" tabindex="0" aria-expanded="false" aria-controls="rdetail-${i}">
+        <td class="rank">${i + 1}</td>
+        <td class="role-name">${r.role}</td>
+        <td class="r bar-cell">
+          <span class="bar" style="width:${(r.n / max * 62).toFixed(1)}%"></span>
+          <span class="num">${fmt(r.n)}</span>
+        </td>
+        <td class="r">${remotePill(r.remote)}</td>
+        <td class="r">${r.cityScoped ? '<span class="nd">see Canada</span>' : salaryCell(r.salary)}</td>
+      </tr>
+      <tr class="detail" id="rdetail-${i}" hidden><td colspan="5">
+        <p class="detail-basis">${roleBasis(r)}</p>
+        <div class="detail-inner">
+        <div><h4>Skills asked for</h4>${skillBars(r.skills)}</div>
+        <div><h4>Actual job titles</h4>
+          <ul class="plain">${(r.titles || []).slice(0, 5).map(t => `<li>${t}</li>`).join('') || '<li class="nd">—</li>'}</ul>
+        </div>
+        <div><h4>Who is hiring</h4>
+          <ul class="plain">${(r.employers || []).slice(0, 5).map(e => `<li>${e}</li>`).join('') || '<li class="nd">—</li>'}</ul>
+        </div>
+        <div><h4>Where</h4>
+          <ul class="plain">${(r.cities || []).slice(0, 5).map(c => `<li>${c.city} <span class="n">${fmt(c.n)}</span></li>`).join('') || '<li class="nd">—</li>'}</ul>
+        </div>
+      </div></td></tr>`).join('');
+
+    el('rolesNote').textContent = city
+      ? `${city}: skills and employers shown are that role's national figures — a single metro often has too little full text to support its own percentage.`
+      : `Remote is shown only where at least 20 postings carry a known value. Salary, only where at least 10 disclose one.`;
+
+    el('rolesBody').querySelectorAll('tr.clickable').forEach(row => {
+      const toggle = () => {
+        const open = row.getAttribute('aria-expanded') === 'true';
+        row.setAttribute('aria-expanded', String(!open));
+        row.nextElementSibling.hidden = open;
+      };
+      row.addEventListener('click', toggle);
+      row.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+  }
+  citySel.addEventListener('change', renderRoles);
+  renderRoles();
+
+  const sk = DATA.skills;
+  el('skillsNote').textContent =
+    `Computed over the ${fmt(sk.n)} postings whose full description we have, with employer ` +
+    `boilerplate removed — not over all ${fmt(m.total_ca)}. See Method.`;
+  const skMax = sk.items[0].pct;
+  el('skillBoard').innerHTML = sk.items.slice(0, 20).map(i => `
+    <div class="sk">
+      <span class="lb">${i.skill}</span>
+      <span class="track"><span class="fill" style="width:${(i.pct / skMax * 100).toFixed(1)}%"></span></span>
+      <span class="pc">${i.pct}%</span>
+      <span class="ct">n=${i.n}</span>
+    </div>`).join('');
+
+  const cMax = DATA.cities[0].n;
+  el('citiesBody').innerHTML = DATA.cities.map((c, i) => `
+    <tr>
+      <td class="rank">${i + 1}</td>
+      <td class="role-name">${c.city}</td>
+      <td class="r bar-cell">
+        <span class="bar" style="width:${(c.n / cMax * 62).toFixed(1)}%"></span>
+        <span class="num">${fmt(c.n)}</span>
+      </td>
+      <td class="r">${remotePill(c.remote)}</td>
+      <td class="r">${salaryCell(c.salary)}</td>
+      <td>${c.top_roles[0] ? c.top_roles[0].role : '<span class="nd">—</span>'}</td>
+    </tr>`).join('');
+
+  const NAMES = {
+    adzuna: 'Adzuna', ats: 'Company ATS (Greenhouse / Lever / Ashby)',
+    themuse: 'The Muse', workday: 'Workday (employer tenants)',
+    linkedin: 'LinkedIn', indeed: 'Indeed',
+    google_jobs: 'Google Jobs', job_api: 'Job API', jobbank: 'Job Bank Canada',
+    remotive: 'Remotive', remoteok: 'RemoteOK',
+    arbeitnow: 'Arbeitnow', jobicy: 'Jobicy', himalayas: 'Himalayas',
+  };
+  el('srcsIntro').innerHTML =
+    `The full-text sources below are the ones the skill counts are read from. Adzuna supplies the ` +
+    `volume but only a teaser, so it never feeds a skill percentage. Each source is tagged accordingly.`;
+  el('srcList').innerHTML = m.sources.map(s => `
+    <div class="row">
+      <span>${NAMES[s.name] || s.name}
+        <span class="tag ${s.fulltext ? 'full' : 'part'}">${s.fulltext ? 'full text' : 'teaser only'}</span>
+      </span>
+      <span class="num">${fmt(s.n)}</span>
+    </div>`).join('');
+</script>
