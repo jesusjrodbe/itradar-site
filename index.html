@@ -284,18 +284,42 @@
     transition: border-color .16s var(--ease), background .16s var(--ease), transform .14s var(--ease);
   }
   .theme-toggle:hover { border-color: currentColor; transform: rotate(-18deg); }
-  .support-link {
-    display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px;
-    color: inherit; text-decoration: none; font-size: var(--fs-sm); font-weight: 600; white-space: nowrap;
+  /* "Invite me a ☕ coffee · 🥪 lunch · 🍽️ dinner" — one quiet segmented pill,
+     same weight as the theme toggle: always visible, never louder than the hero CTA. */
+  .invite {
+    display: inline-flex; align-items: center; height: 38px; padding: 0 3px 0 14px; gap: 2px;
     border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: var(--r-pill);
-    transition: border-color .16s var(--ease);
+    font-size: var(--fs-sm); white-space: nowrap;
   }
-  .support-link:hover { border-color: currentColor; }
-  .support-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .support-link { transition: none; } }
+  .invite-lbl { font-weight: 600; opacity: .62; margin-right: var(--s1); }
+  .invite-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+    border-radius: var(--r-pill); color: inherit; text-decoration: none; font-weight: 600;
+    transition: background .16s var(--ease);
+  }
+  .invite-btn + .invite-btn { position: relative; }
+  .invite-btn + .invite-btn::before {   /* hairline divider between the three options */
+    content: ""; position: absolute; left: -1px; top: 8px; bottom: 8px; width: 1px;
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .invite-btn:hover { background: color-mix(in srgb, currentColor 11%, transparent); }
+  .invite-btn:hover::before, .invite-btn:hover + .invite-btn::before { opacity: 0; }
+  .invite-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+  .invite-ico { font-size: 15px; line-height: 1; }
+  @media (prefers-reduced-motion: reduce) { .invite-btn { transition: none; } }
   .theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
+  /* tighten as space runs out: words → emojis, then drop the nav, then the label */
+  @media (max-width: 1080px) {
+    .invite-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .invite-btn { padding: 0 8px; }
+  }
   @media (max-width: 760px) { .mainnav { display: none; } }
+  @media (max-width: 400px) {
+    .invite { padding-left: 3px; }
+    .invite-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .invite-btn { padding: 0 7px; }
+  }
 
   /* ═══ HERO — an inverted, full-bleed object with a live radar ════════════════ */
   .hero {
@@ -1054,7 +1078,15 @@
     </nav>
 
     <div class="mast-right">
-      <a class="support-link" href="#support" data-scroll="support" aria-label="Support itradar.ca — tip options"><span aria-hidden="true">☕</span> Support</a>
+      <div class="invite" role="group" aria-labelledby="inviteLbl">
+        <span class="invite-lbl" id="inviteLbl">Invite me a</span>
+        <a class="invite-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer"
+           aria-label="Invite me a coffee, CA$5 (opens Ko-fi in a new tab)" title="Coffee · CA$5"><span class="invite-ico" aria-hidden="true">☕</span><span class="invite-word" aria-hidden="true">coffee</span></a>
+        <a class="invite-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer"
+           aria-label="Invite me a lunch, CA$10 (opens Ko-fi in a new tab)" title="Lunch · CA$10"><span class="invite-ico" aria-hidden="true">🥪</span><span class="invite-word" aria-hidden="true">lunch</span></a>
+        <a class="invite-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer"
+           aria-label="Invite me a dinner, CA$20 (opens Ko-fi in a new tab)" title="Dinner · CA$20"><span class="invite-ico" aria-hidden="true">🍽️</span><span class="invite-word" aria-hidden="true">dinner</span></a>
+      </div>
       <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false"
               aria-label="Toggle light or dark theme">
         <span aria-hidden="true">&#9681;</span>
@@ -1320,24 +1352,24 @@
         </div>
 
         <div class="news-card" data-reveal>
-          <h3>Leave a tip</h3>
+          <h3>Invite me a coffee, lunch or dinner</h3>
           <p class="sub">Pick one — you confirm the amount on Ko-fi.</p>
           <div class="tip-list">
-            <a class="tip-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer">
+            <a class="tip-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer" aria-label="Invite me a coffee, CA$5 (opens Ko-fi in a new tab)">
               <span class="tip-emoji" aria-hidden="true">☕</span>
-              <span class="tip-name">Buy me a coffee</span>
+              <span class="tip-name">Coffee</span>
               <span class="tip-amt">CA$5</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="tip-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer">
+            <a class="tip-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer" aria-label="Invite me a lunch, CA$10 (opens Ko-fi in a new tab)">
               <span class="tip-emoji" aria-hidden="true">🥪</span>
-              <span class="tip-name">Buy me lunch</span>
+              <span class="tip-name">Lunch</span>
               <span class="tip-amt">CA$10</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="tip-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer">
+            <a class="tip-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer" aria-label="Invite me a dinner, CA$20 (opens Ko-fi in a new tab)">
               <span class="tip-emoji" aria-hidden="true">🍽️</span>
-              <span class="tip-name">Buy me dinner</span>
+              <span class="tip-name">Dinner</span>
               <span class="tip-amt">CA$20</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -1486,7 +1518,7 @@
 
 <footer>
   <div class="wrap">
-    <p class="foot-cta">Free, no ads, no sponsors — if it helped, <a href="#support" data-scroll="support">buy me a coffee</a>.</p>
+    <p class="foot-cta">Free, no ads, no sponsors — if it helped, <a href="#support" data-scroll="support">invite me a coffee</a>.</p>
     <p class="golden">
       Python ETL pipeline: collectors &rarr; SQLite &rarr; cross-source de-duplication &rarr;
       boilerplate removal &rarr; deterministic counting &rarr; this page. No language model produces any
