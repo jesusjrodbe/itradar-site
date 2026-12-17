@@ -2012,11 +2012,13 @@
   const aiItem = skTechItems.find(x => x.skill === 'AI / ML');
   if (aiItem) el('aiLive').textContent = aiItem.pct + '%';
 
-  function renderSkillsChart() {
+  function renderSkillsChart(labelW) {
     const items = skTechItems;
     if (!items || !items.length) { el('skChart').innerHTML = '<p class="note">Not enough full-text postings to chart.</p>'; return; }
 
-    const W = 760, padL = 150, padR = 56, padT = 8, rowH = 46, barH = 22;
+    // padL is layout only: the label gutter grows to fit the longest skill name so a long
+    // label (e.g. "Containers (Docker / OpenShift)") never spills outside the card.
+    const W = 760, padL = Math.max(150, Math.min(300, Math.ceil(labelW || 0) + 24)), padR = 56, padT = 8, rowH = 46, barH = 22;
     const rows = items.length;
     const plotL = padL, plotR = W - padR, plotW = plotR - plotL;
     const axisY = padT + rows * rowH;
@@ -2069,6 +2071,16 @@
       `whose description names each technical skill or tool. <strong>${items[0].skill}</strong> leads at ` +
       `<span class="num">${items[0].pct}%</span>. Each figure is the share of postings that name that ` +
       `skill — nothing more is claimed of it.`;
+
+    // Layout pass: measure the rendered labels (SVG user units) and, if the longest one
+    // doesn't fit the gutter, redraw once with a wider gutter. Presentation only.
+    if (!labelW) {
+      let widest = 0;
+      el('skChart').querySelectorAll('.sv-name').forEach(n => {
+        try { widest = Math.max(widest, n.getComputedTextLength()); } catch (e) {}
+      });
+      if (widest > padL - 20) renderSkillsChart(widest);
+    }
   }
   renderSkillsChart();
 
