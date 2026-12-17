@@ -1,1540 +1,4931 @@
 {
  "meta": {
-  "total": 45485,
-  "total_ca": 36862,
-  "fulltext": 24967,
-  "fulltext_ca": 17024,
-  "duplicates_removed": 12362,
-  "generated": "2026-08-30",
+  "total": 67221,
+  "total_ca": 52194,
+  "it_total": 32734,
+  "unclassified_n": 16489,
+  "roles_total_n": 32734,
+  "fulltext": 32346,
+  "fulltext_ca": 19166,
+  "duplicates_removed": 21127,
+  "generated": "2026-11-18",
   "sources": [
    {
     "name": "adzuna",
-    "n": 19825,
+    "n": 33264,
     "fulltext": false
    },
    {
+    "name": "ats",
+    "n": 9380,
+    "fulltext": true
+   },
+   {
     "name": "workday",
-    "n": 7857,
+    "n": 7954,
     "fulltext": true
    },
    {
     "name": "linkedin",
-    "n": 6321,
+    "n": 6153,
     "fulltext": true
    },
    {
     "name": "indeed",
-    "n": 3504,
-    "fulltext": true
-   },
-   {
-    "name": "ats",
-    "n": 2658,
+    "n": 3336,
     "fulltext": true
    },
    {
     "name": "themuse",
-    "n": 2039,
+    "n": 2028,
     "fulltext": true
    },
    {
     "name": "jobbank",
-    "n": 1429,
+    "n": 1917,
     "fulltext": true
    },
    {
     "name": "google_jobs",
-    "n": 1015,
+    "n": 1375,
     "fulltext": true
    },
    {
     "name": "job_api",
-    "n": 820,
+    "n": 939,
     "fulltext": true
    },
    {
+    "name": "jobicy",
+    "n": 645,
+    "fulltext": false
+   },
+   {
+    "name": "arbeitnow",
+    "n": 187,
+    "fulltext": false
+   },
+   {
     "name": "remotive",
-    "n": 23,
+    "n": 33,
     "fulltext": true
    },
    {
     "name": "remoteok",
-    "n": 4,
+    "n": 27,
     "fulltext": true
+   },
+   {
+    "name": "himalayas",
+    "n": 19,
+    "fulltext": false
    }
   ],
-  "geo_known": 31382,
-  "remote_known": 33613
+  "geo_known": 43321,
+  "remote_known": 48181,
+  "skills_min_desc_chars": 800,
+  "skills_min_rows": 25,
+  "skills_note": "Los porcentajes de skills se miden solo sobre los avisos con descripción completa (>= 800 caracteres, fuentes de texto completo), no sobre el dataset entero: la mayoría de las vacantes llegan como teaser de ~500 caracteres, donde la palabra 'SQL' simplemente no puede aparecer. Ese subconjunto está sesgado hacia avisos corporativos largos (LinkedIn, Indeed, Workday, portales ATS) y la tasa de una misma skill cambia mucho según la fuente — ver la comparación por fuente. Léase como 'los avisos con texto largo', no como 'el mercado canadiense'.",
+  "city_known": 42621,
+  "city_unknown": 9573,
+  "cities_tie_rel_pct": 2.0,
+  "cities_note": "n=42,621 avisos canadienses con ciudad resuelta; 9,573 (18.3%) llegan sin geografía utilizable (remotos sin ciudad, 'Canada' a secas, cadenas que no nombran ningún lugar) y se reportan aparte, nunca repartidos entre las ciudades. Dos metros cuya diferencia es menor al 2% se publican EMPATADOS en el mismo puesto: con esta recolección no hay base para ordenarlos entre sí.",
+  "geo_bias_note": "Montreal y Ottawa aparecen sub-representadas respecto del stock real de trabajadores tech por área metropolitana (fuente: Dais/StatCan, Censo 2021). Causa probable: los términos de búsqueda de este pipeline son en inglés. La magnitud exacta del faltante no es medible desde este dataset y por eso no se estima ni se corrige.",
+  "geo_bias_source": "https://dais.ca/reports/canadas-got-tech-talent-chapter-1/"
  },
- "roles": [
+ "roles_by_domain": [
   {
-   "role": "Developer / Software Engineer",
-   "n": 5898,
-   "remote": {
-    "pct": 13.0,
-    "n": 5652
-   },
-   "salary": {
-    "median": 120000,
-    "n": 1348
-   },
-   "skills": {
-    "n": 2436,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Python",
-      "n": 879,
-      "pct": 36.1
-     },
-     {
-      "skill": "AI / ML",
-      "n": 835,
-      "pct": 34.3
-     },
-     {
-      "skill": "REST API",
-      "n": 802,
-      "pct": 32.9
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 765,
-      "pct": 31.4
-     },
-     {
-      "skill": "Agile / Scrum",
-      "n": 721,
-      "pct": 29.6
-     }
-    ]
-   }
+   "domain": "Software Engineering",
+   "n": 9683,
+   "share_pct": 29.6,
+   "families": [
+    {
+     "role": "Software Developer / Engineer (stack not named in title)",
+     "n": 5178
+    },
+    {
+     "role": "QA / Test",
+     "n": 1380
+    },
+    {
+     "role": "Full-stack Developer",
+     "n": 1265
+    },
+    {
+     "role": "Backend Developer",
+     "n": 545
+    },
+    {
+     "role": "Frontend Developer",
+     "n": 322
+    },
+    {
+     "role": "Mobile Developer",
+     "n": 285
+    },
+    {
+     "role": "UX / UI Designer",
+     "n": 186
+    },
+    {
+     "role": "AI / GenAI Developer",
+     "n": 157
+    },
+    {
+     "role": "Embedded / Firmware",
+     "n": 103
+    },
+    {
+     "role": "Data / SQL / ETL Developer",
+     "n": 97
+    },
+    {
+     "role": "Web / CMS Developer",
+     "n": 91
+    },
+    {
+     "role": "Integration / API Developer",
+     "n": 74
+    }
+   ]
   },
   {
-   "role": "Business Analyst",
-   "n": 1558,
+   "domain": "Business / Delivery / Product",
+   "n": 7869,
+   "share_pct": 24.0,
+   "families": [
+    {
+     "role": "Business Analyst",
+     "n": 2052
+    },
+    {
+     "role": "Project / Program Manager",
+     "n": 1866
+    },
+    {
+     "role": "Systems / IT Analyst",
+     "n": 991
+    },
+    {
+     "role": "Product Owner / Manager",
+     "n": 884
+    },
+    {
+     "role": "Solutions / Implementation Consultant",
+     "n": 648
+    },
+    {
+     "role": "IT Management",
+     "n": 634
+    },
+    {
+     "role": "Technical Account / Customer Success",
+     "n": 570
+    },
+    {
+     "role": "Pre-sales / Solutions Engineering",
+     "n": 224
+    }
+   ]
+  },
+  {
+   "domain": "Infra / Cloud / Ops / Security / Support",
+   "n": 6861,
+   "share_pct": 21.0,
+   "families": [
+    {
+     "role": "Security / Cyber",
+     "n": 1820
+    },
+    {
+     "role": "DevOps / Cloud",
+     "n": 1703
+    },
+    {
+     "role": "Support / Service Desk",
+     "n": 1329
+    },
+    {
+     "role": "IT Operations / NOC / SRE",
+     "n": 1263
+    },
+    {
+     "role": "Network / Infrastructure",
+     "n": 553
+    },
+    {
+     "role": "IT (general)",
+     "n": 133
+    },
+    {
+     "role": "MSP / Managed Services",
+     "n": 38
+    },
+    {
+     "role": "Middleware / App Server Admin",
+     "n": 22
+    }
+   ]
+  },
+  {
+   "domain": "Data & AI",
+   "n": 5027,
+   "share_pct": 15.4,
+   "families": [
+    {
+     "role": "Data Scientist / ML / AI",
+     "n": 2352
+    },
+    {
+     "role": "Data Analyst",
+     "n": 961
+    },
+    {
+     "role": "Data Engineer",
+     "n": 957
+    },
+    {
+     "role": "BI / Reporting Analyst",
+     "n": 413
+    },
+    {
+     "role": "Database / DBA",
+     "n": 344
+    }
+   ]
+  },
+  {
+   "domain": "Enterprise platforms (ServiceNow / Salesforce / ERP)",
+   "n": 1719,
+   "share_pct": 5.3,
+   "families": [
+    {
+     "role": "ERP / Enterprise platform",
+     "n": 721
+    },
+    {
+     "role": "ServiceNow (admin/dev/consultant)",
+     "n": 581
+    },
+    {
+     "role": "Salesforce (admin/dev/consultant)",
+     "n": 417
+    }
+   ]
+  },
+  {
+   "domain": "Architecture",
+   "n": 1575,
+   "share_pct": 4.8,
+   "families": [
+    {
+     "role": "Architect (data/software/enterprise/cloud)",
+     "n": 1575
+    }
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "role": "Software Developer / Engineer (stack not named in title)",
+   "n": 5178,
+   "share_pct": 15.8,
    "remote": {
-    "pct": 6.2,
-    "n": 1110
+    "pct": 13.3,
+    "n": 4968
    },
    "salary": {
-    "median": 97500,
-    "n": 235
+    "median": 119600,
+    "n": 975
    },
    "skills": {
-    "n": 914,
+    "n": 1721,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 674,
-      "pct": 73.7
-     },
-     {
-      "skill": "Agile / Scrum",
-      "n": 382,
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 719,
       "pct": 41.8
      },
      {
-      "skill": "Process mapping",
-      "n": 373,
-      "pct": 40.8
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 612,
+      "pct": 35.6
      },
      {
-      "skill": "Requirements",
-      "n": 331,
-      "pct": 36.2
+      "skill": "Python",
+      "kind": "tech",
+      "n": 599,
+      "pct": 34.8
      },
      {
-      "skill": "UAT",
-      "n": 256,
-      "pct": 28.0
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 556,
+      "pct": 32.3
+     },
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 548,
+      "pct": 31.8
      }
-    ]
+    ],
+    "technical": {
+     "n": 1721,
+     "items": [
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 719,
+       "pct": 41.8
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 612,
+       "pct": 35.6
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 599,
+       "pct": 34.8
+      },
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 556,
+       "pct": 32.3
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 548,
+       "pct": 31.8
+      }
+     ]
+    },
+    "soft": {
+     "n": 1721,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 467,
+       "pct": 27.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 443,
+       "pct": 25.7,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 149,
+       "pct": 8.7
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 83,
+       "pct": 4.8
+      },
+      {
+       "skill": "Leadership",
+       "kind": "soft",
+       "n": 48,
+       "pct": 2.8
+      }
+     ]
+    },
+    "mentions": {
+     "n": 1721,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 1171,
+       "pct": 68.0
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 498,
+       "pct": 28.9
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 454,
+       "pct": 26.4
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 394,
+       "pct": 22.9
+      }
+     ]
+    },
+    "certs": {
+     "n": 1721,
+     "items": []
+    }
    }
   },
   {
    "role": "Data Scientist / ML / AI",
-   "n": 1509,
+   "n": 2352,
+   "share_pct": 7.2,
    "remote": {
-    "pct": 12.7,
-    "n": 1494
+    "pct": 12.6,
+    "n": 2325
    },
    "salary": {
-    "median": 133700,
-    "n": 316
+    "median": 135000,
+    "n": 414
    },
    "skills": {
-    "n": 624,
+    "n": 680,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
       "skill": "AI / ML",
-      "n": 602,
-      "pct": 96.5
+      "kind": "tech",
+      "n": 659,
+      "pct": 96.9
      },
      {
       "skill": "Python",
-      "n": 489,
-      "pct": 78.4
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 295,
-      "pct": 47.3
+      "kind": "tech",
+      "n": 511,
+      "pct": 75.1
      },
      {
       "skill": "SQL",
-      "n": 223,
-      "pct": 35.7
+      "kind": "tech",
+      "n": 257,
+      "pct": 37.8
      },
      {
       "skill": "AWS",
-      "n": 210,
-      "pct": 33.7
+      "kind": "tool",
+      "n": 224,
+      "pct": 32.9
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 206,
+      "pct": 30.3
      }
-    ]
+    ],
+    "technical": {
+     "n": 680,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 659,
+       "pct": 96.9
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 511,
+       "pct": 75.1
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 257,
+       "pct": 37.8
+      },
+      {
+       "skill": "AWS",
+       "kind": "tool",
+       "n": 224,
+       "pct": 32.9
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 206,
+       "pct": 30.3
+      }
+     ]
+    },
+    "soft": {
+     "n": 680,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 184,
+       "pct": 27.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 156,
+       "pct": 22.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 60,
+       "pct": 8.8
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 56,
+       "pct": 8.2
+      },
+      {
+       "skill": "Leadership",
+       "kind": "soft",
+       "n": 25,
+       "pct": 3.7
+      }
+     ]
+    },
+    "mentions": {
+     "n": 680,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 483,
+       "pct": 71.0
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 302,
+       "pct": 44.4
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 207,
+       "pct": 30.4
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 81,
+       "pct": 11.9
+      }
+     ]
+    },
+    "certs": {
+     "n": 680,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Business Analyst",
+   "n": 2052,
+   "share_pct": 6.3,
+   "remote": {
+    "pct": 7.7,
+    "n": 1533
+   },
+   "salary": {
+    "median": 100000,
+    "n": 326
+   },
+   "skills": {
+    "n": 961,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "Process mapping",
+      "kind": "method",
+      "n": 379,
+      "pct": 39.4
+     },
+     {
+      "skill": "Requirements",
+      "kind": "method",
+      "n": 345,
+      "pct": 35.9
+     },
+     {
+      "skill": "Agile / Scrum",
+      "kind": "method",
+      "n": 275,
+      "pct": 28.6
+     },
+     {
+      "skill": "UAT",
+      "kind": "method",
+      "n": 266,
+      "pct": 27.7
+     },
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 261,
+      "pct": 27.2
+     }
+    ],
+    "technical": {
+     "n": 961,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 261,
+       "pct": 27.2
+      },
+      {
+       "skill": "Excel",
+       "kind": "tool",
+       "n": 206,
+       "pct": 21.4
+      },
+      {
+       "skill": "Jira",
+       "kind": "tool",
+       "n": 183,
+       "pct": 19.0
+      },
+      {
+       "skill": "Power BI",
+       "kind": "tool",
+       "n": 152,
+       "pct": 15.8
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 128,
+       "pct": 13.3
+      }
+     ]
+    },
+    "soft": {
+     "n": 961,
+     "items": [
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 367,
+       "pct": 38.2
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 354,
+       "pct": 36.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 344,
+       "pct": 35.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 61,
+       "pct": 6.3
+      },
+      {
+       "skill": "Leadership",
+       "kind": "soft",
+       "n": 25,
+       "pct": 2.6
+      }
+     ]
+    },
+    "mentions": {
+     "n": 961,
+     "items": [
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 697,
+       "pct": 72.5
+      },
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 671,
+       "pct": 69.8
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 375,
+       "pct": 39.0
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 243,
+       "pct": 25.3
+      }
+     ]
+    },
+    "certs": {
+     "n": 961,
+     "items": [
+      {
+       "skill": "CBAP / ECBA",
+       "kind": "cert",
+       "n": 130,
+       "pct": 13.5,
+       "demand": {
+        "required": {
+         "n": 22,
+         "pct_of_mentions": 16.9
+        },
+        "preferred": {
+         "n": 66,
+         "pct_of_mentions": 50.8
+        },
+        "unspecified": {
+         "n": 42,
+         "pct_of_mentions": 32.3
+        }
+       },
+       "demand_label": "22 required / 66 preferred"
+      },
+      {
+       "skill": "PMP",
+       "kind": "cert",
+       "n": 45,
+       "pct": 4.7,
+       "demand": {
+        "required": {
+         "n": 6,
+         "pct_of_mentions": 13.3
+        },
+        "preferred": {
+         "n": 23,
+         "pct_of_mentions": 51.1
+        },
+        "unspecified": {
+         "n": 16,
+         "pct_of_mentions": 35.6
+        }
+       },
+       "demand_label": "6 required / 23 preferred"
+      }
+     ]
+    }
    }
   },
   {
    "role": "Project / Program Manager",
-   "n": 1414,
+   "n": 1866,
+   "share_pct": 5.7,
    "remote": {
-    "pct": 8.8,
-    "n": 1402
+    "pct": 9.6,
+    "n": 1849
    },
    "salary": {
-    "median": 117500,
-    "n": 183
+    "median": 117600,
+    "n": 304
    },
    "skills": {
-    "n": 761,
+    "n": 785,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 555,
-      "pct": 72.9
-     },
-     {
       "skill": "PMP",
-      "n": 289,
-      "pct": 38.0
+      "kind": "cert",
+      "n": 285,
+      "pct": 36.3,
+      "demand": {
+       "required": {
+        "n": 51,
+        "pct_of_mentions": 17.9
+       },
+       "preferred": {
+        "n": 159,
+        "pct_of_mentions": 55.8
+       },
+       "unspecified": {
+        "n": 75,
+        "pct_of_mentions": 26.3
+       }
+      },
+      "demand_label": "51 required / 159 preferred"
      },
      {
       "skill": "Agile / Scrum",
-      "n": 197,
-      "pct": 25.9
+      "kind": "method",
+      "n": 146,
+      "pct": 18.6
+     },
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 125,
+      "pct": 15.9
      },
      {
       "skill": "Jira",
-      "n": 117,
+      "kind": "tool",
+      "n": 121,
       "pct": 15.4
      },
      {
       "skill": "Excel",
-      "n": 115,
-      "pct": 15.1
+      "kind": "tool",
+      "n": 99,
+      "pct": 12.6
      }
-    ]
+    ],
+    "technical": {
+     "n": 785,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 125,
+       "pct": 15.9
+      },
+      {
+       "skill": "Jira",
+       "kind": "tool",
+       "n": 121,
+       "pct": 15.4
+      },
+      {
+       "skill": "Excel",
+       "kind": "tool",
+       "n": 99,
+       "pct": 12.6
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 54,
+       "pct": 6.9
+      },
+      {
+       "skill": "Confluence",
+       "kind": "tool",
+       "n": 53,
+       "pct": 6.8
+      }
+     ]
+    },
+    "soft": {
+     "n": 785,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 299,
+       "pct": 38.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 294,
+       "pct": 37.5
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 205,
+       "pct": 26.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Leadership",
+       "kind": "soft",
+       "n": 137,
+       "pct": 17.5
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 32,
+       "pct": 4.1
+      }
+     ]
+    },
+    "mentions": {
+     "n": 785,
+     "items": [
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 565,
+       "pct": 72.0
+      },
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 527,
+       "pct": 67.1
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 482,
+       "pct": 61.4
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 186,
+       "pct": 23.7
+      }
+     ]
+    },
+    "certs": {
+     "n": 785,
+     "items": [
+      {
+       "skill": "PMP",
+       "kind": "cert",
+       "n": 285,
+       "pct": 36.3,
+       "demand": {
+        "required": {
+         "n": 51,
+         "pct_of_mentions": 17.9
+        },
+        "preferred": {
+         "n": 159,
+         "pct_of_mentions": 55.8
+        },
+        "unspecified": {
+         "n": 75,
+         "pct_of_mentions": 26.3
+        }
+       },
+       "demand_label": "51 required / 159 preferred"
+      }
+     ]
+    }
    }
   },
   {
    "role": "Security / Cyber",
-   "n": 1141,
+   "n": 1820,
+   "share_pct": 5.6,
    "remote": {
-    "pct": 11.1,
-    "n": 1092
+    "pct": 11.6,
+    "n": 1751
    },
    "salary": {
-    "median": 124200,
-    "n": 191
+    "median": 118830,
+    "n": 284
    },
    "skills": {
-    "n": 376,
+    "n": 445,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 161,
-      "pct": 42.8
-     },
-     {
-      "skill": "Azure",
-      "n": 97,
-      "pct": 25.8
-     },
-     {
       "skill": "Python",
-      "n": 94,
-      "pct": 25.0
+      "kind": "tech",
+      "n": 122,
+      "pct": 27.4
      },
      {
       "skill": "AWS",
-      "n": 91,
-      "pct": 24.2
+      "kind": "tool",
+      "n": 113,
+      "pct": 25.4
      },
      {
       "skill": "AI / ML",
-      "n": 90,
-      "pct": 23.9
+      "kind": "tech",
+      "n": 112,
+      "pct": 25.2
+     },
+     {
+      "skill": "Azure",
+      "kind": "tool",
+      "n": 102,
+      "pct": 22.9
+     },
+     {
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 71,
+      "pct": 16.0
      }
-    ]
+    ],
+    "technical": {
+     "n": 445,
+     "items": [
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 122,
+       "pct": 27.4
+      },
+      {
+       "skill": "AWS",
+       "kind": "tool",
+       "n": 113,
+       "pct": 25.4
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 112,
+       "pct": 25.2
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 102,
+       "pct": 22.9
+      },
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 71,
+       "pct": 16.0
+      }
+     ]
+    },
+    "soft": {
+     "n": 445,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 129,
+       "pct": 29.0,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 106,
+       "pct": 23.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 45,
+       "pct": 10.1
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 32,
+       "pct": 7.2
+      }
+     ]
+    },
+    "mentions": {
+     "n": 445,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 281,
+       "pct": 63.1
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 178,
+       "pct": 40.0
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 143,
+       "pct": 32.1
+      }
+     ]
+    },
+    "certs": {
+     "n": 445,
+     "items": []
+    }
    }
   },
   {
    "role": "DevOps / Cloud",
-   "n": 1003,
+   "n": 1703,
+   "share_pct": 5.2,
    "remote": {
-    "pct": 14.3,
-    "n": 969
+    "pct": 13.3,
+    "n": 1658
    },
    "salary": {
-    "median": 115000,
-    "n": 245
+    "median": 112500,
+    "n": 356
    },
    "skills": {
-    "n": 326,
+    "n": 351,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 179,
+      "pct": 51.0
+     },
+     {
+      "skill": "Terraform / IaC",
+      "kind": "tool",
+      "n": 163,
+      "pct": 46.4
+     },
+     {
       "skill": "Python",
-      "n": 145,
-      "pct": 44.5
+      "kind": "tech",
+      "n": 149,
+      "pct": 42.5
      },
      {
       "skill": "AWS",
-      "n": 139,
-      "pct": 42.6
+      "kind": "tool",
+      "n": 149,
+      "pct": 42.5
      },
      {
-      "skill": "Azure",
-      "n": 138,
-      "pct": 42.3
-     },
-     {
-      "skill": "Git",
-      "n": 106,
-      "pct": 32.5
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 97,
-      "pct": 29.8
-     }
-    ]
-   }
-  },
-  {
-   "role": "QA / Test",
-   "n": 980,
-   "remote": {
-    "pct": 13.2,
-    "n": 972
-   },
-   "salary": {
-    "median": 93000,
-    "n": 193
-   },
-   "skills": {
-    "n": 463,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 145,
-      "pct": 31.3
-     },
-     {
-      "skill": "Agile / Scrum",
+      "skill": "Kubernetes",
+      "kind": "tool",
       "n": 144,
-      "pct": 31.1
-     },
-     {
-      "skill": "REST API",
-      "n": 117,
-      "pct": 25.3
-     },
-     {
-      "skill": "Python",
-      "n": 110,
-      "pct": 23.8
-     },
-     {
-      "skill": "SQL",
-      "n": 92,
-      "pct": 19.9
+      "pct": 41.0
      }
-    ]
-   }
-  },
-  {
-   "role": "Solutions / Implementation Consultant",
-   "n": 969,
-   "remote": {
-    "pct": 12.6,
-    "n": 868
-   },
-   "salary": {
-    "median": 135922,
-    "n": 129
-   },
-   "skills": {
-    "n": 290,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 171,
-      "pct": 59.0
-     },
-     {
-      "skill": "AI / ML",
-      "n": 92,
-      "pct": 31.7
-     },
-     {
-      "skill": "AWS",
-      "n": 59,
-      "pct": 20.3
-     },
-     {
-      "skill": "REST API",
-      "n": 49,
-      "pct": 16.9
-     },
-     {
-      "skill": "Azure",
-      "n": 45,
-      "pct": 15.5
-     }
-    ]
-   }
-  },
-  {
-   "role": "Support / Service Desk",
-   "n": 935,
-   "remote": {
-    "pct": 11.5,
-    "n": 707
-   },
-   "salary": {
-    "median": 72500,
-    "n": 176
-   },
-   "skills": {
-    "n": 450,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 104,
-      "pct": 23.1
-     },
-     {
-      "skill": "ITIL",
-      "n": 88,
-      "pct": 19.6
-     },
-     {
-      "skill": "SQL",
-      "n": 82,
-      "pct": 18.2
-     },
-     {
-      "skill": "Azure",
-      "n": 63,
-      "pct": 14.0
-     },
-     {
-      "skill": "ServiceNow",
-      "n": 59,
-      "pct": 13.1
-     }
-    ]
-   }
-  },
-  {
-   "role": "IT Operations / NOC / SRE",
-   "n": 868,
-   "remote": {
-    "pct": 15.0,
-    "n": 748
-   },
-   "salary": {
-    "median": 117500,
-    "n": 187
-   },
-   "skills": {
-    "n": 367,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 130,
-      "pct": 35.4
-     },
-     {
-      "skill": "Python",
-      "n": 99,
-      "pct": 27.0
-     },
-     {
-      "skill": "AI / ML",
-      "n": 84,
-      "pct": 22.9
-     },
-     {
-      "skill": "Azure",
-      "n": 78,
-      "pct": 21.3
-     },
-     {
-      "skill": "AWS",
-      "n": 78,
-      "pct": 21.3
-     }
-    ]
-   }
-  },
-  {
-   "role": "Financial / Accounting Analyst",
-   "n": 787,
-   "remote": {
-    "pct": 10.8,
-    "n": 620
-   },
-   "salary": {
-    "median": 91500,
-    "n": 93
-   },
-   "skills": {
-    "n": 448,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 241,
-      "pct": 53.8
-     },
-     {
-      "skill": "Excel",
-      "n": 203,
-      "pct": 45.3
-     },
-     {
-      "skill": "Power BI",
-      "n": 59,
-      "pct": 13.2
-     },
-     {
-      "skill": "SQL",
-      "n": 54,
-      "pct": 12.1
-     },
-     {
-      "skill": "AI / ML",
-      "n": 49,
-      "pct": 10.9
-     }
-    ]
-   }
-  },
-  {
-   "role": "Sales / Business Development",
-   "n": 764,
-   "remote": {
-    "pct": 15.0,
-    "n": 692
-   },
-   "salary": {
-    "median": 95000,
-    "n": 112
-   },
-   "skills": {
-    "n": 349,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 110,
-      "pct": 31.5
-     },
-     {
-      "skill": "Salesforce",
-      "n": 63,
-      "pct": 18.1
-     },
-     {
-      "skill": "Excel",
-      "n": 51,
-      "pct": 14.6
-     },
-     {
-      "skill": "AI / ML",
-      "n": 38,
-      "pct": 10.9
-     },
-     {
-      "skill": "Power BI",
-      "n": 13,
-      "pct": 3.7
-     }
-    ]
-   }
-  },
-  {
-   "role": "Systems / IT Analyst",
-   "n": 707,
-   "remote": {
-    "pct": 18.9,
-    "n": 296
-   },
-   "salary": {
-    "median": 100000,
-    "n": 78
-   },
-   "skills": {
-    "n": 509,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 216,
-      "pct": 42.4
-     },
-     {
-      "skill": "SQL",
-      "n": 130,
-      "pct": 25.5
-     },
-     {
-      "skill": "Excel",
-      "n": 73,
-      "pct": 14.3
-     },
-     {
-      "skill": "Agile / Scrum",
-      "n": 71,
-      "pct": 13.9
-     },
-     {
-      "skill": "Azure",
-      "n": 70,
-      "pct": 13.8
-     }
-    ]
-   }
-  },
-  {
-   "role": "Data Analyst",
-   "n": 651,
-   "remote": {
-    "pct": 10.5,
-    "n": 390
-   },
-   "salary": {
-    "median": 85000,
-    "n": 156
-   },
-   "skills": {
-    "n": 433,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "SQL",
-      "n": 292,
-      "pct": 67.4
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 252,
-      "pct": 58.2
-     },
-     {
-      "skill": "Power BI",
-      "n": 206,
-      "pct": 47.6
-     },
-     {
-      "skill": "Python",
-      "n": 201,
-      "pct": 46.4
-     },
-     {
-      "skill": "Excel",
-      "n": 161,
-      "pct": 37.2
-     }
-    ]
-   }
-  },
-  {
-   "role": "Data Engineer",
-   "n": 614,
-   "remote": {
-    "pct": 14.8,
-    "n": 602
-   },
-   "salary": {
-    "median": 125000,
-    "n": 172
-   },
-   "skills": {
-    "n": 277,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "SQL",
-      "n": 223,
-      "pct": 80.5
-     },
-     {
-      "skill": "Python",
-      "n": 213,
-      "pct": 76.9
-     },
-     {
-      "skill": "ETL",
-      "n": 162,
-      "pct": 58.5
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 156,
-      "pct": 56.3
-     },
-     {
-      "skill": "Data warehouse",
-      "n": 133,
-      "pct": 48.0
-     }
-    ]
-   }
-  },
-  {
-   "role": "Product Owner / Manager",
-   "n": 594,
-   "remote": {
-    "pct": 16.2,
-    "n": 591
-   },
-   "salary": {
-    "median": 132500,
-    "n": 106
-   },
-   "skills": {
-    "n": 103,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 79,
-      "pct": 76.7
-     },
-     {
-      "skill": "Agile / Scrum",
-      "n": 47,
-      "pct": 45.6
-     },
-     {
-      "skill": "AI / ML",
-      "n": 40,
-      "pct": 38.8
-     },
-     {
-      "skill": "REST API",
-      "n": 15,
-      "pct": 14.6
-     },
-     {
-      "skill": "Azure",
-      "n": 12,
-      "pct": 11.7
-     }
-    ]
-   }
-  },
-  {
-   "role": "Banking / Financial services (front-office)",
-   "n": 390,
-   "remote": {
-    "pct": 9.0,
-    "n": 390
-   },
-   "salary": {
-    "median": null,
-    "n": 2
-   },
-   "skills": {
-    "n": 381,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Excel",
-      "n": 106,
-      "pct": 27.8
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 57,
-      "pct": 15.0
-     },
-     {
-      "skill": "Power BI",
-      "n": 2,
-      "pct": 0.5
-     },
-     {
-      "skill": "Tableau",
-      "n": 2,
-      "pct": 0.5
-     },
-     {
-      "skill": "Salesforce",
-      "n": 2,
-      "pct": 0.5
-     }
-    ]
-   }
-  },
-  {
-   "role": "ServiceNow (admin/dev/consultant)",
-   "n": 368,
-   "remote": {
-    "pct": 12.1,
-    "n": 141
-   },
-   "salary": {
-    "median": 120000,
-    "n": 37
-   },
-   "skills": {
-    "n": 183,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "ServiceNow",
-      "n": 183,
-      "pct": 100.0
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 121,
-      "pct": 66.1
-     },
-     {
-      "skill": "Agile / Scrum",
-      "n": 85,
-      "pct": 46.4
-     },
-     {
-      "skill": "REST API",
-      "n": 82,
-      "pct": 44.8
-     },
-     {
-      "skill": "ITIL",
-      "n": 67,
-      "pct": 36.6
-     }
-    ]
-   }
-  },
-  {
-   "role": "Network / Infrastructure",
-   "n": 365,
-   "remote": {
-    "pct": 11.3,
-    "n": 309
-   },
-   "salary": {
-    "median": 108400,
-    "n": 103
-   },
-   "skills": {
-    "n": 181,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 44,
-      "pct": 24.3
-     },
-     {
-      "skill": "Azure",
-      "n": 39,
-      "pct": 21.5
-     },
-     {
-      "skill": "Linux",
-      "n": 37,
-      "pct": 20.4
-     },
-     {
-      "skill": "Python",
-      "n": 33,
-      "pct": 18.2
-     },
-     {
-      "skill": "AWS",
-      "n": 23,
-      "pct": 12.7
-     }
-    ]
+    ],
+    "technical": {
+     "n": 351,
+     "items": [
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 179,
+       "pct": 51.0
+      },
+      {
+       "skill": "Terraform / IaC",
+       "kind": "tool",
+       "n": 163,
+       "pct": 46.4
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 149,
+       "pct": 42.5
+      },
+      {
+       "skill": "AWS",
+       "kind": "tool",
+       "n": 149,
+       "pct": 42.5
+      },
+      {
+       "skill": "Kubernetes",
+       "kind": "tool",
+       "n": 144,
+       "pct": 41.0
+      }
+     ]
+    },
+    "soft": {
+     "n": 351,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 93,
+       "pct": 26.5,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 82,
+       "pct": 23.4,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 29,
+       "pct": 8.3
+      }
+     ]
+    },
+    "mentions": {
+     "n": 351,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 227,
+       "pct": 64.7
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 97,
+       "pct": 27.6
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 91,
+       "pct": 25.9
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 72,
+       "pct": 20.5
+      }
+     ]
+    },
+    "certs": {
+     "n": 351,
+     "items": []
+    }
    }
   },
   {
    "role": "Architect (data/software/enterprise/cloud)",
-   "n": 352,
+   "n": 1575,
+   "share_pct": 4.8,
    "remote": {
-    "pct": 11.8,
-    "n": 340
+    "pct": 11.4,
+    "n": 1536
    },
    "salary": {
-    "median": 155000,
-    "n": 63
+    "median": 150000,
+    "n": 223
    },
    "skills": {
-    "n": 127,
+    "n": 298,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 74,
-      "pct": 58.3
-     },
-     {
       "skill": "AI / ML",
-      "n": 56,
-      "pct": 44.1
-     },
-     {
-      "skill": "Azure",
-      "n": 53,
-      "pct": 41.7
+      "kind": "tech",
+      "n": 124,
+      "pct": 41.6
      },
      {
       "skill": "AWS",
-      "n": 51,
-      "pct": 40.2
+      "kind": "tool",
+      "n": 120,
+      "pct": 40.3
+     },
+     {
+      "skill": "Azure",
+      "kind": "tool",
+      "n": 112,
+      "pct": 37.6
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 98,
+      "pct": 32.9
      },
      {
       "skill": "SQL",
-      "n": 33,
-      "pct": 26.0
+      "kind": "tech",
+      "n": 62,
+      "pct": 20.8
      }
-    ]
+    ],
+    "technical": {
+     "n": 298,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 124,
+       "pct": 41.6
+      },
+      {
+       "skill": "AWS",
+       "kind": "tool",
+       "n": 120,
+       "pct": 40.3
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 112,
+       "pct": 37.6
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 98,
+       "pct": 32.9
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 62,
+       "pct": 20.8
+      }
+     ]
+    },
+    "soft": {
+     "n": 298,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 73,
+       "pct": 24.5,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 52,
+       "pct": 17.4
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 47,
+       "pct": 15.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 298,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 189,
+       "pct": 63.4
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 171,
+       "pct": 57.4
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 155,
+       "pct": 52.0
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 56,
+       "pct": 18.8
+      }
+     ]
+    },
+    "certs": {
+     "n": 298,
+     "items": []
+    }
    }
   },
   {
-   "role": "Technical Account / Customer Success",
-   "n": 340,
+   "role": "QA / Test",
+   "n": 1380,
+   "share_pct": 4.2,
    "remote": {
-    "pct": 16.3,
-    "n": 338
+    "pct": 12.7,
+    "n": 1369
    },
    "salary": {
-    "median": 95150,
-    "n": 102
+    "median": 95000,
+    "n": 278
    },
    "skills": {
-    "n": 62,
+    "n": 482,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 32,
-      "pct": 51.6
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 133,
+      "pct": 27.6
      },
      {
-      "skill": "Salesforce",
-      "n": 26,
-      "pct": 41.9
-     },
-     {
-      "skill": "AI / ML",
-      "n": 14,
-      "pct": 22.6
-     },
-     {
-      "skill": "Excel",
-      "n": 9,
-      "pct": 14.5
-     },
-     {
-      "skill": "REST API",
-      "n": 6,
-      "pct": 9.7
-     }
-    ]
-   }
-  },
-  {
-   "role": "BI / Reporting Analyst",
-   "n": 299,
-   "remote": {
-    "pct": 9.1,
-    "n": 265
-   },
-   "salary": {
-    "median": 94939,
-    "n": 56
-   },
-   "skills": {
-    "n": 133,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "SQL",
-      "n": 93,
-      "pct": 69.9
-     },
-     {
-      "skill": "Power BI",
-      "n": 90,
-      "pct": 67.7
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 88,
-      "pct": 66.2
-     },
-     {
-      "skill": "Excel",
-      "n": 46,
-      "pct": 34.6
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 130,
+      "pct": 27.0
      },
      {
       "skill": "Python",
-      "n": 42,
-      "pct": 31.6
+      "kind": "tech",
+      "n": 119,
+      "pct": 24.7
+     },
+     {
+      "skill": "Agile / Scrum",
+      "kind": "method",
+      "n": 109,
+      "pct": 22.6
+     },
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 94,
+      "pct": 19.5
      }
-    ]
+    ],
+    "technical": {
+     "n": 482,
+     "items": [
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 133,
+       "pct": 27.6
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 130,
+       "pct": 27.0
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 119,
+       "pct": 24.7
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 94,
+       "pct": 19.5
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 91,
+       "pct": 18.9
+      }
+     ]
+    },
+    "soft": {
+     "n": 482,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 173,
+       "pct": 35.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 173,
+       "pct": 35.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 36,
+       "pct": 7.5
+      },
+      {
+       "skill": "Leadership",
+       "kind": "soft",
+       "n": 36,
+       "pct": 7.5
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 28,
+       "pct": 5.8
+      }
+     ]
+    },
+    "mentions": {
+     "n": 482,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 314,
+       "pct": 65.1
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 144,
+       "pct": 29.9
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 143,
+       "pct": 29.7
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 133,
+       "pct": 27.6
+      }
+     ]
+    },
+    "certs": {
+     "n": 482,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Support / Service Desk",
+   "n": 1329,
+   "share_pct": 4.1,
+   "remote": {
+    "pct": 11.9,
+    "n": 1059
+   },
+   "salary": {
+    "median": 72500,
+    "n": 289
+   },
+   "skills": {
+    "n": 518,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 105,
+      "pct": 20.3
+     },
+     {
+      "skill": "ITIL",
+      "kind": "method",
+      "n": 93,
+      "pct": 18.0
+     },
+     {
+      "skill": "ServiceNow",
+      "kind": "tool",
+      "n": 69,
+      "pct": 13.3
+     },
+     {
+      "skill": "Azure",
+      "kind": "tool",
+      "n": 67,
+      "pct": 12.9
+     },
+     {
+      "skill": "Linux / Unix",
+      "kind": "tech",
+      "n": 66,
+      "pct": 12.7
+     }
+    ],
+    "technical": {
+     "n": 518,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 105,
+       "pct": 20.3
+      },
+      {
+       "skill": "ServiceNow",
+       "kind": "tool",
+       "n": 69,
+       "pct": 13.3
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 67,
+       "pct": 12.9
+      },
+      {
+       "skill": "Linux / Unix",
+       "kind": "tech",
+       "n": 66,
+       "pct": 12.7
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 58,
+       "pct": 11.2
+      }
+     ]
+    },
+    "soft": {
+     "n": 518,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 169,
+       "pct": 32.6,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 161,
+       "pct": 31.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 25,
+       "pct": 4.8
+      }
+     ]
+    },
+    "mentions": {
+     "n": 518,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 246,
+       "pct": 47.5
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 109,
+       "pct": 21.0
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 60,
+       "pct": 11.6
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 35,
+       "pct": 6.8
+      }
+     ]
+    },
+    "certs": {
+     "n": 518,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Full-stack Developer",
+   "n": 1265,
+   "share_pct": 3.9,
+   "remote": {
+    "pct": 15.2,
+    "n": 1247
+   },
+   "salary": {
+    "median": 120000,
+    "n": 251
+   },
+   "skills": {
+    "n": 299,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 223,
+      "pct": 74.6
+     },
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 183,
+      "pct": 61.2
+     },
+     {
+      "skill": "React",
+      "kind": "tech",
+      "n": 181,
+      "pct": 60.5
+     },
+     {
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 162,
+      "pct": 54.2
+     },
+     {
+      "skill": "JavaScript",
+      "kind": "tech",
+      "n": 150,
+      "pct": 50.2
+     }
+    ],
+    "technical": {
+     "n": 299,
+     "items": [
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 223,
+       "pct": 74.6
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 183,
+       "pct": 61.2
+      },
+      {
+       "skill": "React",
+       "kind": "tech",
+       "n": 181,
+       "pct": 60.5
+      },
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 162,
+       "pct": 54.2
+      },
+      {
+       "skill": "JavaScript",
+       "kind": "tech",
+       "n": 150,
+       "pct": 50.2
+      }
+     ]
+    },
+    "soft": {
+     "n": 299,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 84,
+       "pct": 28.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 77,
+       "pct": 25.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 43,
+       "pct": 14.4
+      }
+     ]
+    },
+    "mentions": {
+     "n": 299,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 212,
+       "pct": 70.9
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 112,
+       "pct": 37.5
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 102,
+       "pct": 34.1
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 55,
+       "pct": 18.4
+      }
+     ]
+    },
+    "certs": {
+     "n": 299,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "IT Operations / NOC / SRE",
+   "n": 1263,
+   "share_pct": 3.9,
+   "remote": {
+    "pct": 12.5,
+    "n": 1120
+   },
+   "salary": {
+    "median": 117500,
+    "n": 259
+   },
+   "skills": {
+    "n": 410,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "Python",
+      "kind": "tech",
+      "n": 118,
+      "pct": 28.8
+     },
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 96,
+      "pct": 23.4
+     },
+     {
+      "skill": "Terraform / IaC",
+      "kind": "tool",
+      "n": 93,
+      "pct": 22.7
+     },
+     {
+      "skill": "AWS",
+      "kind": "tool",
+      "n": 89,
+      "pct": 21.7
+     },
+     {
+      "skill": "Kubernetes",
+      "kind": "tool",
+      "n": 87,
+      "pct": 21.2
+     }
+    ],
+    "technical": {
+     "n": 410,
+     "items": [
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 118,
+       "pct": 28.8
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 96,
+       "pct": 23.4
+      },
+      {
+       "skill": "Terraform / IaC",
+       "kind": "tool",
+       "n": 93,
+       "pct": 22.7
+      },
+      {
+       "skill": "AWS",
+       "kind": "tool",
+       "n": 89,
+       "pct": 21.7
+      },
+      {
+       "skill": "Kubernetes",
+       "kind": "tool",
+       "n": 87,
+       "pct": 21.2
+      }
+     ]
+    },
+    "soft": {
+     "n": 410,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 126,
+       "pct": 30.7,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 120,
+       "pct": 29.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 41,
+       "pct": 10.0
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 38,
+       "pct": 9.3
+      }
+     ]
+    },
+    "mentions": {
+     "n": 410,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 271,
+       "pct": 66.1
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 143,
+       "pct": 34.9
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 137,
+       "pct": 33.4
+      }
+     ]
+    },
+    "certs": {
+     "n": 410,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Systems / IT Analyst",
+   "n": 991,
+   "share_pct": 3.0,
+   "remote": {
+    "pct": 14.5,
+    "n": 511
+   },
+   "salary": {
+    "median": 99000,
+    "n": 118
+   },
+   "skills": {
+    "n": 586,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 146,
+      "pct": 24.9
+     },
+     {
+      "skill": "Excel",
+      "kind": "tool",
+      "n": 79,
+      "pct": 13.5
+     },
+     {
+      "skill": "Azure",
+      "kind": "tool",
+      "n": 78,
+      "pct": 13.3
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 73,
+      "pct": 12.5
+     },
+     {
+      "skill": "Power BI",
+      "kind": "tool",
+      "n": 69,
+      "pct": 11.8
+     }
+    ],
+    "technical": {
+     "n": 586,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 146,
+       "pct": 24.9
+      },
+      {
+       "skill": "Excel",
+       "kind": "tool",
+       "n": 79,
+       "pct": 13.5
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 78,
+       "pct": 13.3
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 73,
+       "pct": 12.5
+      },
+      {
+       "skill": "Power BI",
+       "kind": "tool",
+       "n": 69,
+       "pct": 11.8
+      }
+     ]
+    },
+    "soft": {
+     "n": 586,
+     "items": [
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 175,
+       "pct": 29.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 154,
+       "pct": 26.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 70,
+       "pct": 11.9
+      },
+      {
+       "skill": "Collaboration",
+       "kind": "soft",
+       "n": 26,
+       "pct": 4.4
+      }
+     ]
+    },
+    "mentions": {
+     "n": 586,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 347,
+       "pct": 59.2
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 244,
+       "pct": 41.6
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 114,
+       "pct": 19.5
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 82,
+       "pct": 14.0
+      }
+     ]
+    },
+    "certs": {
+     "n": 586,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Data Analyst",
+   "n": 961,
+   "share_pct": 2.9,
+   "remote": {
+    "pct": 12.0,
+    "n": 649
+   },
+   "salary": {
+    "median": 85500,
+    "n": 205
+   },
+   "skills": {
+    "n": 498,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 333,
+      "pct": 66.9
+     },
+     {
+      "skill": "Power BI",
+      "kind": "tool",
+      "n": 239,
+      "pct": 48.0
+     },
+     {
+      "skill": "Python",
+      "kind": "tech",
+      "n": 230,
+      "pct": 46.2
+     },
+     {
+      "skill": "Excel",
+      "kind": "tool",
+      "n": 180,
+      "pct": 36.1
+     },
+     {
+      "skill": "Tableau",
+      "kind": "tool",
+      "n": 153,
+      "pct": 30.7
+     }
+    ],
+    "technical": {
+     "n": 498,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 333,
+       "pct": 66.9
+      },
+      {
+       "skill": "Power BI",
+       "kind": "tool",
+       "n": 239,
+       "pct": 48.0
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 230,
+       "pct": 46.2
+      },
+      {
+       "skill": "Excel",
+       "kind": "tool",
+       "n": 180,
+       "pct": 36.1
+      },
+      {
+       "skill": "Tableau",
+       "kind": "tool",
+       "n": 153,
+       "pct": 30.7
+      }
+     ]
+    },
+    "soft": {
+     "n": 498,
+     "items": [
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 175,
+       "pct": 35.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 165,
+       "pct": 33.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 68,
+       "pct": 13.7
+      }
+     ]
+    },
+    "mentions": {
+     "n": 498,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 344,
+       "pct": 69.1
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 292,
+       "pct": 58.6
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 138,
+       "pct": 27.7
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 51,
+       "pct": 10.2
+      }
+     ]
+    },
+    "certs": {
+     "n": 498,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Data Engineer",
+   "n": 957,
+   "share_pct": 2.9,
+   "remote": {
+    "pct": 13.6,
+    "n": 939
+   },
+   "salary": {
+    "median": 124800,
+    "n": 212
+   },
+   "skills": {
+    "n": 278,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 225,
+      "pct": 80.9
+     },
+     {
+      "skill": "Python",
+      "kind": "tech",
+      "n": 206,
+      "pct": 74.1
+     },
+     {
+      "skill": "ETL",
+      "kind": "tech",
+      "n": 154,
+      "pct": 55.4
+     },
+     {
+      "skill": "Data warehouse",
+      "kind": "tech",
+      "n": 128,
+      "pct": 46.0
+     },
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 116,
+      "pct": 41.7
+     }
+    ],
+    "technical": {
+     "n": 278,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 225,
+       "pct": 80.9
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 206,
+       "pct": 74.1
+      },
+      {
+       "skill": "ETL",
+       "kind": "tech",
+       "n": 154,
+       "pct": 55.4
+      },
+      {
+       "skill": "Data warehouse",
+       "kind": "tech",
+       "n": 128,
+       "pct": 46.0
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 116,
+       "pct": 41.7
+      }
+     ]
+    },
+    "soft": {
+     "n": 278,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 75,
+       "pct": 27.0,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 69,
+       "pct": 24.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 29,
+       "pct": 10.4
+      }
+     ]
+    },
+    "mentions": {
+     "n": 278,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 184,
+       "pct": 66.2
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 153,
+       "pct": 55.0
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 76,
+       "pct": 27.3
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 69,
+       "pct": 24.8
+      }
+     ]
+    },
+    "certs": {
+     "n": 278,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Product Owner / Manager",
+   "n": 884,
+   "share_pct": 2.7,
+   "remote": {
+    "pct": 18.3,
+    "n": 881
+   },
+   "salary": {
+    "median": 127900,
+    "n": 167
+   },
+   "skills": {
+    "n": 175,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 65,
+      "pct": 37.1
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 54,
+      "pct": 30.9
+     },
+     {
+      "skill": "Agile / Scrum",
+      "kind": "method",
+      "n": 52,
+      "pct": 29.7
+     }
+    ],
+    "technical": {
+     "n": 175,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 65,
+       "pct": 37.1
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 54,
+       "pct": 30.9
+      }
+     ]
+    },
+    "soft": {
+     "n": 175,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 57,
+       "pct": 32.6,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 50,
+       "pct": 28.6
+      }
+     ]
+    },
+    "mentions": {
+     "n": 175,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 137,
+       "pct": 78.3
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 120,
+       "pct": 68.6
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 83,
+       "pct": 47.4
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 59,
+       "pct": 33.7
+      }
+     ]
+    },
+    "certs": {
+     "n": 175,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "ERP / Enterprise platform",
+   "n": 721,
+   "share_pct": 2.2,
+   "remote": {
+    "pct": 10.3,
+    "n": 687
+   },
+   "salary": {
+    "median": 114000,
+    "n": 93
+   },
+   "skills": {
+    "n": 135,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "Power Automate",
+      "kind": "tool",
+      "n": 33,
+      "pct": 24.4
+     },
+     {
+      "skill": "Azure",
+      "kind": "tool",
+      "n": 29,
+      "pct": 21.5
+     },
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 27,
+      "pct": 20.0
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 26,
+      "pct": 19.3
+     }
+    ],
+    "technical": {
+     "n": 135,
+     "items": [
+      {
+       "skill": "Power Automate",
+       "kind": "tool",
+       "n": 33,
+       "pct": 24.4
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 29,
+       "pct": 21.5
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 27,
+       "pct": 20.0
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 26,
+       "pct": 19.3
+      }
+     ]
+    },
+    "soft": {
+     "n": 135,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 49,
+       "pct": 36.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 35,
+       "pct": 25.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 135,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 95,
+       "pct": 70.4
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 64,
+       "pct": 47.4
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 37,
+       "pct": 27.4
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 28,
+       "pct": 20.7
+      }
+     ]
+    },
+    "certs": {
+     "n": 135,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Solutions / Implementation Consultant",
+   "n": 648,
+   "share_pct": 2.0,
+   "remote": {
+    "pct": 12.6,
+    "n": 506
+   },
+   "salary": {
+    "median": 110000,
+    "n": 87
+   },
+   "skills": {
+    "n": 230,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 49,
+      "pct": 21.3
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 45,
+      "pct": 19.6
+     },
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 35,
+      "pct": 15.2
+     },
+     {
+      "skill": "Salesforce",
+      "kind": "tool",
+      "n": 25,
+      "pct": 10.9
+     }
+    ],
+    "technical": {
+     "n": 230,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 49,
+       "pct": 21.3
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 45,
+       "pct": 19.6
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 35,
+       "pct": 15.2
+      },
+      {
+       "skill": "Salesforce",
+       "kind": "tool",
+       "n": 25,
+       "pct": 10.9
+      }
+     ]
+    },
+    "soft": {
+     "n": 230,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 110,
+       "pct": 47.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 69,
+       "pct": 30.0,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 47,
+       "pct": 20.4
+      }
+     ]
+    },
+    "mentions": {
+     "n": 230,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 146,
+       "pct": 63.5
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 120,
+       "pct": 52.2
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 50,
+       "pct": 21.7
+      }
+     ]
+    },
+    "certs": {
+     "n": 230,
+     "items": []
+    }
    }
   },
   {
    "role": "IT Management",
-   "n": 269,
+   "n": 634,
+   "share_pct": 1.9,
    "remote": {
-    "pct": 18.8,
-    "n": 261
+    "pct": 18.0,
+    "n": 616
    },
    "salary": {
-    "median": 167500,
-    "n": 51
+    "median": 167850,
+    "n": 105
    },
    "skills": {
-    "n": 80,
+    "n": 175,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 45,
-      "pct": 56.2
-     },
-     {
       "skill": "AI / ML",
-      "n": 29,
-      "pct": 36.2
+      "kind": "tech",
+      "n": 65,
+      "pct": 37.1
      },
      {
       "skill": "AWS",
-      "n": 19,
-      "pct": 23.8
+      "kind": "tool",
+      "n": 47,
+      "pct": 26.9
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 44,
+      "pct": 25.1
+     },
+     {
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 31,
+      "pct": 17.7
      },
      {
       "skill": "Agile / Scrum",
-      "n": 19,
-      "pct": 23.8
+      "kind": "method",
+      "n": 26,
+      "pct": 14.9
+     }
+    ],
+    "technical": {
+     "n": 175,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 65,
+       "pct": 37.1
+      },
+      {
+       "skill": "AWS",
+       "kind": "tool",
+       "n": 47,
+       "pct": 26.9
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 44,
+       "pct": 25.1
+      },
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 31,
+       "pct": 17.7
+      }
+     ]
+    },
+    "soft": {
+     "n": 175,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 40,
+       "pct": 22.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 26,
+       "pct": 14.9
+      },
+      {
+       "skill": "Leadership",
+       "kind": "soft",
+       "n": 26,
+       "pct": 14.9
+      }
+     ]
+    },
+    "mentions": {
+     "n": 175,
+     "items": [
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 138,
+       "pct": 78.9
+      },
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 117,
+       "pct": 66.9
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 92,
+       "pct": 52.6
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 32,
+       "pct": 18.3
+      }
+     ]
+    },
+    "certs": {
+     "n": 175,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "ServiceNow (admin/dev/consultant)",
+   "n": 581,
+   "share_pct": 1.8,
+   "remote": {
+    "pct": 16.0,
+    "n": 326
+   },
+   "salary": {
+    "median": 120000,
+    "n": 68
+   },
+   "skills": {
+    "n": 205,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "ServiceNow",
+      "kind": "tool",
+      "n": 205,
+      "pct": 100.0
      },
      {
-      "skill": "REST API",
-      "n": 17,
-      "pct": 21.2
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 92,
+      "pct": 44.9
+     },
+     {
+      "skill": "ITIL",
+      "kind": "method",
+      "n": 74,
+      "pct": 36.1
+     },
+     {
+      "skill": "Agile / Scrum",
+      "kind": "method",
+      "n": 71,
+      "pct": 34.6
+     },
+     {
+      "skill": "JavaScript",
+      "kind": "tech",
+      "n": 66,
+      "pct": 32.2
      }
-    ]
+    ],
+    "technical": {
+     "n": 205,
+     "items": [
+      {
+       "skill": "ServiceNow",
+       "kind": "tool",
+       "n": 205,
+       "pct": 100.0
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 92,
+       "pct": 44.9
+      },
+      {
+       "skill": "JavaScript",
+       "kind": "tech",
+       "n": 66,
+       "pct": 32.2
+      },
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 34,
+       "pct": 16.6
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 29,
+       "pct": 14.1
+      }
+     ]
+    },
+    "soft": {
+     "n": 205,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 73,
+       "pct": 35.6,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 57,
+       "pct": 27.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 54,
+       "pct": 26.3
+      }
+     ]
+    },
+    "mentions": {
+     "n": 205,
+     "items": [
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 136,
+       "pct": 66.3
+      },
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 136,
+       "pct": 66.3
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 95,
+       "pct": 46.3
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 59,
+       "pct": 28.8
+      }
+     ]
+    },
+    "certs": {
+     "n": 205,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Technical Account / Customer Success",
+   "n": 570,
+   "share_pct": 1.7,
+   "remote": {
+    "pct": 18.5,
+    "n": 567
+   },
+   "salary": {
+    "median": 97500,
+    "n": 191
+   },
+   "skills": {
+    "n": 99,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "Salesforce",
+      "kind": "tool",
+      "n": 41,
+      "pct": 41.4
+     }
+    ],
+    "technical": {
+     "n": 99,
+     "items": [
+      {
+       "skill": "Salesforce",
+       "kind": "tool",
+       "n": 41,
+       "pct": 41.4
+      }
+     ]
+    },
+    "soft": {
+     "n": 99,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 37,
+       "pct": 37.4,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 29,
+       "pct": 29.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 99,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 75,
+       "pct": 75.8
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 59,
+       "pct": 59.6
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 46,
+       "pct": 46.5
+      }
+     ]
+    },
+    "certs": {
+     "n": 99,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Network / Infrastructure",
+   "n": 553,
+   "share_pct": 1.7,
+   "remote": {
+    "pct": 11.7,
+    "n": 470
+   },
+   "salary": {
+    "median": 108400,
+    "n": 134
+   },
+   "skills": {
+    "n": 210,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "Azure",
+      "kind": "tool",
+      "n": 42,
+      "pct": 20.0
+     },
+     {
+      "skill": "Linux / Unix",
+      "kind": "tech",
+      "n": 38,
+      "pct": 18.1
+     },
+     {
+      "skill": "Python",
+      "kind": "tech",
+      "n": 31,
+      "pct": 14.8
+     },
+     {
+      "skill": "Terraform / IaC",
+      "kind": "tool",
+      "n": 26,
+      "pct": 12.4
+     }
+    ],
+    "technical": {
+     "n": 210,
+     "items": [
+      {
+       "skill": "Azure",
+       "kind": "tool",
+       "n": 42,
+       "pct": 20.0
+      },
+      {
+       "skill": "Linux / Unix",
+       "kind": "tech",
+       "n": 38,
+       "pct": 18.1
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 31,
+       "pct": 14.8
+      },
+      {
+       "skill": "Terraform / IaC",
+       "kind": "tool",
+       "n": 26,
+       "pct": 12.4
+      }
+     ]
+    },
+    "soft": {
+     "n": 210,
+     "items": [
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 80,
+       "pct": 38.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 51,
+       "pct": 24.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 210,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 107,
+       "pct": 51.0
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 51,
+       "pct": 24.3
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 45,
+       "pct": 21.4
+      }
+     ]
+    },
+    "certs": {
+     "n": 210,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Backend Developer",
+   "n": 545,
+   "share_pct": 1.7,
+   "remote": {
+    "pct": 16.4,
+    "n": 538
+   },
+   "salary": {
+    "median": 137700,
+    "n": 90
+   },
+   "skills": {
+    "n": 126,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 75,
+      "pct": 59.5
+     },
+     {
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 64,
+      "pct": 50.8
+     },
+     {
+      "skill": "Python",
+      "kind": "tech",
+      "n": 57,
+      "pct": 45.2
+     },
+     {
+      "skill": "Java",
+      "kind": "tech",
+      "n": 49,
+      "pct": 38.9
+     },
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 48,
+      "pct": 38.1
+     }
+    ],
+    "technical": {
+     "n": 126,
+     "items": [
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 75,
+       "pct": 59.5
+      },
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 64,
+       "pct": 50.8
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 57,
+       "pct": 45.2
+      },
+      {
+       "skill": "Java",
+       "kind": "tech",
+       "n": 49,
+       "pct": 38.9
+      },
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 48,
+       "pct": 38.1
+      }
+     ]
+    },
+    "soft": {
+     "n": 126,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 36,
+       "pct": 28.6,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 28,
+       "pct": 22.2,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 126,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 100,
+       "pct": 79.4
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 42,
+       "pct": 33.3
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 41,
+       "pct": 32.5
+      }
+     ]
+    },
+    "certs": {
+     "n": 126,
+     "items": []
+    }
    }
   },
   {
    "role": "Salesforce (admin/dev/consultant)",
-   "n": 247,
+   "n": 417,
+   "share_pct": 1.3,
    "remote": {
-    "pct": 10.3,
-    "n": 232
+    "pct": 11.8,
+    "n": 398
    },
    "salary": {
-    "median": 105674,
-    "n": 54
+    "median": 105000,
+    "n": 80
    },
    "skills": {
-    "n": 73,
+    "n": 85,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
       "skill": "Salesforce",
-      "n": 73,
+      "kind": "tool",
+      "n": 85,
       "pct": 100.0
      },
      {
-      "skill": "Stakeholder",
-      "n": 50,
-      "pct": 68.5
-     },
-     {
       "skill": "Agile / Scrum",
-      "n": 35,
-      "pct": 47.9
+      "kind": "method",
+      "n": 37,
+      "pct": 43.5
      },
      {
-      "skill": "REST API",
-      "n": 24,
-      "pct": 32.9
-     },
-     {
-      "skill": "AI / ML",
-      "n": 18,
-      "pct": 24.7
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 34,
+      "pct": 40.0
      }
-    ]
+    ],
+    "technical": {
+     "n": 85,
+     "items": [
+      {
+       "skill": "Salesforce",
+       "kind": "tool",
+       "n": 85,
+       "pct": 100.0
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 34,
+       "pct": 40.0
+      }
+     ]
+    },
+    "soft": {
+     "n": 85,
+     "items": [
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 31,
+       "pct": 36.5
+      },
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 29,
+       "pct": 34.1,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 27,
+       "pct": 31.8,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 85,
+     "items": [
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 60,
+       "pct": 70.6
+      },
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 60,
+       "pct": 70.6
+      },
+      {
+       "skill": "Agile (mentioned)",
+       "kind": "mention",
+       "n": 40,
+       "pct": 47.1
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 33,
+       "pct": 38.8
+      }
+     ]
+    },
+    "certs": {
+     "n": 85,
+     "items": []
+    }
    }
   },
   {
-   "role": "ERP (SAP / NetSuite)",
-   "n": 214,
+   "role": "BI / Reporting Analyst",
+   "n": 413,
+   "share_pct": 1.3,
    "remote": {
-    "pct": 12.3,
-    "n": 195
+    "pct": 8.8,
+    "n": 376
    },
    "salary": {
-    "median": 120375,
-    "n": 20
+    "median": 93600,
+    "n": 84
    },
    "skills": {
-    "n": 52,
+    "n": 135,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Stakeholder",
-      "n": 27,
-      "pct": 51.9
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 94,
+      "pct": 69.6
      },
      {
-      "skill": "SAP",
-      "n": 25,
-      "pct": 48.1
-     },
-     {
-      "skill": "Oracle",
-      "n": 16,
-      "pct": 30.8
-     },
-     {
-      "skill": "AI / ML",
-      "n": 12,
-      "pct": 23.1
-     },
-     {
-      "skill": "Requirements",
-      "n": 11,
-      "pct": 21.2
-     }
-    ]
-   }
-  },
-  {
-   "role": "Engineering (non-software)",
-   "n": 202,
-   "remote": {
-    "pct": 4.0,
-    "n": 202
-   },
-   "salary": {
-    "median": 120000,
-    "n": 23
-   },
-   "skills": {
-    "n": 80,
-    "insufficient": false,
-    "items": [
-     {
-      "skill": "Stakeholder",
-      "n": 25,
-      "pct": 31.2
+      "skill": "Power BI",
+      "kind": "tool",
+      "n": 90,
+      "pct": 66.7
      },
      {
       "skill": "Excel",
-      "n": 13,
-      "pct": 16.2
+      "kind": "tool",
+      "n": 42,
+      "pct": 31.1
      },
      {
-      "skill": "Agile / Scrum",
-      "n": 5,
-      "pct": 6.2
+      "skill": "Python",
+      "kind": "tech",
+      "n": 41,
+      "pct": 30.4
      },
      {
-      "skill": "REST API",
-      "n": 3,
-      "pct": 3.8
-     },
-     {
-      "skill": "PMP",
-      "n": 3,
-      "pct": 3.8
+      "skill": "ETL",
+      "kind": "tech",
+      "n": 37,
+      "pct": 27.4
      }
-    ]
+    ],
+    "technical": {
+     "n": 135,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 94,
+       "pct": 69.6
+      },
+      {
+       "skill": "Power BI",
+       "kind": "tool",
+       "n": 90,
+       "pct": 66.7
+      },
+      {
+       "skill": "Excel",
+       "kind": "tool",
+       "n": 42,
+       "pct": 31.1
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 41,
+       "pct": 30.4
+      },
+      {
+       "skill": "ETL",
+       "kind": "tech",
+       "n": 37,
+       "pct": 27.4
+      }
+     ]
+    },
+    "soft": {
+     "n": 135,
+     "items": [
+      {
+       "skill": "Problem-solving",
+       "kind": "soft",
+       "n": 53,
+       "pct": 39.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 49,
+       "pct": 36.3,
+       "note": "near-universal HR-template language, low discriminating power"
+      },
+      {
+       "skill": "Stakeholder management",
+       "kind": "soft",
+       "n": 27,
+       "pct": 20.0
+      }
+     ]
+    },
+    "mentions": {
+     "n": 135,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 98,
+       "pct": 72.6
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 87,
+       "pct": 64.4
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 36,
+       "pct": 26.7
+      }
+     ]
+    },
+    "certs": {
+     "n": 135,
+     "items": []
+    }
    }
   },
   {
    "role": "Database / DBA",
-   "n": 200,
+   "n": 344,
+   "share_pct": 1.1,
    "remote": {
-    "pct": 10.9,
-    "n": 165
+    "pct": 10.8,
+    "n": 295
    },
    "salary": {
     "median": 97500,
-    "n": 37
+    "n": 49
    },
    "skills": {
-    "n": 95,
+    "n": 109,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
       "skill": "SQL",
-      "n": 44,
-      "pct": 46.3
+      "kind": "tech",
+      "n": 51,
+      "pct": 46.8
      },
      {
       "skill": "Oracle",
-      "n": 24,
-      "pct": 25.3
-     },
-     {
-      "skill": "Azure",
-      "n": 21,
-      "pct": 22.1
-     },
-     {
-      "skill": "Python",
-      "n": 19,
-      "pct": 20.0
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 16,
-      "pct": 16.8
+      "kind": "tool",
+      "n": 25,
+      "pct": 22.9
      }
-    ]
+    ],
+    "technical": {
+     "n": 109,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 51,
+       "pct": 46.8
+      },
+      {
+       "skill": "Oracle",
+       "kind": "tool",
+       "n": 25,
+       "pct": 22.9
+      }
+     ]
+    },
+    "soft": {
+     "n": 109,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 26,
+       "pct": 23.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 109,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 46,
+       "pct": 42.2
+      }
+     ]
+    },
+    "certs": {
+     "n": 109,
+     "items": []
+    }
    }
   },
   {
-   "role": "Administrative / Clerical",
-   "n": 184,
+   "role": "Frontend Developer",
+   "n": 322,
+   "share_pct": 1.0,
    "remote": {
-    "pct": 6.9,
-    "n": 101
+    "pct": 20.2,
+    "n": 287
    },
    "salary": {
-    "median": 59500,
-    "n": 15
+    "median": 120000,
+    "n": 54
    },
    "skills": {
-    "n": 132,
+    "n": 121,
     "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "Excel",
-      "n": 52,
-      "pct": 39.4
+      "skill": "React",
+      "kind": "tech",
+      "n": 71,
+      "pct": 58.7
      },
      {
-      "skill": "Stakeholder",
-      "n": 21,
-      "pct": 15.9
+      "skill": "JavaScript",
+      "kind": "tech",
+      "n": 67,
+      "pct": 55.4
      },
      {
-      "skill": "SharePoint",
-      "n": 9,
-      "pct": 6.8
+      "skill": "TypeScript",
+      "kind": "tech",
+      "n": 67,
+      "pct": 55.4
      },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 48,
+      "pct": 39.7
+     },
+     {
+      "skill": "Git",
+      "kind": "tool",
+      "n": 36,
+      "pct": 29.8
+     }
+    ],
+    "technical": {
+     "n": 121,
+     "items": [
+      {
+       "skill": "React",
+       "kind": "tech",
+       "n": 71,
+       "pct": 58.7
+      },
+      {
+       "skill": "JavaScript",
+       "kind": "tech",
+       "n": 67,
+       "pct": 55.4
+      },
+      {
+       "skill": "TypeScript",
+       "kind": "tech",
+       "n": 67,
+       "pct": 55.4
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 48,
+       "pct": 39.7
+      },
+      {
+       "skill": "Git",
+       "kind": "tool",
+       "n": 36,
+       "pct": 29.8
+      }
+     ]
+    },
+    "soft": {
+     "n": 121,
+     "items": [
+      {
+       "skill": "Communication",
+       "kind": "soft",
+       "n": 35,
+       "pct": 28.9,
+       "note": "near-universal HR-template language, low discriminating power"
+      }
+     ]
+    },
+    "mentions": {
+     "n": 121,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 77,
+       "pct": 63.6
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 37,
+       "pct": 30.6
+      },
+      {
+       "skill": "Leadership (mentioned)",
+       "kind": "mention",
+       "n": 26,
+       "pct": 21.5
+      }
+     ]
+    },
+    "certs": {
+     "n": 121,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Mobile Developer",
+   "n": 285,
+   "share_pct": 0.9,
+   "remote": {
+    "pct": 14.0,
+    "n": 285
+   },
+   "salary": {
+    "median": 139800,
+    "n": 55
+   },
+   "skills": {
+    "n": 56,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 26,
+      "pct": 46.4
+     }
+    ],
+    "technical": {
+     "n": 56,
+     "items": [
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 26,
+       "pct": 46.4
+      }
+     ]
+    },
+    "soft": {
+     "n": 56,
+     "items": []
+    },
+    "mentions": {
+     "n": 56,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 42,
+       "pct": 75.0
+      }
+     ]
+    },
+    "certs": {
+     "n": 56,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Pre-sales / Solutions Engineering",
+   "n": 224,
+   "share_pct": 0.7,
+   "remote": {
+    "pct": 14.8,
+    "n": 223
+   },
+   "salary": {
+    "median": 137500,
+    "n": 44
+   },
+   "skills": {
+    "n": 59,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
      {
       "skill": "AI / ML",
-      "n": 4,
-      "pct": 3.0
+      "kind": "tech",
+      "n": 28,
+      "pct": 47.5
      },
      {
-      "skill": "Process mapping",
-      "n": 3,
-      "pct": 2.3
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 26,
+      "pct": 44.1
      }
-    ]
+    ],
+    "technical": {
+     "n": 59,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 28,
+       "pct": 47.5
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 26,
+       "pct": 44.1
+      }
+     ]
+    },
+    "soft": {
+     "n": 59,
+     "items": []
+    },
+    "mentions": {
+     "n": 59,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 37,
+       "pct": 62.7
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 35,
+       "pct": 59.3
+      }
+     ]
+    },
+    "certs": {
+     "n": 59,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "UX / UI Designer",
+   "n": 186,
+   "share_pct": 0.6,
+   "remote": {
+    "pct": 18.8,
+    "n": 186
+   },
+   "salary": {
+    "median": 109500,
+    "n": 35
+   },
+   "skills": {
+    "n": 48,
+    "insufficient": false,
+    "no_skill_reached_floor": true,
+    "floor_note": "n=48 avisos con texto completo: ninguna skill alcanza el piso de 25 menciones, no da para rankear skills.",
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 48,
+     "items": []
+    },
+    "soft": {
+     "n": 48,
+     "items": []
+    },
+    "mentions": {
+     "n": 48,
+     "items": []
+    },
+    "certs": {
+     "n": 48,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "AI / GenAI Developer",
+   "n": 157,
+   "share_pct": 0.5,
+   "remote": {
+    "pct": 5.7,
+    "n": 157
+   },
+   "salary": {
+    "median": 104700,
+    "n": 41
+   },
+   "skills": {
+    "n": 65,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [
+     {
+      "skill": "AI / ML",
+      "kind": "tech",
+      "n": 65,
+      "pct": 100.0
+     },
+     {
+      "skill": "Python",
+      "kind": "tech",
+      "n": 49,
+      "pct": 75.4
+     },
+     {
+      "skill": "APIs / integrations",
+      "kind": "tech",
+      "n": 43,
+      "pct": 66.2
+     },
+     {
+      "skill": "CI/CD",
+      "kind": "tool",
+      "n": 27,
+      "pct": 41.5
+     }
+    ],
+    "technical": {
+     "n": 65,
+     "items": [
+      {
+       "skill": "AI / ML",
+       "kind": "tech",
+       "n": 65,
+       "pct": 100.0
+      },
+      {
+       "skill": "Python",
+       "kind": "tech",
+       "n": 49,
+       "pct": 75.4
+      },
+      {
+       "skill": "APIs / integrations",
+       "kind": "tech",
+       "n": 43,
+       "pct": 66.2
+      },
+      {
+       "skill": "CI/CD",
+       "kind": "tool",
+       "n": 27,
+       "pct": 41.5
+      }
+     ]
+    },
+    "soft": {
+     "n": 65,
+     "items": []
+    },
+    "mentions": {
+     "n": 65,
+     "items": [
+      {
+       "skill": "Collaboration (mentioned)",
+       "kind": "mention",
+       "n": 48,
+       "pct": 73.8
+      },
+      {
+       "skill": "Stakeholders (mentioned)",
+       "kind": "mention",
+       "n": 25,
+       "pct": 38.5
+      }
+     ]
+    },
+    "certs": {
+     "n": 65,
+     "items": []
+    }
    }
   },
   {
    "role": "IT (general)",
-   "n": 95,
+   "n": 133,
+   "share_pct": 0.4,
    "remote": {
-    "pct": 12.2,
-    "n": 74
+    "pct": 14.7,
+    "n": 102
    },
    "salary": {
     "median": 122500,
-    "n": 11
+    "n": 18
    },
    "skills": {
-    "n": 36,
+    "n": 49,
     "insufficient": false,
+    "no_skill_reached_floor": true,
+    "floor_note": "n=49 avisos con texto completo: ninguna skill alcanza el piso de 25 menciones, no da para rankear skills.",
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 49,
+     "items": []
+    },
+    "soft": {
+     "n": 49,
+     "items": []
+    },
+    "mentions": {
+     "n": 49,
+     "items": []
+    },
+    "certs": {
+     "n": 49,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Embedded / Firmware",
+   "n": 103,
+   "share_pct": 0.3,
+   "remote": {
+    "pct": 3.0,
+    "n": 99
+   },
+   "salary": {
+    "median": 107500,
+    "n": 18
+   },
+   "skills": {
+    "n": 26,
+    "insufficient": false,
+    "no_skill_reached_floor": true,
+    "floor_note": "n=26 avisos con texto completo: ninguna skill alcanza el piso de 25 menciones, no da para rankear skills.",
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 26,
+     "items": []
+    },
+    "soft": {
+     "n": 26,
+     "items": []
+    },
+    "mentions": {
+     "n": 26,
+     "items": []
+    },
+    "certs": {
+     "n": 26,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Data / SQL / ETL Developer",
+   "n": 97,
+   "share_pct": 0.3,
+   "remote": {
+    "pct": 18.9,
+    "n": 95
+   },
+   "salary": {
+    "median": 102500,
+    "n": 22
+   },
+   "skills": {
+    "n": 30,
+    "insufficient": false,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
     "items": [
      {
-      "skill": "AI / ML",
-      "n": 7,
-      "pct": 19.4
-     },
-     {
-      "skill": "Stakeholder",
-      "n": 6,
-      "pct": 16.7
-     },
-     {
-      "skill": "Python",
-      "n": 5,
-      "pct": 13.9
-     },
-     {
-      "skill": "ITIL",
-      "n": 5,
-      "pct": 13.9
-     },
-     {
-      "skill": "Agile / Scrum",
-      "n": 5,
-      "pct": 13.9
+      "skill": "SQL",
+      "kind": "tech",
+      "n": 28,
+      "pct": 93.3
      }
-    ]
+    ],
+    "technical": {
+     "n": 30,
+     "items": [
+      {
+       "skill": "SQL",
+       "kind": "tech",
+       "n": 28,
+       "pct": 93.3
+      }
+     ]
+    },
+    "soft": {
+     "n": 30,
+     "items": []
+    },
+    "mentions": {
+     "n": 30,
+     "items": []
+    },
+    "certs": {
+     "n": 30,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Web / CMS Developer",
+   "n": 91,
+   "share_pct": 0.3,
+   "remote": {
+    "pct": 33.3,
+    "n": 51
+   },
+   "salary": {
+    "median": 110000,
+    "n": 14
+   },
+   "skills": {
+    "n": 61,
+    "insufficient": false,
+    "no_skill_reached_floor": true,
+    "floor_note": "n=61 avisos con texto completo: ninguna skill alcanza el piso de 25 menciones, no da para rankear skills.",
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 61,
+     "items": []
+    },
+    "soft": {
+     "n": 61,
+     "items": []
+    },
+    "mentions": {
+     "n": 61,
+     "items": []
+    },
+    "certs": {
+     "n": 61,
+     "items": []
+    }
+   }
+  },
+  {
+   "role": "Integration / API Developer",
+   "n": 74,
+   "share_pct": 0.2,
+   "remote": {
+    "pct": 5.6,
+    "n": 71
+   },
+   "salary": {
+    "median": 107500,
+    "n": 15
+   },
+   "skills": {
+    "n": 20,
+    "insufficient": true,
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 20,
+     "items": []
+    },
+    "soft": {
+     "n": 20,
+     "items": []
+    },
+    "mentions": {
+     "n": 20,
+     "items": []
+    },
+    "certs": {
+     "n": 20,
+     "items": []
+    }
    }
   },
   {
    "role": "MSP / Managed Services",
    "n": 38,
+   "share_pct": 0.1,
    "remote": {
-    "pct": 8.1,
-    "n": 37
+    "pct": 11.1,
+    "n": 36
    },
    "salary": {
     "median": null,
-    "n": 7
+    "n": 6
    },
    "skills": {
     "n": 10,
     "insufficient": true,
-    "items": []
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 10,
+     "items": []
+    },
+    "soft": {
+     "n": 10,
+     "items": []
+    },
+    "mentions": {
+     "n": 10,
+     "items": []
+    },
+    "certs": {
+     "n": 10,
+     "items": []
+    }
    }
   },
   {
    "role": "Middleware / App Server Admin",
-   "n": 16,
+   "n": 22,
+   "share_pct": 0.1,
    "remote": {
-    "pct": 6.2,
-    "n": 16
+    "pct": 9.1,
+    "n": 22
    },
    "salary": {
     "median": null,
-    "n": 2
+    "n": 3
    },
    "skills": {
     "n": 0,
     "insufficient": true,
-    "items": []
+    "no_skill_reached_floor": false,
+    "floor_note": null,
+    "scope": "una sola familia de roles",
+    "items": [],
+    "technical": {
+     "n": 0,
+     "items": []
+    },
+    "soft": {
+     "n": 0,
+     "items": []
+    },
+    "mentions": {
+     "n": 0,
+     "items": []
+    },
+    "certs": {
+     "n": 0,
+     "items": []
+    }
    }
   }
  ],
  "cities": [
   {
    "city": "Toronto",
-   "n": 12128,
-   "lead_role": "Developer / Software Engineer"
-  },
-  {
-   "city": "Vancouver",
-   "n": 3814,
-   "lead_role": "Developer / Software Engineer"
+   "n": 17817,
+   "rank": 1,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Montreal",
-   "n": 3718,
-   "lead_role": "Developer / Software Engineer"
+   "n": 5578,
+   "rank": 2,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
+  },
+  {
+   "city": "Vancouver",
+   "n": 4949,
+   "rank": 3,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Calgary",
-   "n": 2091,
-   "lead_role": "Developer / Software Engineer"
+   "n": 2690,
+   "rank": 4,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Ottawa",
-   "n": 2073,
-   "lead_role": "Developer / Software Engineer"
+   "n": 2530,
+   "rank": 5,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Edmonton",
-   "n": 990,
-   "lead_role": "Developer / Software Engineer"
+   "n": 1281,
+   "rank": 6,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Quebec City",
-   "n": 949,
-   "lead_role": "Developer / Software Engineer"
+   "n": 1281,
+   "rank": 6,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Kitchener-Waterloo",
-   "n": 832,
-   "lead_role": "Developer / Software Engineer"
+   "n": 1049,
+   "rank": 8,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Halifax",
-   "n": 513,
-   "lead_role": "Developer / Software Engineer"
+   "n": 710,
+   "rank": 9,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Winnipeg",
-   "n": 486,
-   "lead_role": "Developer / Software Engineer"
+   "n": 598,
+   "rank": 10,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "London",
-   "n": 297,
-   "lead_role": "Developer / Software Engineer"
+   "n": 348,
+   "rank": 11,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Victoria",
-   "n": 232,
-   "lead_role": "Developer / Software Engineer"
-  },
-  {
-   "city": "Saskatoon",
-   "n": 179,
-   "lead_role": "Developer / Software Engineer"
+   "n": 303,
+   "rank": 12,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Regina",
-   "n": 171,
+   "n": 240,
+   "rank": 13,
    "lead_role": "Business Analyst"
+  },
+  {
+   "city": "Saskatoon",
+   "n": 224,
+   "rank": 14,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Hamilton",
-   "n": 119,
-   "lead_role": "Developer / Software Engineer"
-  },
-  {
-   "city": "Kelowna",
-   "n": 93,
-   "lead_role": "Developer / Software Engineer"
+   "n": 169,
+   "rank": 15,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Windsor",
-   "n": 82,
-   "lead_role": "Developer / Software Engineer"
-  },
-  {
-   "city": "Fredericton",
-   "n": 76,
-   "lead_role": "Developer / Software Engineer"
+   "n": 108,
+   "rank": 16,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Oshawa",
-   "n": 73,
-   "lead_role": "Developer / Software Engineer"
+   "n": 108,
+   "rank": 16,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
+  },
+  {
+   "city": "Kelowna",
+   "n": 107,
+   "rank": 16,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
   },
   {
    "city": "Abbotsford",
-   "n": 60,
+   "n": 74,
+   "rank": 19,
    "lead_role": "Support / Service Desk"
   },
   {
+   "city": "Sherbrooke",
+   "n": 71,
+   "rank": 20,
+   "lead_role": "Software Developer / Engineer (stack not named in title)"
+  },
+  {
    "city": "Moncton",
-   "n": 56,
+   "n": 70,
+   "rank": 20,
    "lead_role": "ServiceNow (admin/dev/consultant)"
   },
   {
-   "city": "Kingston",
-   "n": 56,
-   "lead_role": "Banking / Financial services (front-office)"
-  },
-  {
-   "city": "Sherbrooke",
-   "n": 46,
-   "lead_role": "Developer / Software Engineer"
-  },
-  {
-   "city": "Saint John",
-   "n": 44,
+   "city": "Fredericton",
+   "n": 63,
+   "rank": 22,
    "lead_role": "Business Analyst"
   },
   {
+   "city": "Kingston",
+   "n": 62,
+   "rank": 22,
+   "lead_role": "Banking / Financial services (front-office)"
+  },
+  {
    "city": "Barrie",
-   "n": 41,
-   "lead_role": "Administrative / Clerical"
+   "n": 47,
+   "rank": 24,
+   "lead_role": "Financial / Accounting Analyst"
+  },
+  {
+   "city": "Saint John",
+   "n": 45,
+   "rank": 25,
+   "lead_role": "Business Analyst"
   },
   {
    "city": "Thunder Bay",
-   "n": 26,
+   "n": 31,
+   "rank": 26,
    "lead_role": "Sales / Business Development"
+  },
+  {
+   "city": "Red Deer",
+   "n": 27,
+   "rank": 27,
+   "lead_role": "Support / Service Desk"
   }
  ],
  "skills": {
-  "n": 17024,
+  "n": 10541,
   "insufficient": false,
+  "no_skill_reached_floor": false,
+  "floor_note": null,
+  "scope": "todas las familias IT combinadas — no es el perfil de ningún rol específico",
   "items": [
    {
-    "skill": "Stakeholder",
-    "n": 6981,
-    "pct": 41.0
-   },
-   {
     "skill": "AI / ML",
-    "n": 3736,
-    "pct": 21.9
-   },
-   {
-    "skill": "Python",
-    "n": 3224,
-    "pct": 18.9
+    "kind": "tech",
+    "n": 3022,
+    "pct": 28.7
    },
    {
     "skill": "SQL",
-    "n": 2922,
-    "pct": 17.2
+    "kind": "tech",
+    "n": 2902,
+    "pct": 27.5
    },
    {
-    "skill": "Excel",
-    "n": 2717,
-    "pct": 16.0
+    "skill": "Python",
+    "kind": "tech",
+    "n": 2780,
+    "pct": 26.4
    },
    {
-    "skill": "Agile / Scrum",
-    "n": 2635,
-    "pct": 15.5
+    "skill": "APIs / integrations",
+    "kind": "tech",
+    "n": 2550,
+    "pct": 24.2
+   },
+   {
+    "skill": "CI/CD",
+    "kind": "tool",
+    "n": 1914,
+    "pct": 18.2
    },
    {
     "skill": "Azure",
-    "n": 2065,
-    "pct": 12.1
-   },
-   {
-    "skill": "REST API",
-    "n": 1985,
-    "pct": 11.7
+    "kind": "tool",
+    "n": 1894,
+    "pct": 18.0
    },
    {
     "skill": "AWS",
-    "n": 1863,
-    "pct": 10.9
+    "kind": "tool",
+    "n": 1833,
+    "pct": 17.4
+   },
+   {
+    "skill": "Agile / Scrum",
+    "kind": "method",
+    "n": 1472,
+    "pct": 14.0
    },
    {
     "skill": "Git",
-    "n": 1461,
-    "pct": 8.6
+    "kind": "tool",
+    "n": 1452,
+    "pct": 13.8
+   },
+   {
+    "skill": "Java",
+    "kind": "tech",
+    "n": 1132,
+    "pct": 10.7
    }
-  ]
+  ],
+  "technical": {
+   "n": 10541,
+   "items": [
+    {
+     "skill": "AI / ML",
+     "kind": "tech",
+     "n": 3022,
+     "pct": 28.7
+    },
+    {
+     "skill": "SQL",
+     "kind": "tech",
+     "n": 2902,
+     "pct": 27.5
+    },
+    {
+     "skill": "Python",
+     "kind": "tech",
+     "n": 2780,
+     "pct": 26.4
+    },
+    {
+     "skill": "APIs / integrations",
+     "kind": "tech",
+     "n": 2550,
+     "pct": 24.2
+    },
+    {
+     "skill": "CI/CD",
+     "kind": "tool",
+     "n": 1914,
+     "pct": 18.2
+    },
+    {
+     "skill": "Azure",
+     "kind": "tool",
+     "n": 1894,
+     "pct": 18.0
+    },
+    {
+     "skill": "AWS",
+     "kind": "tool",
+     "n": 1833,
+     "pct": 17.4
+    },
+    {
+     "skill": "Git",
+     "kind": "tool",
+     "n": 1452,
+     "pct": 13.8
+    },
+    {
+     "skill": "Java",
+     "kind": "tech",
+     "n": 1132,
+     "pct": 10.7
+    },
+    {
+     "skill": "Containers (Docker / OpenShift)",
+     "kind": "tool",
+     "n": 1106,
+     "pct": 10.5
+    }
+   ]
+  },
+  "soft": {
+   "n": 10541,
+   "items": [
+    {
+     "skill": "Communication",
+     "kind": "soft",
+     "n": 3231,
+     "pct": 30.7,
+     "note": "near-universal HR-template language, low discriminating power"
+    },
+    {
+     "skill": "Problem-solving",
+     "kind": "soft",
+     "n": 2914,
+     "pct": 27.6,
+     "note": "near-universal HR-template language, low discriminating power"
+    },
+    {
+     "skill": "Stakeholder management",
+     "kind": "soft",
+     "n": 1534,
+     "pct": 14.6
+    },
+    {
+     "skill": "Collaboration",
+     "kind": "soft",
+     "n": 743,
+     "pct": 7.0
+    },
+    {
+     "skill": "Leadership",
+     "kind": "soft",
+     "n": 468,
+     "pct": 4.4
+    }
+   ]
+  },
+  "mentions": {
+   "n": 10541,
+   "items": [
+    {
+     "skill": "Collaboration (mentioned)",
+     "kind": "mention",
+     "n": 6925,
+     "pct": 65.7
+    },
+    {
+     "skill": "Stakeholders (mentioned)",
+     "kind": "mention",
+     "n": 4706,
+     "pct": 44.6
+    },
+    {
+     "skill": "Leadership (mentioned)",
+     "kind": "mention",
+     "n": 3139,
+     "pct": 29.8
+    },
+    {
+     "skill": "Agile (mentioned)",
+     "kind": "mention",
+     "n": 2198,
+     "pct": 20.9
+    }
+   ]
+  },
+  "certs": {
+   "n": 10541,
+   "items": [
+    {
+     "skill": "PMP",
+     "kind": "cert",
+     "n": 397,
+     "pct": 3.8,
+     "demand": {
+      "required": {
+       "n": 64,
+       "pct_of_mentions": 16.1
+      },
+      "preferred": {
+       "n": 211,
+       "pct_of_mentions": 53.1
+      },
+      "unspecified": {
+       "n": 122,
+       "pct_of_mentions": 30.7
+      }
+     },
+     "demand_label": "64 required / 211 preferred"
+    },
+    {
+     "skill": "CBAP / ECBA",
+     "kind": "cert",
+     "n": 146,
+     "pct": 1.4,
+     "demand": {
+      "required": {
+       "n": 23,
+       "pct_of_mentions": 15.8
+      },
+      "preferred": {
+       "n": 73,
+       "pct_of_mentions": 50.0
+      },
+      "unspecified": {
+       "n": 50,
+       "pct_of_mentions": 34.2
+      }
+     },
+     "demand_label": "23 required / 73 preferred"
+    },
+    {
+     "skill": "Cloud cert",
+     "kind": "cert",
+     "n": 78,
+     "pct": 0.7,
+     "demand": {
+      "required": {
+       "n": 13,
+       "pct_of_mentions": 16.7
+      },
+      "preferred": {
+       "n": 34,
+       "pct_of_mentions": 43.6
+      },
+      "unspecified": {
+       "n": 31,
+       "pct_of_mentions": 39.7
+      }
+     },
+     "demand_label": "13 required / 34 preferred"
+    }
+   ]
+  },
+  "by_source": {
+   "skill": "SQL",
+   "items": [
+    {
+     "source": "indeed",
+     "n": 3034,
+     "pct": 37.2
+    },
+    {
+     "source": "workday",
+     "n": 325,
+     "pct": 30.5
+    },
+    {
+     "source": "google_jobs",
+     "n": 971,
+     "pct": 27.1
+    },
+    {
+     "source": "job_api",
+     "n": 651,
+     "pct": 25.5
+    },
+    {
+     "source": "themuse",
+     "n": 160,
+     "pct": 24.4
+    },
+    {
+     "source": "linkedin",
+     "n": 2993,
+     "pct": 24.0
+    },
+    {
+     "source": "ats",
+     "n": 1156,
+     "pct": 23.7
+    },
+    {
+     "source": "jobbank",
+     "n": 1246,
+     "pct": 17.1
+    }
+   ],
+   "max_pct": 37.2,
+   "min_pct": 17.1
+  }
  }
 }
