@@ -309,16 +309,19 @@
   @media (prefers-reduced-motion: reduce) { .invite-btn { transition: none; } }
   .theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-  /* tighten as space runs out: words → emojis, then drop the nav, then the label */
-  @media (max-width: 1080px) {
-    .invite-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .invite-btn { padding: 0 8px; }
-  }
+  .invite-amt { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: -.02em; }
+  /* tighten as space runs out: drop the nav, then the label, then trim padding */
+  @media (max-width: 1080px) { .invite-btn { padding: 0 8px; } }
   @media (max-width: 760px) { .mainnav { display: none; } }
   @media (max-width: 400px) {
-    .invite { padding-left: 3px; }
+    .masthead { gap: var(--s2); }
+    .invite { padding-left: 2px; padding-right: 2px; gap: 0; }
     .invite-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .invite-btn { padding: 0 7px; }
+    .invite-btn { padding: 0 5px; gap: 3px; }
+    .brand { gap: var(--s2); }
+    .brand .word b { font-size: 17px; }
+    .mast-right { gap: var(--s1); }
+    .theme-toggle { width: 34px; height: 34px; }
   }
 
   /* ═══ HERO — an inverted, full-bleed object with a live radar ════════════════ */
@@ -954,6 +957,47 @@
     margin: var(--s4) 0 0; font-family: var(--mono); font-size: var(--fs-micro);
     letter-spacing: .1em; text-transform: uppercase; color: var(--hero-muted);
   }
+  /* ── update-notice sign-up (lives in the always-dark support band) ── */
+  .notify { margin-top: var(--s7); padding-top: var(--s6); border-top: 1px solid var(--hero-line); max-width: 30rem; }
+  .notify h3 { margin: 0 0 var(--s2); font-size: var(--fs-h3); font-weight: 700; letter-spacing: -.02em; color: var(--hero-ink); }
+  .notify-sub { margin: 0 0 var(--s4); font-size: var(--fs-sm); color: var(--hero-ink-2); line-height: 1.6; }
+  .notify-row { display: flex; gap: var(--s2); }
+  .notify input[type="email"] {
+    flex: 1; min-width: 0; height: 46px; padding: 0 var(--s4); font: inherit; font-size: 15px;
+    color: var(--hero-ink); background: rgba(255,255,255,.06);
+    border: 1px solid var(--hero-line); border-radius: var(--r-pill);
+    transition: border-color .16s var(--ease), background .16s var(--ease);
+  }
+  .notify input[type="email"]::placeholder { color: var(--hero-muted); opacity: 1; }
+  .notify input[type="email"]:hover { border-color: rgba(255,255,255,.3); }
+  .notify input[type="email"]:focus-visible { outline: 2px solid var(--hero-ring); outline-offset: 2px; border-color: var(--hero-accent); }
+  .notify input[aria-invalid="true"] { border-color: var(--hero-ring); }
+  .notify-btn {
+    appearance: none; flex: none; height: 46px; padding: 0 var(--s5); cursor: pointer;
+    font: inherit; font-size: var(--fs-sm); font-weight: 700; white-space: nowrap;
+    color: var(--hero-bg); background: var(--hero-ink); border: 0; border-radius: var(--r-pill);
+    transition: background .16s var(--ease), transform .14s var(--ease);
+  }
+  .notify-btn:hover { background: color-mix(in srgb, var(--hero-ink) 86%, var(--hero-accent)); }
+  .notify-btn:active { transform: translateY(1px); }
+  .notify-btn:focus-visible { outline: 2px solid var(--hero-ring); outline-offset: 2px; }
+  .notify-btn[disabled] { opacity: .6; cursor: progress; }
+  .notify-consent {
+    display: flex; align-items: flex-start; gap: var(--s3); margin-top: var(--s4); cursor: pointer;
+    font-size: var(--fs-sm); color: var(--hero-ink-2); line-height: 1.5;
+  }
+  .notify-consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--hero-accent); cursor: pointer; }
+  .notify-consent input:focus-visible { outline: 2px solid var(--hero-ring); outline-offset: 2px; }
+  .notify-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .notify-status { margin: var(--s3) 0 0; min-height: 1.5em; font-size: var(--fs-sm); line-height: 1.5; color: var(--hero-ink-2); }
+  .notify-status[data-state="ok"]  { color: #3DD9A4; }
+  .notify-status[data-state="err"] { color: var(--hero-ring); }
+  @media (max-width: 480px) {
+    .notify-row { flex-direction: column; }
+    .notify input[type="email"] { flex: none; width: 100%; }
+    .notify-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .notify input[type="email"], .notify-btn { transition: none; } .notify-btn:active { transform: none; } }
   @media (max-width: 860px) { .news-grid { grid-template-columns: 1fr; gap: var(--s7); } }
   @media (max-width: 640px) { .news-card { padding: var(--s5); } }
 
@@ -1081,11 +1125,11 @@
       <div class="invite" role="group" aria-labelledby="inviteLbl">
         <span class="invite-lbl" id="inviteLbl">Invite me a</span>
         <a class="invite-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer"
-           aria-label="Invite me a coffee, CA$5 (opens Ko-fi in a new tab)" title="Coffee · CA$5"><span class="invite-ico" aria-hidden="true">☕</span><span class="invite-word" aria-hidden="true">coffee</span></a>
+           aria-label="Invite me a coffee, CA$5 (opens Ko-fi in a new tab)" title="Coffee · CA$5"><span class="invite-ico" aria-hidden="true">☕</span><span class="invite-amt" aria-hidden="true">$5</span></a>
         <a class="invite-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer"
-           aria-label="Invite me a lunch, CA$10 (opens Ko-fi in a new tab)" title="Lunch · CA$10"><span class="invite-ico" aria-hidden="true">🥪</span><span class="invite-word" aria-hidden="true">lunch</span></a>
+           aria-label="Invite me a lunch, CA$10 (opens Ko-fi in a new tab)" title="Lunch · CA$10"><span class="invite-ico" aria-hidden="true">🥪</span><span class="invite-amt" aria-hidden="true">$10</span></a>
         <a class="invite-btn" href="https://ko-fi.com/gsusrodbe" target="_blank" rel="noopener noreferrer"
-           aria-label="Invite me a dinner, CA$20 (opens Ko-fi in a new tab)" title="Dinner · CA$20"><span class="invite-ico" aria-hidden="true">🍽️</span><span class="invite-word" aria-hidden="true">dinner</span></a>
+           aria-label="Invite me a dinner, CA$20 (opens Ko-fi in a new tab)" title="Dinner · CA$20"><span class="invite-ico" aria-hidden="true">🍽️</span><span class="invite-amt" aria-hidden="true">$20</span></a>
       </div>
       <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false"
               aria-label="Toggle light or dark theme">
@@ -1347,8 +1391,29 @@
           </p>
           <ul class="news-points">
             <li>Entirely optional. Every number on this page stays free, with or without a tip.</li>
-            <li>Handled by Ko-fi on their site — this page never sees a card or an email.</li>
+            <li>Tips are handled by Ko-fi on their site — this page never sees your card.</li>
           </ul>
+
+          <!-- Update notice sign-up: an alert when the data is refreshed, not a newsletter. -->
+          <form class="notify" id="notifyForm" method="post" action="/api/subscribe" novalidate aria-labelledby="notifyH">
+            <h3 id="notifyH">Get notified when the numbers are refreshed</h3>
+            <p class="notify-sub">One short email each time the data is updated. No newsletter, nothing else.</p>
+            <div class="notify-row">
+              <label class="sr-only" for="notifyEmail">Email address</label>
+              <input id="notifyEmail" name="email" type="email" autocomplete="email" inputmode="email"
+                     spellcheck="false" required placeholder="you@example.com" aria-describedby="notifyStatus">
+              <button class="notify-btn" id="notifyBtn" type="submit">Notify me</button>
+            </div>
+            <div class="notify-hp" aria-hidden="true">
+              <label for="notifyWebsite">Website</label>
+              <input id="notifyWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="notify-consent" for="notifyConsent">
+              <input id="notifyConsent" name="consent" type="checkbox" required>
+              <span id="notifyConsentTxt">Yes, email me when itradar.ca is updated. Unsubscribe anytime with one click.</span>
+            </label>
+            <p class="notify-status" id="notifyStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
 
         <div class="news-card" data-reveal>
@@ -1492,7 +1557,7 @@
 
         <ul class="fund-points" data-reveal>
           <li>No ads and no sponsors. Running costs are covered out of pocket and by <a href="#support" data-scroll="support">optional tips</a> — never by selling anyone's data, and never by hiding a figure behind a form.</li>
-          <li>Nobody's personal data is collected here: the page is one static file, with no tracker, no cookie and no third-party request.</li>
+          <li>The only personal data kept is the email of anyone who asks to be notified of updates — stored in our own database, used only for that notice, never sold or shared, and you can unsubscribe in one click. No tracker, no cookie, no third-party request.</li>
         </ul>
       </div>
 
@@ -2180,6 +2245,73 @@
     a.textContent = host;
     a.title = src;
     el('geoBiasSrcWrap').hidden = false;
+  })();
+
+
+  /* ══ Update-notice sign-up ════════════════════════════════════════════════
+     Same-origin POST to /api/subscribe (contract owned by devops). The consent
+     wording lives in ONE constant so the backend can record the exact text the
+     visitor agreed to (CASL). The email only ever travels in the JSON body and is
+     never written back into the page. No fake success: any failure says so. */
+  const NOTIFY_CONSENT_TEXT = 'Yes, email me when itradar.ca is updated. Unsubscribe anytime with one click.';
+  (function () {
+    const form = el('notifyForm');
+    if (!form) return;
+    const email = el('notifyEmail'), consent = el('notifyConsent'), hp = el('notifyWebsite');
+    const btn = el('notifyBtn'), status = el('notifyStatus');
+    el('notifyConsentTxt').textContent = NOTIFY_CONSENT_TEXT;
+
+    const MSG = {
+      sending:  'Signing you up…',
+      ok:       "Done — you're on the list. You'll get an email when the numbers are refreshed.",
+      invalid:  'Please enter a valid email address.',
+      consent:  'Please tick the box to confirm you want these emails.',
+      limited:  'Too many attempts — please wait a few minutes and try again.',
+      generic:  "Couldn't sign you up right now — please try again later."
+    };
+    const say = (text, state) => { status.textContent = text; status.dataset.state = state || ''; };
+    let busy = false;
+
+    email.addEventListener('input', () => email.removeAttribute('aria-invalid'));
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (busy) return;
+      const value = email.value.trim();
+      if (!value || !email.checkValidity()) {
+        email.setAttribute('aria-invalid', 'true'); say(MSG.invalid, 'err'); email.focus(); return;
+      }
+      if (!consent.checked) { say(MSG.consent, 'err'); consent.focus(); return; }
+
+      busy = true; btn.disabled = true; form.setAttribute('aria-busy', 'true');
+      say(MSG.sending, 'busy');
+      const ctrl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : 0;
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: value, consent: true, website: hp.value }),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (res.ok && data && data.ok === true) {
+          form.reset(); say(MSG.ok, 'ok');
+        } else {
+          const code = data && data.error;
+          if (code === 'invalid_email') { email.setAttribute('aria-invalid', 'true'); say(MSG.invalid, 'err'); }
+          else if (code === 'consent_required') say(MSG.consent, 'err');
+          else if (res.status === 429 || code === 'rate_limited') say(MSG.limited, 'err');
+          else say(MSG.generic, 'err');
+        }
+      } catch (e) {
+        say(MSG.generic, 'err');
+      } finally {
+        if (timer) clearTimeout(timer);
+        busy = false; btn.disabled = false; form.removeAttribute('aria-busy');
+      }
+    });
   })();
 
 
