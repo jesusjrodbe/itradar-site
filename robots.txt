@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itradar.ca/sitemap.xml
